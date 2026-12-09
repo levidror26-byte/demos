@@ -61,7 +61,7 @@ html[dir=rtl] .badge{right:auto;left:-6px}
 .arrow:hover{transform:scale(1.06)}
 .arrow svg{width:42%;height:42%;stroke:#0b0f18;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #prev{left:calc(var(--nu)*20px)}#next{right:calc(var(--nu)*20px)}
-.dashes{position:absolute;top:var(--dashT);left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:calc(var(--u)*8px)}
+.dashes{direction:ltr;position:absolute;top:var(--dashT);left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:calc(var(--u)*8px)}
 .dash{position:relative;width:calc(var(--u)*46px);height:max(3px,calc(var(--u)*4px));border-radius:4px;background:var(--navInk,#fff);opacity:.32;transition:opacity .45s,background .45s}
 .dash::before{content:"";position:absolute;inset:-12px -4px}
 .dash[aria-selected=true]{opacity:1}
