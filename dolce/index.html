@@ -29,7 +29,7 @@ img{display:block}
 .slide .bg::after{content:"";position:absolute;inset:0;background:var(--stage);opacity:.35}
 .art{position:absolute;left:var(--artL);top:var(--artT);width:var(--artW);height:calc(var(--artW) * .6667);pointer-events:none}
 .mv{position:absolute;inset:0;will-change:transform}
-.mv img{width:100%;height:100%;object-fit:cover;
+.mv>img{width:100%;height:100%;object-fit:cover;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);mask-composite:intersect}
 .copy{position:absolute;left:var(--copyL);top:var(--copyT);width:var(--copyW);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);z-index:4;will-change:transform}
@@ -70,6 +70,12 @@ html[dir=rtl] .badge{right:auto;left:-6px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:30;max-width:min(92vw,420px);padding:14px 18px;border-radius:14px;background:#fbf7f1;color:#16100a;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.vid{position:absolute;left:12.83%;top:1.95%;width:74.02%;height:83.3%;opacity:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+.vid.on{opacity:1}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid video{opacity:0}.vid video.on{opacity:1}
 /* small layout */
 .hero.sm .links{display:none}
 .hero.sm .nav{padding:0 16px;height:60px}
@@ -290,10 +296,13 @@ menu:[["משקאות קרים",[["אייס קפה","הקלאסיקה, מוכן �
  ["לנשנש",[["קרואסון שקדים","נאפה כל בוקר","16 ₪"],["בורקס גבינה","","14 ₪"],["עוגיית חלבה","המנה שלנו","12 ₪"]]]]
 }};
 
+const CF="https://d8j0ntlcm91z4.cloudfront.net/user_3LAzeYrcZ7wVrLNbfOom1CSlqSy/";
+const PRE=["hf_20261209_224951_01a795c1-ded4-4520-a983-0ec9b9232b82.png","hf_20261209_224951_e6a5d6e8-f79e-426c-8981-30f71ad77cbc.png","hf_20261209_224951_2d1c62ab-ba33-4a36-afce-56a29d1c17dc.png"].map(f=>CF+f);
+const VID=["hf_20261209_225123_7177af4d-e5e9-4623-856f-201a05ef3e19.mp4","hf_20261209_225123_821f2396-e71e-4f38-9e33-354c64a4fd65.mp4","hf_20261209_225340_60ec7561-7604-408b-8217-e37020ca4adb.mp4"].map(f=>CF+f);
 const S=[
- {img:"img/night.webp",stage:"#050a16",ink:"#e6ebf2",muted:"#c0c8d4",pill:"#cf9e61",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#1d2a5a",cupInk:"#efe6d6"},
- {img:"img/cream.webp",stage:"#8d96a2",ink:"#0b0d14",muted:"#2c3240",pill:"#6e4718",fill:"#2a1a0c",fillInk:"#fbf1e4",line:"#0b0d14",lineInk:"#0b0d14",nav:"#0b0d14",cup:"#efe7da",cupInk:"#4a2c14"},
- {img:"img/caramel.webp",stage:"#0d0602",ink:"#f3e9de",muted:"#d8c8b6",pill:"#d9a86c",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#b0683a",cupInk:"#fbf1e4"}];
+ {pre:PRE[0],vid:VID[0],img:"img/night.webp",stage:"#050a16",ink:"#e6ebf2",muted:"#c0c8d4",pill:"#cf9e61",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#1d2a5a",cupInk:"#efe6d6"},
+ {pre:PRE[1],vid:VID[1],img:"img/cream.webp",stage:"#8d96a2",ink:"#0b0d14",muted:"#2c3240",pill:"#6e4718",fill:"#2a1a0c",fillInk:"#fbf1e4",line:"#0b0d14",lineInk:"#0b0d14",nav:"#0b0d14",cup:"#efe7da",cupInk:"#4a2c14"},
+ {pre:PRE[2],vid:VID[2],img:"img/caramel.webp",stage:"#0d0602",ink:"#f3e9de",muted:"#d8c8b6",pill:"#d9a86c",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#b0683a",cupInk:"#fbf1e4"}];
 
 const $=s=>document.querySelector(s), hero=$("#hero"), slidesEl=$("#slides"), dashesEl=$("#dashes"), cart=$("#cart");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -305,7 +314,7 @@ const slides=S.map((s,i)=>{
   el.className="slide"+(i===0?" is-on":"");
   el.setAttribute("role","group");el.setAttribute("aria-roledescription","slide");
   for(const [k,v] of Object.entries({"--stage":s.stage,"--ink":s.ink,"--muted":s.muted,"--pill":s.pill,"--fill":s.fill,"--fillInk":s.fillInk,"--line":s.line,"--lineInk":s.lineInk,"--img":`url(${s.img})`})) el.style.setProperty(k,v);
-  el.innerHTML=`<div class="bg"></div><div class="art"><div class="mv"><img src="${s.img}" alt="" width="1536" height="1024" ${i?'loading="eager"':'fetchpriority="high"'} decoding="async"></div></div>
+  el.innerHTML=`<div class="bg"></div><div class="art"><div class="mv"><img src="${s.img}" alt="" width="1536" height="1024" ${i?'loading="eager"':'fetchpriority="high"'} decoding="async"><div class="vid"><img class="pre" src="${s.pre}" alt="" decoding="async"><video muted playsinline disablepictureinpicture preload="${i?'metadata':'auto'}" src="${s.vid}"></video></div></div></div>
   <div class="copy"><span class="pill"></span><${i?"h2":"h1"} class="h"><span></span><span></span></${i?"h2":"h1"}><p class="body"><span></span><span></span></p>
   <div class="btns"><a class="btn fill" href="#carte" data-order></a><a class="btn line" href="#carte"></a></div></div>`;
   slidesEl.appendChild(el);
@@ -369,14 +378,26 @@ function ui(i){hero.style.setProperty("--navInk",S[i].nav);dashes.forEach((d,j)=
   document.querySelector('meta[name=theme-color]').content=S[i].stage}
 ui(0);
 
+/* ---------- entrance clips ---------- */
+function clipStart(i){
+  if(RM)return; const el=slides[i], box=el.querySelector(".vid"), v=box.querySelector("video");
+  box.classList.add("on"); v.classList.remove("on");
+  try{v.pause();v.currentTime=0}catch(e){}
+  v.defaultPlaybackRate=v.playbackRate=1.5;
+  const show=()=>v.classList.add("on");
+  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(show);else v.addEventListener("playing",show,{once:true});
+  v.play().catch(()=>{box.classList.remove("on")});
+}
+function clipStop(i){const el=slides[i],box=el.querySelector(".vid"),v=box.querySelector("video");try{v.pause()}catch(e){}v.classList.remove("on");box.classList.remove("on")}
+slides.forEach(el=>{const v=el.querySelector("video");v.addEventListener("error",()=>el.querySelector(".vid").classList.remove("on"))});
 /* ---------- switch engine ---------- */
 const K=2302,P=2.4,OLDC=1.13,A=214,T0=.533,TAU=.197,CAP=900,INART=.47,F0=.18,F1=.82,END=1.7,V0=750,KS=.07;
 let sw=null, raf=0;
 const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function ghosts(el){
+function ghosts(el,incoming){
   const mv=el.querySelector(".mv"),cp=el.querySelector(".copy"),art=el.querySelector(".art");
   const g={mv,cp,am:[],cm:[]};
-  for(let k=0;k<3;k++){const c=mv.cloneNode(true);c.classList.add("ghost");c.style.opacity=.001;c.setAttribute("aria-hidden","true");art.appendChild(c);g.am.push(c)}
+  for(let k=0;k<3;k++){const c=mv.cloneNode(true);const v=c.querySelector(".vid");if(v){v.querySelector("video").remove();if(incoming&&!RM)v.classList.add("on");else v.remove()}c.classList.add("ghost");c.style.opacity=.001;c.setAttribute("aria-hidden","true");art.appendChild(c);g.am.push(c)}
   for(let k=0;k<5;k++){const c=cp.cloneNode(true);c.classList.add("ghost");c.style.opacity=.001;c.setAttribute("aria-hidden","true");c.inert=true;c.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1);el.appendChild(c);g.cm.push(c)}
   return g;
 }
@@ -392,7 +413,7 @@ function place(g,xa,xc,va,vc){
 function clean(el){el.querySelectorAll(".ghost").forEach(n=>n.remove());el.querySelector(".mv").style.transform="";el.querySelector(".copy").style.transform=""}
 function finish(){
   if(!sw)return;cancelAnimationFrame(raf);
-  const {from,to}=sw;clean(slides[from]);clean(slides[to]);
+  const {from,to}=sw;clean(slides[from]);clean(slides[to]);clipStop(from);
   const fe=slides[from];fe.classList.remove("is-on");fe.style.opacity="";fe.style.zIndex="";fe.style.visibility="";
   slides[to].style.opacity="";slides[to].style.zIndex="";slides[to].style.visibility="";
   sw=null;
@@ -405,9 +426,10 @@ function go(to,d,user){
   const from=cur; cur=to;
   slides[to].setAttribute("aria-hidden","false");slides[from].setAttribute("aria-hidden","true");
   if(RM){slides[from].classList.remove("is-on");slides[to].classList.add("is-on");ui(to);return restart()}
+  clipStart(to);
   const fe=slides[from],te=slides[to];
   te.classList.add("is-on");te.style.opacity=.001;te.style.zIndex=2;fe.style.zIndex=1;fe.style.opacity=1;fe.style.visibility="visible";
-  sw={from,to,d,carry,t0:performance.now(),gf:ghosts(fe),gt:ghosts(te),lastIx:CAP,uiDone:false};
+  sw={from,to,d,carry,t0:performance.now(),gf:ghosts(fe,false),gt:ghosts(te,true),lastIx:CAP,uiDone:false};
   const tick=now=>{
     const t=(now-sw.t0)/1000, f=ss((t-F0)/(F1-F0));
     te.style.opacity=Math.max(f,.001);
@@ -496,6 +518,8 @@ $("#ig").innerHTML=[["img/night.webp","48% 30%","260%"],["img/cream.webp","62% 3
 /* preload other slides */
 S.slice(1).forEach(s=>{const i=new Image();i.src=s.img});
 render();
+Promise.all(slides.map(s=>s.querySelector(".mv>img").decode().catch(()=>{}))).then(()=>{if(cur===0&&!sw)clipStart(0)});
+document.addEventListener("visibilitychange",()=>{const v=slides[cur].querySelector("video");if(document.hidden)v.pause()});
 })();
 </script>
 </body>
