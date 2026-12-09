@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dolce · Café Netanya</title>
+
+<meta name="description" content="Dolce, café à Netanya. Ice café, iced latte halva-tahini, cold brew caramel.">
+<meta name="theme-color" content="#050a16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/night.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#0b0806;color:#f3e9de;overflow-x:hidden}
+html[lang=he] body{font-family:Heebo,Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #d9a86c;outline-offset:3px}
+img{display:block}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#050a16;touch-action:pan-y}
+.slide{position:absolute;inset:0;background:var(--stage);opacity:0;visibility:hidden;z-index:0}
+.slide.is-on{opacity:1;visibility:visible;z-index:1}
+.slide .bg{position:absolute;inset:-8%;background:var(--img) center 40%/cover no-repeat;filter:blur(56px) saturate(1.05);opacity:.9}
+.slide .bg::after{content:"";position:absolute;inset:0;background:var(--stage);opacity:.35}
+.art{position:absolute;left:var(--artL);top:var(--artT);width:var(--artW);height:calc(var(--artW) * .6667);pointer-events:none}
+.mv{position:absolute;inset:0;will-change:transform}
+.mv img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);mask-composite:intersect}
+.copy{position:absolute;left:var(--copyL);top:var(--copyT);width:var(--copyW);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);z-index:4;will-change:transform}
+.pill{display:inline-flex;align-items:center;height:calc(var(--u)*43px);padding:0 calc(var(--u)*19px) 0 calc(var(--u)*20.5px);border:calc(var(--u)*1.6px) solid var(--pill);border-radius:999px;color:var(--pill);font-family:Archivo,sans-serif;font-weight:760;font-stretch:115%;font-size:calc(var(--u)*15.4px);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.h{margin-top:calc(var(--u)*12px);font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;font-size:calc(var(--u)*83px);line-height:calc(var(--u)*73px);letter-spacing:-.005em;text-transform:uppercase}
+.h span{display:block;white-space:nowrap}
+.body{margin-top:calc(var(--u)*10px);font-size:calc(var(--u)*16px);line-height:calc(var(--u)*24px);color:var(--muted)}
+.body span{display:block}
+.btns{display:flex;gap:calc(var(--u)*15px);margin-top:calc(var(--u)*18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u)*152px);height:calc(var(--u)*45px);padding:0 calc(var(--u)*20px);border-radius:999px;font-weight:600;font-size:calc(var(--u)*13.6px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{transform:translateY(-1px)}
+.btn.fill{background:var(--fill);color:var(--fillInk)}
+.btn.line{border:calc(var(--u)*1.6px) solid var(--line);color:var(--lineInk)}
+html[lang=he] .pill{font-family:Heebo,sans-serif;font-weight:700;letter-spacing:.04em}
+html[lang=he] .h{font-family:Heebo,sans-serif;font-weight:900;letter-spacing:0;line-height:calc(var(--u)*80px)}
+
+.nav{position:absolute;top:0;left:0;right:0;height:calc(var(--nu)*78px);z-index:6;color:var(--navInk,#fff);transition:color .45s;display:flex;align-items:center;padding:0 calc(var(--nu)*100px)}
+.logo{font-family:Cinzel,serif;font-weight:600;font-size:calc(var(--nu)*28px);letter-spacing:.08em}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(var(--nu)*40px);font-size:calc(var(--nu)*13.5px)}
+.links a{opacity:.96;transition:opacity .2s}
+.links a:hover{opacity:.65}
+.navR{margin-inline-start:auto;display:flex;align-items:center;gap:calc(var(--nu)*14px)}
+.lang{height:calc(var(--nu)*33px);min-width:44px;padding:0 12px;border-radius:999px;border:1.4px solid currentColor;font-size:calc(var(--nu)*13px);font-weight:600;opacity:.9}
+.cart{position:relative;display:inline-flex;align-items:center;justify-content:center;height:calc(var(--nu)*33px);min-height:33px;padding:0 calc(var(--nu)*16px);border-radius:999px;background:#cd9f6e;color:#16100a;font-weight:500;font-size:calc(var(--nu)*14.4px);overflow:visible}
+.badge{position:absolute;right:-6px;top:-6px;height:19px;min-width:19px;padding:0 5px;border-radius:999px;background:#fbf7f1;color:#16100a;font:700 11px/19px Inter,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+html[dir=rtl] .badge{right:auto;left:-6px}
+
+.arrow{position:absolute;top:var(--arrowT);z-index:6;width:max(32px,calc(var(--u)*46px));height:max(32px,calc(var(--u)*46px));border-radius:50%;background:#fafafa;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.16);transition:transform .25s}
+.arrow:hover{transform:scale(1.06)}
+.arrow svg{width:42%;height:42%;stroke:#0b0f18;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:calc(var(--nu)*20px)}#next{right:calc(var(--nu)*20px)}
+.dashes{position:absolute;top:var(--dashT);left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:calc(var(--u)*8px)}
+.dash{position:relative;width:calc(var(--u)*46px);height:max(3px,calc(var(--u)*4px));border-radius:4px;background:var(--navInk,#fff);opacity:.32;transition:opacity .45s,background .45s}
+.dash::before{content:"";position:absolute;inset:-12px -4px}
+.dash[aria-selected=true]{opacity:1}
+
+.fly{position:fixed;left:0;top:0;z-index:20;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.28));will-change:transform,opacity}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:30;max-width:min(92vw,420px);padding:14px 18px;border-radius:14px;background:#fbf7f1;color:#16100a;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* small layout */
+.hero.sm .links{display:none}
+.hero.sm .nav{padding:0 16px;height:60px}
+.hero.sm .logo{font-size:24px}
+.hero.sm .lang,.hero.sm .cart{height:36px;font-size:14px}
+.hero.sm .copy{left:16px;right:16px;width:auto}
+.hero.sm .pill{height:32px;padding:0 15px;font-size:12px;border-width:1.4px}
+.hero.sm .h{font-size:min(76px,13vw);line-height:.9;margin-top:12px}
+html[lang=he] .hero.sm .h{line-height:1}
+.hero.sm .body{font-size:15px;line-height:22px;margin-top:10px;max-width:30em}
+.hero.sm .btns{gap:10px;margin-top:16px}
+.hero.sm .btn{height:46px;min-width:0;padding:0 24px;font-size:14.5px}
+.hero.sm .btn.line{border-width:1.4px}
+.hero.sm .arrow{width:40px;height:40px}
+.hero.sm #prev{left:10px}.hero.sm #next{right:10px}
+.hero.sm .dashes{top:auto;bottom:max(20px,env(safe-area-inset-bottom));gap:7px}
+.hero.sm .dash{width:34px;height:3px}
+
+/* ---------- SECTIONS ---------- */
+.sec{padding:clamp(72px,11vw,140px) clamp(20px,6vw,96px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;height:32px;padding:0 15px;border:1.4px solid #cf9e61;border-radius:999px;color:#cf9e61;font:760 12px/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:.13em;text-transform:uppercase}
+html[lang=he] .kicker{font-family:Heebo,sans-serif;font-weight:700;letter-spacing:.04em}
+.title{margin-top:18px;font:900 clamp(44px,7vw,92px)/.92 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.005em}
+html[lang=he] .title{font-family:Heebo,sans-serif;line-height:1}
+.lead{margin-top:18px;max-width:34em;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#d2c4b4}
+
+#carte{background:#0b0806}
+.menu{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+.cat h3{font:700 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cf9e61;padding-bottom:14px;border-bottom:1px solid rgba(207,158,97,.35)}
+html[lang=he] .cat h3{font-family:Heebo,sans-serif;letter-spacing:.04em;font-size:15px}
+.item{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px solid rgba(243,233,222,.08)}
+.item b{font-weight:600;font-size:17px}
+.item i{flex:1;border-bottom:1px dotted rgba(243,233,222,.25);transform:translateY(-4px)}
+.item span{font-weight:600;color:#e8c9a0;white-space:nowrap}
+.item small{display:block;margin-top:4px;font-size:13.5px;color:#a8988a;font-weight:400}
+.item div{min-width:0}
+
+#fidelite{background:radial-gradient(120% 90% at 80% 10%,#2a1606 0,#0e0703 55%,#0a0500 100%)}
+.fid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.card{position:relative;padding:clamp(24px,3vw,36px);border-radius:24px;background:linear-gradient(145deg,#c98d55,#8f5426 60%,#6b3b17);color:#1a0f06;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .cl{font:600 24px/1 Cinzel,serif;letter-spacing:.08em;color:#fbf1e4}
+.card .cnt{font-size:14px;font-weight:600;color:#fbf1e4;opacity:.9}
+.stamps{margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stamp{aspect-ratio:1;min-height:44px;border-radius:50%;border:1.6px dashed rgba(251,241,228,.55);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.stamp svg{width:46%;height:46%;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.3,1)}
+.stamp.on{background:#fbf1e4;border-style:solid;border-color:#fbf1e4}
+.stamp.on svg{opacity:1;transform:scale(1)}
+.stamp.gift{border-color:#fbf1e4}
+.stamp.gift::after{content:attr(data-g);font:700 10px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fbf1e4}
+.stamp.gift.on::after{content:none}
+.card .hint{margin-top:22px;font-size:13.5px;color:#fbf1e4;opacity:.85}
+.card.done{animation:pop .6s cubic-bezier(.2,.7,.3,1)}
+@keyframes pop{40%{transform:scale(1.03)}}
+.ticks{margin-top:26px;display:grid;gap:12px}
+.ticks p{display:flex;gap:12px;align-items:flex-start;color:#e9dccd;font-size:16px;line-height:1.5}
+.ticks p::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#cf9e61}
+
+#infos{background:#050a16}
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:start}
+.hours{margin-top:8px}
+.hrow{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(226,232,239,.1);font-size:17px}
+.hrow span:last-child{color:#e8c9a0;font-weight:600;white-space:nowrap}
+.addr{margin-top:28px;font-size:17px;line-height:1.6;color:#c4ccd7}
+.acts{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.acts .btn{--u:1.1;min-height:48px}
+.btn.gold{background:#d0a473;color:#15100a}
+.btn.ghost{border:1.6px solid #cf9e61;color:#fff}
+
+#insta{background:#0b0806;padding-top:0}
+.ig{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ig a{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--im) var(--pos)/var(--sz) no-repeat}
+.ig a::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.0);transition:background .3s}
+.ig a:hover::after{background:rgba(0,0,0,.18)}
+.igh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.igh a{color:#cf9e61;font-weight:600}
+
+footer{background:#060403;padding:44px clamp(20px,6vw,96px) max(44px,env(safe-area-inset-bottom));color:#a8988a;font-size:14px}
+.fw{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.fw .logo{color:#f3e9de;font-size:22px}
+.sig{display:inline-flex;align-items:center;gap:10px;color:#c9b18a}
+.sig b{font:italic 600 20px/1 Cinzel,serif;letter-spacing:.02em;color:#A08043}
+.sig i{width:22px;height:1px;background:#A08043}
+
+@media (max-width:820px){
+  .menu{grid-template-columns:1fr}
+  .fid,.inf{grid-template-columns:1fr}
+  .ig{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero" id="hero" aria-roledescription="carrousel" aria-label="Nos boissons signature">
+  <header class="nav">
+    <a class="logo" href="#hero" aria-label="Dolce, accueil">DOLCE</a>
+    <nav class="links" aria-label="Menu">
+      <a href="#carte" data-k="nCarte"></a><a href="#fidelite" data-k="nFid"></a><a href="#infos" data-k="nInfos"></a><a href="#insta" data-k="nInsta"></a>
+    </nav>
+    <div class="navR">
+      <button class="lang" id="lang" type="button" aria-label="עברית">עב</button>
+      <a class="cart" id="cart" href="#carte" aria-label="Commande"><span data-k="cart"></span></a>
+    </div>
+  </header>
+
+  <div class="slides" id="slides"></div>
+
+  <button class="arrow" id="prev" type="button" data-k-aria="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arrow" id="next" type="button" data-k-aria="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dashes" id="dashes" role="tablist"></div>
+</section>
+
+<section class="sec" id="carte">
+  <div class="wrap">
+    <span class="kicker" data-k="carteK"></span>
+    <h2 class="title" data-k="carteT"></h2>
+    <p class="lead" data-k="carteL"></p>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section class="sec" id="fidelite">
+  <div class="wrap fid">
+    <div>
+      <span class="kicker" data-k="fidK"></span>
+      <h2 class="title" data-k="fidT"></h2>
+      <p class="lead" data-k="fidL"></p>
+      <div class="ticks"><p data-k="fid1"></p><p data-k="fid2"></p><p data-k="fid3"></p></div>
+    </div>
+    <div class="card" id="card">
+      <div class="top"><span class="cl">DOLCE</span><span class="cnt" id="cnt"></span></div>
+      <div class="stamps" id="stamps"></div>
+      <p class="hint" data-k="fidHint"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="infos">
+  <div class="wrap inf">
+    <div>
+      <span class="kicker" data-k="infK"></span>
+      <h2 class="title" data-k="infT"></h2>
+      <p class="addr" data-k="addr"></p>
+      <div class="acts">
+        <a class="btn gold" href="https://waze.com/ul?q=Kikar%20HaAtzmaut%20Netanya&navigate=yes" target="_blank" rel="noopener" data-k="waze"></a>
+        <button class="btn ghost" type="button" data-demo="wa" data-k="wa"></button>
+      </div>
+    </div>
+    <div class="hours" id="hours"></div>
+  </div>
+</section>
+
+<section class="sec" id="insta">
+  <div class="wrap">
+    <div class="igh">
+      <div><span class="kicker" data-k="igK"></span><h2 class="title" data-k="igT"></h2></div>
+      <a href="#insta" data-demo="ig">@dolce.netanya</a>
+    </div>
+    <div class="ig" id="ig"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fw">
+    <span class="logo">DOLCE</span>
+    <span data-k="foot"></span>
+    <a class="sig" href="https://madebyld.studio" target="_blank" rel="noopener"><i></i><span>made by</span><b>LD</b></a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const T={
+fr:{nCarte:"La carte",nFid:"Fidélité",nInfos:"Nous trouver",nInsta:"Instagram",cart:"Commande",prev:"Boisson précédente",next:"Boisson suivante",
+order:"Commander",menuBtn:"Voir la carte",
+carteK:"Fait maison",carteT:"La carte",carteL:"Nos glacés sont préparés à la minute, avec un espresso torréfié pour nous. Et il y a toujours quelque chose à grignoter à côté.",
+fidK:"Carte fidélité",fidT:"La 10e est offerte",fidL:"Une carte de fidélité directement sur le téléphone. Le client la garde dans son wallet et la tamponne en scannant un QR au comptoir.",
+fid1:"Pas d'appli à télécharger",fid2:"Le café voit qui revient, et quand",fid3:"Une offre envoyée aux clients fidèles en un clic",
+fidHint:"Essaie : touche les cases pour tamponner la carte.",stamp:"Tampon",gift:"Offert",cnt:n=>n>=10?"Boisson offerte !":`${n} / 10`,
+infK:"Netanya",infT:"Passe nous voir",addr:"Kikar HaAtzmaut, Netanya. À deux minutes de la plage, avec une terrasse à l'ombre.",waze:"Y aller avec Waze",wa:"Écrire sur WhatsApp",
+hours:[["Dimanche au jeudi","7h à 20h"],["Vendredi","7h à 14h"],["Motsé Chabbat","19h30 à 23h"]],
+igK:"Instagram",igT:"Ça se passe ici",
+foot:"© 2026 Dolce Netanya · Site de démonstration",
+demo:{order:"Démo : sur le vrai site, la commande part directement au comptoir.",wa:"Démo : ici, ça ouvre le WhatsApp du café.",ig:"Démo : ici, ça ouvre l'Instagram du café."},
+added:n=>`Commande, ${n} article${n>1?"s":""}`,
+slides:[
+ {pill:"Glacé maison",h:["Ice","Café"],b:["Le grand classique israélien, mixé à la minute avec notre espresso.","Frais, onctueux, sans compromis."],alt:"Gobelet Dolce bleu nuit à côté d'un ice café, avec glaçons et grains de café"},
+ {pill:"Halva & tahini",h:["Iced","Latte"],b:["Un latte glacé marbré de tahini, avec des éclats de halva.","Le goût d'ici, en version fraîche."],alt:"Gobelet Dolce crème à côté d'un iced latte marbré de tahini, avec des morceaux de halva"},
+ {pill:"Caramel salé",h:["Cold","Brew"],b:["Infusé 18 heures à froid, puis relevé de caramel doré.","Intense, doux et terriblement lisse."],alt:"Gobelet Dolce cuivré à côté d'un cold brew au caramel, avec des cubes de caramel et des grains de café"}],
+menu:[["Les glacés",[["Ice café","Le classique, mixé minute","22 ₪"],["Iced latte halva-tahini","Tahini, éclats de halva","26 ₪"],["Cold brew caramel salé","Infusé 18 h à froid","24 ₪"],["Ice café décaféiné","","22 ₪"]]],
+ ["Les chauds",[["Espresso","","9 ₪"],["Café hafouch","Le latte à l'israélienne","14 ₪"],["Cappuccino","","15 ₪"],["Americano","","12 ₪"]]],
+ ["À grignoter",[["Croissant aux amandes","Cuit chaque matin","16 ₪"],["Bourekas fromage","","14 ₪"],["Cookie halva","Notre signature","12 ₪"]]]]
+},
+he:{nCarte:"תפריט",nFid:"מועדון",nInfos:"איך מגיעים",nInsta:"אינסטגרם",cart:"ההזמנה",prev:"המשקה הקודם",next:"המשקה הבא",
+order:"להזמנה",menuBtn:"לתפריט",
+carteK:"תוצרת בית",carteT:"התפריט",carteL:"המשקאות הקרים שלנו מוכנים ברגע, עם אספרסו שנקלה במיוחד בשבילנו. ותמיד יש משהו טוב לנשנש לצד.",
+fidK:"כרטיסיית מועדון",fidT:"העשירית עלינו",fidL:"כרטיסייה דיגיטלית ישר בטלפון. הלקוח שומר אותה בארנק הדיגיטלי ומחתים אותה בסריקת QR בקופה.",
+fid1:"בלי אפליקציה להוריד",fid2:"בית הקפה רואה מי חוזר, ומתי",fid3:"מבצע ללקוחות הקבועים בלחיצה אחת",
+fidHint:"נסו: געו בעיגולים כדי להחתים את הכרטיסייה.",stamp:"חותמת",gift:"מתנה",cnt:n=>n>=10?"המשקה עלינו!":`${n} / 10`,
+infK:"נתניה",infT:"בואו לבקר",addr:"כיכר העצמאות, נתניה. שתי דקות מהים, עם מרפסת מוצלת.",waze:"ניווט ב-Waze",wa:"כתבו לנו בוואטסאפ",
+hours:[["ראשון עד חמישי","07:00 עד 20:00"],["שישי","07:00 עד 14:00"],["מוצאי שבת","19:30 עד 23:00"]],
+igK:"אינסטגרם",igT:"זה קורה כאן",
+foot:"© 2026 Dolce נתניה · אתר הדגמה",
+demo:{order:"הדגמה: באתר האמיתי ההזמנה נשלחת ישר לדלפק.",wa:"הדגמה: כאן נפתח הוואטסאפ של בית הקפה.",ig:"הדגמה: כאן נפתח האינסטגרם של בית הקפה."},
+added:n=>`ההזמנה, ${n} פריטים`,
+slides:[
+ {pill:"קר של הבית",h:["אייס","קפה"],b:["הקלאסיקה הישראלית, מוכנה ברגע עם האספרסו שלנו.","קר, קטיפתי, בלי פשרות."],alt:"כוס Dolce כחולה ליד אייס קפה, עם קוביות קרח ופולי קפה"},
+ {pill:"חלבה וטחינה",h:["אייס","לאטה"],b:["לאטה קר עם עורקי טחינה ופירורי חלבה.","הטעם של כאן, בגרסה קרה."],alt:"כוס Dolce בצבע שמנת ליד אייס לאטה עם טחינה ופירורי חלבה"},
+ {pill:"קרמל מלוח",h:["קולד","ברו"],b:["חליטה קרה של 18 שעות, עם נגיעה של קרמל זהוב.","עוצמתי, מתוק וחלק עד הסוף."],alt:"כוס Dolce נחושת ליד קולד ברו עם קרמל, קוביות קרמל ופולי קפה"}],
+menu:[["משקאות קרים",[["אייס קפה","הקלאסיקה, מוכן ברגע","22 ₪"],["אייס לאטה חלבה וטחינה","טחינה ופירורי חלבה","26 ₪"],["קולד ברו קרמל מלוח","חליטה קרה של 18 שעות","24 ₪"],["אייס קפה נטול קפאין","","22 ₪"]]],
+ ["משקאות חמים",[["אספרסו","","9 ₪"],["הפוך","","14 ₪"],["קפוצ'ינו","","15 ₪"],["אמריקנו","","12 ₪"]]],
+ ["לנשנש",[["קרואסון שקדים","נאפה כל בוקר","16 ₪"],["בורקס גבינה","","14 ₪"],["עוגיית חלבה","המנה שלנו","12 ₪"]]]]
+}};
+
+const S=[
+ {img:"img/night.webp",stage:"#050a16",ink:"#e6ebf2",muted:"#c0c8d4",pill:"#cf9e61",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#1d2a5a",cupInk:"#efe6d6"},
+ {img:"img/cream.webp",stage:"#8d96a2",ink:"#0b0d14",muted:"#2c3240",pill:"#6e4718",fill:"#2a1a0c",fillInk:"#fbf1e4",line:"#0b0d14",lineInk:"#0b0d14",nav:"#0b0d14",cup:"#efe7da",cupInk:"#4a2c14"},
+ {img:"img/caramel.webp",stage:"#0d0602",ink:"#f3e9de",muted:"#d8c8b6",pill:"#d9a86c",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#b0683a",cupInk:"#fbf1e4"}];
+
+const $=s=>document.querySelector(s), hero=$("#hero"), slidesEl=$("#slides"), dashesEl=$("#dashes"), cart=$("#cart");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L="fr", cur=0, count=0, U=1;
+
+/* build slides */
+const slides=S.map((s,i)=>{
+  const el=document.createElement("article");
+  el.className="slide"+(i===0?" is-on":"");
+  el.setAttribute("role","group");el.setAttribute("aria-roledescription","slide");
+  for(const [k,v] of Object.entries({"--stage":s.stage,"--ink":s.ink,"--muted":s.muted,"--pill":s.pill,"--fill":s.fill,"--fillInk":s.fillInk,"--line":s.line,"--lineInk":s.lineInk,"--img":`url(${s.img})`})) el.style.setProperty(k,v);
+  el.innerHTML=`<div class="bg"></div><div class="art"><div class="mv"><img src="${s.img}" alt="" width="1536" height="1024" ${i?'loading="eager"':'fetchpriority="high"'} decoding="async"></div></div>
+  <div class="copy"><span class="pill"></span><${i?"h2":"h1"} class="h"><span></span><span></span></${i?"h2":"h1"}><p class="body"><span></span><span></span></p>
+  <div class="btns"><a class="btn fill" href="#carte" data-order></a><a class="btn line" href="#carte"></a></div></div>`;
+  slidesEl.appendChild(el);
+  const d=document.createElement("button");d.className="dash";d.type="button";d.setAttribute("role","tab");d.setAttribute("aria-selected",i===0);
+  d.addEventListener("click",()=>{if(i!==cur)go(i,i<cur?-1:1,true)});dashesEl.appendChild(d);
+  return el;
+});
+const dashes=[...dashesEl.children];
+
+/* text */
+function render(){
+  const t=T[L];
+  document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-k-aria]").forEach(e=>e.setAttribute("aria-label",t[e.dataset.kAria]));
+  slides.forEach((el,i)=>{const s=t.slides[i];
+    el.querySelector(".pill").textContent=s.pill;
+    const h=el.querySelectorAll(".h span");h[0].textContent=s.h[0];h[1].textContent=s.h[1];
+    const b=el.querySelectorAll(".body span");b[0].textContent=s.b[0];b[1].textContent=s.b[1];
+    el.querySelector(".fill").textContent=t.order;el.querySelector(".line").textContent=t.menuBtn;
+    el.querySelector("img").alt=s.alt;el.setAttribute("aria-label",`${i+1} / 3`);
+    dashes[i].setAttribute("aria-label",s.h.join(" "));
+  });
+  $("#menu").innerHTML=t.menu.map(([c,items])=>`<div class="cat"><h3>${c}</h3>${items.map(([n,d,p])=>`<div class="item"><div><b>${n}</b>${d?`<small>${d}</small>`:""}</div><i></i><span>${p}</span></div>`).join("")}</div>`).join("");
+  $("#hours").innerHTML=t.hours.map(([a,b])=>`<div class="hrow"><span>${a}</span><span>${b}</span></div>`).join("");
+  const lb=$("#lang");lb.textContent=L==="fr"?"עב":"FR";lb.setAttribute("aria-label",L==="fr"?"עברית":"Français");
+  cart.setAttribute("aria-label",count?t.added(count):t.cart);
+  buildStamps();fit();
+}
+$("#lang").addEventListener("click",()=>{L=L==="fr"?"he":"fr";render()});
+
+/* layout */
+function fit(){
+  const W=hero.clientWidth,H=hero.clientHeight, sm=W<=820||H>W;
+  hero.classList.toggle("sm",sm);
+  const st=hero.style;
+  const nu=Math.min(W/1440,Math.max(H/900,.8));
+  st.setProperty("--nu",Math.max(.7,nu));
+  if(!sm){
+    const u=Math.min(W/1440,H/900);U=u;
+    const ox=(W-1440*u)/2, oy=(H-900*u)/2;
+    st.setProperty("--u",u);
+    st.setProperty("--artW",1000*u+"px");st.setProperty("--artL",ox+220*u+"px");st.setProperty("--artT",oy+40*u+"px");
+    st.setProperty("--copyW",800*u+"px");st.setProperty("--copyL",ox+320*u+"px");st.setProperty("--copyT",oy+522*u+"px");
+    st.setProperty("--arrowT",oy+300*u+"px");st.setProperty("--dashT",oy+866*u+"px");
+  }else{
+    U=W/600;st.setProperty("--u",1);
+    const copyH=Math.max(250,...slides.map(s=>s.querySelector(".copy").offsetHeight));
+    let artW=Math.min(W*1.75,(H-copyH-130)*1.5/0.74);
+    const artH=artW*.6667, top0=56-artH*.06, prodB=top0+artH*.72;
+    let spare=H-(prodB+copyH+64); const sh=Math.max(0,Math.min(110,spare*.45));
+    st.setProperty("--artW",artW+"px");st.setProperty("--artL",W/2-artW*.493+"px");st.setProperty("--artT",top0+sh+"px");
+    st.setProperty("--copyW",W-32+"px");st.setProperty("--copyL","16px");st.setProperty("--copyT",prodB+sh+4+"px");
+    st.setProperty("--arrowT",top0+sh+artH*.42-20+"px");
+  }
+}
+addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
+
+/* nav color */
+function ui(i){hero.style.setProperty("--navInk",S[i].nav);dashes.forEach((d,j)=>d.setAttribute("aria-selected",j===i));
+  document.querySelector('meta[name=theme-color]').content=S[i].stage}
+ui(0);
+
+/* ---------- switch engine ---------- */
+const K=2302,P=2.4,OLDC=1.13,A=214,T0=.533,TAU=.197,CAP=900,INART=.47,F0=.18,F1=.82,END=1.7,V0=750,KS=.07;
+let sw=null, raf=0;
+const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function ghosts(el){
+  const mv=el.querySelector(".mv"),cp=el.querySelector(".copy"),art=el.querySelector(".art");
+  const g={mv,cp,am:[],cm:[]};
+  for(let k=0;k<3;k++){const c=mv.cloneNode(true);c.classList.add("ghost");c.style.opacity=.001;c.setAttribute("aria-hidden","true");art.appendChild(c);g.am.push(c)}
+  for(let k=0;k<5;k++){const c=cp.cloneNode(true);c.classList.add("ghost");c.style.opacity=.001;c.setAttribute("aria-hidden","true");c.inert=true;c.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1);el.appendChild(c);g.cm.push(c)}
+  return g;
+}
+function place(g,xa,xc,va,vc){
+  const u=U;
+  g.mv.style.transform=`translate3d(${xa*u}px,0,0)`;g.cp.style.transform=`translate3d(${xc*u}px,0,0)`;
+  const La=Math.min(220,Math.max(0,va-V0)*KS), Lc=Math.min(220,Math.max(0,vc-V0)*KS);
+  const sa=-Math.sign(xa||1), sc=-Math.sign(xc||1);
+  g.am.forEach((c,k)=>{const o=(k+1)/3*La*sa; c.style.transform=`translate3d(${(xa+o)*u}px,0,0)`; c.style.opacity=La<1.5?.001:[.5,.33,.25][k]});
+  const w=1-.75*Math.min(1,Lc/20);
+  g.cm.forEach((c,k)=>{const o=(k+1)/5*Lc*sc; c.style.transform=`translate3d(${(xc+o)*u}px,0,0)`; c.style.opacity=Lc<1.5?.001:w*.6});
+}
+function clean(el){el.querySelectorAll(".ghost").forEach(n=>n.remove());el.querySelector(".mv").style.transform="";el.querySelector(".copy").style.transform=""}
+function finish(){
+  if(!sw)return;cancelAnimationFrame(raf);
+  const {from,to}=sw;clean(slides[from]);clean(slides[to]);
+  const fe=slides[from];fe.classList.remove("is-on");fe.style.opacity="";fe.style.zIndex="";fe.style.visibility="";
+  slides[to].style.opacity="";slides[to].style.zIndex="";slides[to].style.visibility="";
+  sw=null;
+}
+function go(to,d,user){
+  to=(to+3)%3; if(to===cur&&!sw)return;
+  let carry=0;
+  if(sw){carry=sw.lastIx*sw.d; finish();}
+  slides.forEach((s,i)=>{if(i!==cur&&i!==to){s.classList.remove("is-on");s.style.opacity="";s.style.visibility=""}});
+  const from=cur; cur=to;
+  slides[to].setAttribute("aria-hidden","false");slides[from].setAttribute("aria-hidden","true");
+  if(RM){slides[from].classList.remove("is-on");slides[to].classList.add("is-on");ui(to);return restart()}
+  const fe=slides[from],te=slides[to];
+  te.classList.add("is-on");te.style.opacity=.001;te.style.zIndex=2;fe.style.zIndex=1;fe.style.opacity=1;fe.style.visibility="visible";
+  sw={from,to,d,carry,t0:performance.now(),gf:ghosts(fe),gt:ghosts(te),lastIx:CAP,uiDone:false};
+  const tick=now=>{
+    const t=(now-sw.t0)/1000, f=ss((t-F0)/(F1-F0));
+    te.style.opacity=Math.max(f,.001);
+    if(f>=.5&&!sw.uiDone){sw.uiDone=true;ui(to)}
+    if(f<1){const ox=-K*Math.pow(t,P), v=K*P*Math.pow(t,P-1);
+      place(sw.gf,d*ox+carry*INART,d*ox*OLDC+carry,v,v*OLDC)}
+    else if(fe.style.visibility!=="hidden"){fe.style.visibility="hidden"}
+    let ix=A*Math.exp(-(t-T0)/TAU), capped=ix>=CAP; if(capped)ix=CAP; sw.lastIx=ix;
+    const sp=capped?0:ix/TAU;
+    place(sw.gt,d*INART*ix,d*ix,INART*sp,sp);
+    if(t>=END){finish();return}
+    raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+  if(user)restart();
+}
+$("#prev").addEventListener("click",()=>{go(cur-1,-1,true)});
+$("#next").addEventListener("click",()=>{go(cur+1,1,true)});
+
+/* autoplay */
+let timer=0, inView=true;
+function restart(){clearInterval(timer);if(RM)return;timer=setInterval(()=>{if(inView&&!document.hidden)go(cur+1,1)},4500)}
+new IntersectionObserver(e=>{inView=e[0].isIntersecting&&e[0].intersectionRatio>.5},{threshold:[0,.5,1]}).observe(hero);
+restart();
+
+/* swipe + keys */
+let tx=0,ty=0,tt=0;
+hero.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now()},{passive:true});
+hero.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){const n=dx<0?1:-1; const dir=L==="he"?-n:n; go(cur+dir,dir,true)}},{passive:true});
+addEventListener("keydown",e=>{if(!inView||e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight")go(cur+1,1,true);if(e.key==="ArrowLeft")go(cur-1,-1,true)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)restart()});
+
+/* toast */
+const toast=$("#toast");let tt2=0;
+function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt2);tt2=setTimeout(()=>toast.classList.remove("show"),3200)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(b){e.preventDefault();say(T[L].demo[b.dataset.demo])}});
+
+/* order: cup flies to cart */
+function cupSVG(s){return `<svg viewBox="0 0 60 92" width="100%" height="100%"><path d="M8 14h44l-5 74a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="${s.cup}"/><rect x="5" y="6" width="50" height="10" rx="4" fill="${s.cup}" style="filter:brightness(1.12)"/><rect x="11" y="1" width="38" height="7" rx="3.5" fill="${s.cup}" style="filter:brightness(1.2)"/><text x="30" y="50" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="9.5" letter-spacing=".5" fill="${s.cupInk}">DOLCE</text></svg>`}
+function bump(){
+  count++;let b=cart.querySelector(".badge");const first=!b;
+  if(!b){b=document.createElement("span");b.className="badge";cart.appendChild(b)}
+  b.textContent=count;cart.setAttribute("aria-label",T[L].added(count));
+  if(!RM){cart.animate([{transform:"scale(1)"},{transform:"scale(1.14,.84)",offset:.28},{transform:"scale(.95,1.08)",offset:.58},{transform:"scale(1.02,.98)",offset:.8},{transform:"scale(1)"}],{duration:560,easing:"ease-out"});
+  b.animate([{transform:`scale(${first?0:1})`},{transform:"scale(1.35)",offset:.45},{transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"})}
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-order]");if(!o||o.closest(".ghost"))return;e.preventDefault();restart();
+  const i=slides.indexOf(o.closest(".slide")), s=S[i];
+  if(RM){bump();say(T[L].demo.order);return}
+  const r=slides[i].querySelector(".mv img").getBoundingClientRect();
+  const h0=r.height*.54, w0=h0*60/92, sx=r.left+r.width*.382, sy=r.top+r.height*.35;
+  const cr=cart.getBoundingClientRect(), ex=cr.left+cr.width/2, ey=cr.top+cr.height*.55;
+  const end=.95*cr.height/h0, cx=sx+.8*(ex-sx), cy=Math.max(6,ey-80), dir=ex>sx?1:-1;
+  const f=document.createElement("div");f.className="fly";f.style.width=w0+"px";f.style.height=h0+"px";f.innerHTML=cupSVG(s);document.body.appendChild(f);
+  const t0=performance.now(), D=1050, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{let p=Math.min(1,(now-t0)/D), t=ease(p);
+    const x=(1-t)*(1-t)*sx+2*(1-t)*t*cx+t*t*ex, y=(1-t)*(1-t)*sy+2*(1-t)*t*cy+t*t*ey;
+    const lift=p<.14?1+.06*Math.sin(p/.14*Math.PI/2):1.06, sc=lift*(1+(end-1)*Math.pow(t,.6));
+    f.style.transform=`translate3d(${x-w0/2}px,${y-h0/2}px,0) rotate(${dir*14*Math.sin(Math.PI*t)}deg) scale(${sc})`;
+    f.style.opacity=p>.9?1-(p-.9)/.1:1;
+    if(p<1)requestAnimationFrame(step);else{f.remove();bump();say(T[L].demo.order)}};
+  requestAnimationFrame(step);
+});
+
+/* loyalty card */
+let stampsOn=3;
+function buildStamps(){
+  const t=T[L],box=$("#stamps");
+  box.innerHTML=Array.from({length:10},(_,i)=>`<button type="button" class="stamp${i===9?" gift":""}${i<stampsOn?" on":""}" data-g="${t.gift}" aria-pressed="${i<stampsOn}" aria-label="${t.stamp} ${i+1}"><svg viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" fill="#7a4520"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#7a4520" stroke-width="1.8"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" fill="none" stroke="#7a4520" stroke-width="1.4" stroke-linecap="round"/></svg></button>`).join("");
+  $("#cnt").textContent=t.cnt(stampsOn);
+}
+$("#stamps").addEventListener("click",e=>{const b=e.target.closest(".stamp");if(!b)return;
+  const i=[...b.parentNode.children].indexOf(b);
+  stampsOn = i<stampsOn ? i : Math.min(10,stampsOn+1);
+  if(stampsOn>=10){const c=$("#card");c.classList.remove("done");void c.offsetWidth;c.classList.add("done")}
+  buildStamps();
+});
+
+/* instagram tiles: crops of the shots */
+$("#ig").innerHTML=[["img/night.webp","48% 30%","260%"],["img/cream.webp","62% 38%","240%"],["img/caramel.webp","40% 30%","250%"],["img/cream.webp","30% 30%","300%"]]
+ .map(([im,pos,sz])=>`<a href="#insta" data-demo="ig" aria-label="Instagram @dolce.netanya" style="--im:url(${im});--pos:${pos};--sz:${sz}"></a>`).join("");
+
+/* preload other slides */
+S.slice(1).forEach(s=>{const i=new Image();i.src=s.img});
+render();
+})();
+</script>
+</body>
+</html>
