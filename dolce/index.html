@@ -296,9 +296,8 @@ menu:[["משקאות קרים",[["אייס קפה","הקלאסיקה, מוכן �
  ["לנשנש",[["קרואסון שקדים","נאפה כל בוקר","16 ₪"],["בורקס גבינה","","14 ₪"],["עוגיית חלבה","המנה שלנו","12 ₪"]]]]
 }};
 
-const CF="https://d8j0ntlcm91z4.cloudfront.net/user_3LAzeYrcZ7wVrLNbfOom1CSlqSy/";
-const PRE=["hf_20261209_224951_01a795c1-ded4-4520-a983-0ec9b9232b82.png","hf_20261209_224951_e6a5d6e8-f79e-426c-8981-30f71ad77cbc.png","hf_20261209_224951_2d1c62ab-ba33-4a36-afce-56a29d1c17dc.png"].map(f=>CF+f);
-const VID=["hf_20261209_225123_7177af4d-e5e9-4623-856f-201a05ef3e19.mp4","hf_20261209_225123_821f2396-e71e-4f38-9e33-354c64a4fd65.mp4","hf_20261209_225340_60ec7561-7604-408b-8217-e37020ca4adb.mp4"].map(f=>CF+f);
+const PRE=["night","cream","caramel"].map(k=>`clips/${k}-pre.jpg`);
+const VID=["night","cream","caramel"].map(k=>`clips/${k}.mp4`);
 const S=[
  {pre:PRE[0],vid:VID[0],img:"img/night.webp",stage:"#050a16",ink:"#e6ebf2",muted:"#c0c8d4",pill:"#cf9e61",fill:"#d0a473",fillInk:"#15100a",line:"#cf9e61",lineInk:"#ffffff",nav:"#ffffff",cup:"#1d2a5a",cupInk:"#efe6d6"},
  {pre:PRE[1],vid:VID[1],img:"img/cream.webp",stage:"#8d96a2",ink:"#0b0d14",muted:"#2c3240",pill:"#6e4718",fill:"#2a1a0c",fillInk:"#fbf1e4",line:"#0b0d14",lineInk:"#0b0d14",nav:"#0b0d14",cup:"#efe7da",cupInk:"#4a2c14"},
@@ -388,6 +387,7 @@ function clipStart(i){
   if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(show);else v.addEventListener("playing",show,{once:true});
   v.play().catch(()=>{box.classList.remove("on")});
 }
+window.__clip=(i)=>clipStart(i);
 function clipStop(i){const el=slides[i],box=el.querySelector(".vid"),v=box.querySelector("video");try{v.pause()}catch(e){}v.classList.remove("on");box.classList.remove("on")}
 slides.forEach(el=>{const v=el.querySelector("video");v.addEventListener("error",()=>el.querySelector(".vid").classList.remove("on"))});
 /* ---------- switch engine ---------- */
