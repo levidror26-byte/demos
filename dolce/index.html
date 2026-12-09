@@ -25,7 +25,7 @@ img{display:block}
 .hero{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#050a16;touch-action:pan-y}
 .slide{position:absolute;inset:0;background:var(--stage);opacity:0;visibility:hidden;z-index:0}
 .slide.is-on{opacity:1;visibility:visible;z-index:1}
-.slide .bg{position:absolute;inset:-8%;background:var(--img) center 40%/cover no-repeat;filter:blur(56px) saturate(1.05);opacity:.9}
+.slide .bg{position:absolute;inset:-8%;background:var(--bgimg) center 40%/cover no-repeat;opacity:.9}
 .slide .bg::after{content:"";position:absolute;inset:0;background:var(--stage);opacity:.35}
 .art{position:absolute;left:var(--artL);top:var(--artT);width:var(--artW);height:calc(var(--artW) * .6667);pointer-events:none}
 .mv{position:absolute;inset:0;will-change:transform}
@@ -313,7 +313,7 @@ const slides=S.map((s,i)=>{
   const el=document.createElement("article");
   el.className="slide"+(i===0?" is-on":"");
   el.setAttribute("role","group");el.setAttribute("aria-roledescription","slide");
-  for(const [k,v] of Object.entries({"--stage":s.stage,"--ink":s.ink,"--muted":s.muted,"--pill":s.pill,"--fill":s.fill,"--fillInk":s.fillInk,"--line":s.line,"--lineInk":s.lineInk,"--img":`url(${s.img})`})) el.style.setProperty(k,v);
+  for(const [k,v] of Object.entries({"--stage":s.stage,"--ink":s.ink,"--muted":s.muted,"--pill":s.pill,"--fill":s.fill,"--fillInk":s.fillInk,"--line":s.line,"--lineInk":s.lineInk,"--img":`url(${s.img})`,"--bgimg":`url(${s.img.replace(".webp","-bg.webp")})`})) el.style.setProperty(k,v);
   el.innerHTML=`<div class="bg"></div><div class="art"><div class="mv"><img src="${s.img}" alt="" width="1536" height="1024" ${i?'loading="eager"':'fetchpriority="high"'} decoding="async"><div class="vid"><img class="pre" src="${s.pre}" alt="" decoding="async"><video muted playsinline disablepictureinpicture preload="${i?'metadata':'auto'}" src="${s.vid}"></video></div></div></div>
   <div class="copy"><span class="pill"></span><${i?"h2":"h1"} class="h"><span></span><span></span></${i?"h2":"h1"}><p class="body"><span></span><span></span></p>
   <div class="btns"><a class="btn fill" href="#carte" data-order></a><a class="btn line" href="#carte"></a></div></div>`;
@@ -451,7 +451,7 @@ $("#next").addEventListener("click",()=>{go(cur+1,1,true)});
 
 /* autoplay */
 let timer=0, inView=true;
-function restart(){clearInterval(timer);if(RM)return;timer=setInterval(()=>{if(inView&&!document.hidden)go(cur+1,1)},4500)}
+function restart(){clearInterval(timer);if(RM||window.__noAuto)return;timer=setInterval(()=>{if(inView&&!document.hidden)go(cur+1,1)},4500)}
 new IntersectionObserver(e=>{inView=e[0].isIntersecting&&e[0].intersectionRatio>.5},{threshold:[0,.5,1]}).observe(hero);
 restart();
 
