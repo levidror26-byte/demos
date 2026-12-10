@@ -426,7 +426,8 @@ function go(to,d,user){
   const from=cur; cur=to;
   slides[to].setAttribute("aria-hidden","false");slides[from].setAttribute("aria-hidden","true");
   if(RM){slides[from].classList.remove("is-on");slides[to].classList.add("is-on");ui(to);return restart()}
-  clipStart(to);
+  {const bx=slides[to].querySelector(".vid");bx.classList.add("on");bx.querySelector("video").classList.remove("on");}
+  setTimeout(()=>{if(cur===to)clipStart(to)},380);
   const fe=slides[from],te=slides[to];
   te.classList.add("is-on");te.style.opacity=.001;te.style.zIndex=2;fe.style.zIndex=1;fe.style.opacity=1;fe.style.visibility="visible";
   sw={from,to,d,carry,t0:performance.now(),gf:ghosts(fe,false),gt:ghosts(te,true),lastIx:CAP,uiDone:false};
