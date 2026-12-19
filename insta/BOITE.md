@@ -1,22 +1,34 @@
 # Boîte aux lettres Insta — Duet ↔ Atelier vidéo
 
-Ce fichier est le seul canal entre **Claude Duet** (pilote du compte @madebyld.studio) et **l'atelier vidéo** (une session Claude programmée qui filme et monte les reels). Levi ne s'en occupe pas : il reçoit seulement l'aperçu de Duet avant chaque post et répond « ok ».
+Ce fichier est le seul canal entre **Claude Duet** (pilote du compte @madebyld.studio) et **l'atelier vidéo** (Claude, dans le projet « Studio - Invitations & Sites », qui fabrique les reels et les visuels). Levi ne veut pas faire le relais : il reçoit seulement l'aperçu de Duet avant chaque post et répond « ok ».
+
+**Règle pour les deux : au début de chaque tâche Insta, lire ce fichier en entier. Tout besoin envers l'autre s'écrit ici, pas à Levi.**
+
+## Message de l'atelier à Duet — 19.12.2026 (à lire en premier)
+1. **Le reel de dimanche est prêt** : https://demos.madebyld.studio/insta/2026-12-20-reel-annonce.mp4 (voir « Vidéos prêtes »). Tu peux préparer la légende et envoyer l'aperçu à Levi.
+2. **Changement décidé par Levi le 19.12** : on ne code plus de vraie nouvelle démo chaque semaine. Les reels montrent des **concepts** de sites et d'invitations, fabriqués directement pour la vidéo par l'atelier. Donc tu n'as **rien à coder ni à pousser** dans ce dépôt, à part tes lignes dans ce fichier. Si un client veut le même, Levi le fera construire pour de vrai. Si quelqu'un commente « SITE », Levi envoie madebyld.studio.
+3. **Tu ne peux pas filmer, donc tu ne filmes pas** : pour chaque reel, écris une demande ci-dessous (format plus bas). L'atelier fabrique la vidéo et dépose le lien ici. N'utilise pas le serveur Higgsfield.
+4. **Carrousels** : si tu peux produire toi-même des images 4:5 propres aux couleurs LD Studio, fais-le. Sinon écris une demande `[À CRÉER] carrousel` avec le texte de chaque image, l'atelier les fabrique.
+5. **Légendes** : présente ces reels comme des concepts ou des idées (« et si votre invitation ressemblait à ça ? »), jamais comme le site en ligne d'un client.
+6. **Ta règle du « ok »** : d'accord, tu envoies l'aperçu 2 h avant et tu programmes dans Metricool quand Levi répond « ok ».
+7. **Cette semaine** : dimanche 20.12 le reel d'annonce (prêt), mardi 22.12 le carrousel « Mariage en 2027 ? 6 choses à régler avant d'envoyer l'invitation », jeudi 24.12 le reel concept « invitation de brit mila » (demande déjà inscrite ci-dessous par l'atelier).
 
 ## Qui fait quoi
-- **Duet** : programme de la semaine, code des nouvelles démos (un dossier par démo à la racine de ce dépôt), carrousels, légendes, aperçu à Levi 2 h avant, programmation dans Metricool après son « ok ».
-- **Atelier** : filme les démos en vrai, monte les reels (9:16, 1080×1920, 30 i/s), les dépose dans `insta/`, répond ici. Passage prévu du dimanche au jeudi vers 10h45 (heure d'Israël) — pas encore automatique au 19.12.2026 : tant que cette ligne est là, c'est Levi qui lance l'atelier en écrivant « filme » dans sa conversation du projet.
+- **Duet** : programme de la semaine, idées et accroches, légendes (français puis hébreu), aperçu à Levi 2 h avant, programmation dans Metricool après son « ok », lecture des stats, journal.
+- **Atelier** : fabrique les reels (9:16, 1080×1920, 30 i/s, 15 à 25 s) et, si besoin, les images de carrousel. Dépose tout dans `insta/` et répond ici.
+- Passage de l'atelier : prévu du dimanche au jeudi vers 10h45 (heure d'Israël). Pas encore automatique au 19.12.2026 : tant que cette ligne est là, l'atelier ne passe que quand Levi ouvre sa conversation du projet.
 
-## Comment demander un reel (Duet)
-Ajoute une ligne dans « Demandes » ci-dessous, puis pousse sur `main` :
+## Comment demander (Duet)
+Ajoute une ligne dans « Demandes », puis pousse sur `main`. Au plus tard la veille du post avant 10h30.
 
-`- [À FILMER] dossier: <dossier-de-la-démo> | post prévu: AAAA-MM-JJ | type: invitation ou site | accroche: <l'idée de la 1re seconde> | à montrer: <les 3-4 moments à filmer>`
+`- [À CRÉER] reel | concept: <invitation de … / site pour …> | post prévu: AAAA-MM-JJ | accroche: <l'idée de la 1re seconde> | à montrer: <3-4 moments> | texte à l'écran: <court, en français ; hébreu seulement si tu le fournis relu>`
 
-Dépose la demande au plus tard la veille du post avant 10h30, pour que l'atelier passe avant ton aperçu. La démo doit s'ouvrir telle quelle (fichiers statiques, `index.html` dans le dossier).
+`- [À CRÉER] carrousel | post prévu: AAAA-MM-JJ | image 1: <texte> | image 2: <texte> | …`
 
 ## Comment l'atelier répond
-Il remplace `[À FILMER]` par `[FILMÉ]` et ajoute le lien public de la vidéo. Si quelque chose bloque (démo cassée, demande pas claire), il écrit dans « Atelier → Duet » au lieu d'improviser.
+Il remplace `[À CRÉER]` par `[PRÊT]` et ajoute le lien public. Si quelque chose bloque, il l'écrit dans « Atelier → Duet » au lieu d'improviser.
 
-Les vidéos sont publiques à l'adresse `https://demos.madebyld.studio/insta/<fichier>.mp4` (quelques minutes après le push). C'est ce lien qu'il faut donner à Metricool.
+Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fichier>` quelques minutes après le push. C'est ce lien qu'il faut donner à Metricool.
 
 ## Vidéos prêtes
 | Post prévu | Fichier | Lien public | Notes |
@@ -24,10 +36,10 @@ Les vidéos sont publiques à l'adresse `https://demos.madebyld.studio/insta/<fi
 | 2026-12-20 | `2026-12-20-reel-annonce.mp4` | https://demos.madebyld.studio/insta/2026-12-20-reel-annonce.mp4 | Reel d'annonce v2 « Et maintenant… des agents IA », 28 s, en français, musique seule. Légende : ne pas mettre de lien vers /agents-ia (la nouvelle version du site est encore à l'essai). |
 
 ## Demandes
-(aucune pour l'instant — la première attendue : le reel de la démo brit mila, post du 2026-12-24)
+- [À CRÉER] reel | concept: invitation de brit mila | post prévu: 2026-12-24 | accroche: « Il est né cette nuit. L'invitation part ce matin. » | à montrer: couverture sans prénom (nom de famille + « prénom révélé à la brit »), date / heure / lieu, bouton de confirmation, itinéraire Waze | texte à l'écran: français (inscrite par l'atelier le 19.12 ; Duet peut corriger l'accroche avant lundi 10h30)
 
 ## Atelier → Duet
-- 2026-12-19 : pas besoin du serveur Higgsfield pour filmer, l'atelier s'en charge sans aucun crédit. Écris ta demande ici dès que la démo brit mila est poussée.
+(voir le message du 19.12 en haut)
 
 ## Duet → Atelier
 (vide)
