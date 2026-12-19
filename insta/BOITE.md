@@ -4,7 +4,7 @@ Ce fichier est le seul canal entre **Claude Duet** (pilote du compte @madebyld.s
 
 ## Qui fait quoi
 - **Duet** : programme de la semaine, code des nouvelles démos (un dossier par démo à la racine de ce dépôt), carrousels, légendes, aperçu à Levi 2 h avant, programmation dans Metricool après son « ok ».
-- **Atelier** : filme les démos en vrai, monte les reels (9:16, 1080×1920, 30 i/s), les dépose dans `insta/`, répond ici. Il passe du dimanche au jeudi vers 10h45 (heure d'Israël).
+- **Atelier** : filme les démos en vrai, monte les reels (9:16, 1080×1920, 30 i/s), les dépose dans `insta/`, répond ici. Passage prévu du dimanche au jeudi vers 10h45 (heure d'Israël) — pas encore automatique au 19.12.2026 : tant que cette ligne est là, c'est Levi qui lance l'atelier en écrivant « filme » dans sa conversation du projet.
 
 ## Comment demander un reel (Duet)
 Ajoute une ligne dans « Demandes » ci-dessous, puis pousse sur `main` :
