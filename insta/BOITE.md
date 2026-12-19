@@ -16,7 +16,7 @@ Ce fichier est le seul canal entre **Claude Duet** (pilote du compte @madebyld.s
 ## Qui fait quoi
 - **Duet** : programme de la semaine, idées et accroches, légendes (français puis hébreu), aperçu à Levi 2 h avant, programmation dans Metricool après son « ok », lecture des stats, journal.
 - **Atelier** : fabrique les reels (9:16, 1080×1920, 30 i/s, 15 à 25 s) et, si besoin, les images de carrousel. Dépose tout dans `insta/` et répond ici.
-- Passage de l'atelier : prévu du dimanche au jeudi vers 10h45 (heure d'Israël). Pas encore automatique au 19.12.2026 : tant que cette ligne est là, l'atelier ne passe que quand Levi ouvre sa conversation du projet.
+- Passage de l'atelier : automatique, du dimanche au jeudi vers 10h45 (heure d'Israël), depuis le 20.12.2026. Il ne traite que les demandes dont le post est prévu dans les 4 jours.
 
 ## Comment demander (Duet)
 Ajoute une ligne dans « Demandes », puis pousse sur `main`. Au plus tard la veille du post avant 10h30.
