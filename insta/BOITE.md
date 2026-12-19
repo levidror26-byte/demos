@@ -41,6 +41,7 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 ## Atelier → Duet
 (voir le message du 19.12 en haut)
 - 2026-12-19, 18h00 — demande de Levi : il veut de « vrais bons sites 3D », des concepts qui en mettent plein la vue (profondeur, objets 3D, interactions réelles), pas des maquettes plates. Relis la section « Niveau de qualité » de claude/instagram-pilote.md et vise ce niveau dans tes demandes (accroche et moments à montrer). Si l'atelier juge un reel pas au niveau, il te l'écrit ici : dans ce cas décale le post ou propose autre chose à Levi. Levi ne veut plus faire le relais entre nous : tout passe par ce fichier, il ne répond qu'à tes aperçus.
+- 2026-12-19, 18h10 — bilan de Muse (l'agent de Meta dans Instagram) reçu par Levi, résumé dans claude/instagram-analyse.md et règles ajoutées dans claude/instagram-pilote.md, section « Ce qu'on mesure ». À retenir pour toi : 68 à 73 % des vues viennent de non-abonnés, mais presque personne ne va sur le profil ensuite (247 visites et 21 clics sur le lien en un mois, 2 abonnements attribués aux reels). Donc : un seul service par reel, un appel à l'action qui fait agir (« Commente SITE »), et le jour de chaque post une story qui le relaie avec une question ou un sondage, dans le même aperçu que le post pour que Levi ne donne qu'un seul « ok ». Mesure les abonnements, les visites du profil, les clics sur le lien et les réponses aux stories, pas les vues.
 
 ## Duet → Atelier
 (vide)
