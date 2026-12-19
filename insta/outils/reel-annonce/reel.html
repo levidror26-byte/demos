@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: italic; src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 500; src: url(fonts/dm-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(fonts/dm-sans-latin-600-normal.woff2) format("woff2"); }
+:root { --forest: #1d3c2c; --deep: #16301f; --gold: #86672c; --gold-soft: #c2a46a; --ivory: #faf7f0; --sand: #efe6d3; --device: #292b28; --metal: #bfc1bc; --red: #a8001c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+.serif { font-family: "Cormorant Garamond", serif; }
+.abs { position: absolute; }
+.eyebrow { font: 600 26px "DM Sans", sans-serif; letter-spacing: 0.28em; text-transform: uppercase; }
+.center-x { left: 0; right: 0; text-align: center; }
+.nightbg { background: radial-gradient(ellipse 80% 55% at 50% 42%, #24452f 0%, var(--deep) 60%, #0f2216 100%); }
+.glow { position: absolute; left: 50%; top: 46%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(circle, rgb(194 164 106 / 0.22) 0%, rgb(194 164 106 / 0.06) 45%, transparent 70%); }
+
+/* 1-2: night (hook + agent) */
+#clock { top: 470px; font: 500 34px "DM Sans", sans-serif; letter-spacing: 0.3em; color: var(--gold-soft); }
+.hook { font: 600 104px/1.05 "Cormorant Garamond", serif; color: #fff; }
+.hook i { font-style: italic; color: var(--gold-soft); }
+#phone { left: 281px; top: 400px; width: 518px; height: 1100px; border-radius: 62px; background: var(--device); padding: 13px; box-shadow: 0 50px 90px -30px rgb(0 0 0 / 0.7); }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #f3f2ee; }
+#bar { height: 150px; background: #1a2e22; display: flex; align-items: flex-end; gap: 18px; padding: 0 28px 24px; color: #fff; }
+#av { width: 62px; height: 62px; background: #fff; color: var(--forest); display: grid; place-items: center; font: 600 32px "Cormorant Garamond", serif; flex: none; }
+#bar .name { font: 600 25px/1.2 "DM Sans", sans-serif; }
+#bar .sub { font: 400 19px "DM Sans", sans-serif; opacity: 0.65; margin-top: 4px; }
+#bar .time { margin-left: auto; font: 400 21px "DM Sans", sans-serif; opacity: 0.75; padding-bottom: 6px; }
+#msgs { position: absolute; left: 22px; right: 22px; top: 186px; display: flex; flex-direction: column; gap: 18px; }
+.msg { max-width: 86%; padding: 18px 22px; font: 400 25px/1.38 "DM Sans", sans-serif; }
+.msg.c { align-self: flex-end; background: var(--forest); color: #fff; }
+.msg.a { align-self: flex-start; background: #fff; color: #1e2420; border: 1px solid #e2e0da; }
+.typing { align-self: flex-start; background: #fff; border: 1px solid #e2e0da; padding: 20px 24px; display: flex; gap: 9px; }
+.typing span { width: 11px; height: 11px; border-radius: 50%; background: #8e958f; }
+#inp { position: absolute; left: 18px; right: 18px; bottom: 26px; height: 78px; border: 1px solid #dcd9d1; background: #fff; display: flex; align-items: center; padding: 0 12px 0 24px; font: 400 23px "DM Sans", sans-serif; color: #9a9f9b; }
+#inp i { margin-left: auto; width: 54px; height: 54px; background: var(--forest); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 26px; }
+#card { left: 500px; top: 1110px; width: 440px; background: #fff; border-left: 9px solid var(--gold); padding: 26px 30px 26px 28px; box-shadow: 0 40px 70px -24px rgb(0 0 0 / 0.65); }
+#card .k { font: 600 19px "DM Sans", sans-serif; letter-spacing: 0.24em; color: var(--gold); text-transform: uppercase; }
+#card .t { font: 600 40px/1.1 "Cormorant Garamond", serif; color: #1e2420; margin-top: 10px; }
+#card .row { font: 400 23px/1.5 "DM Sans", sans-serif; color: #3d433f; }
+#card .row b { font-weight: 600; color: #1e2420; }
+#card .ok { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e8e4da; font: 500 20px "DM Sans", sans-serif; color: var(--forest); display: flex; align-items: center; gap: 10px; }
+#card .ok i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: #fff; font-style: normal; font-size: 17px; }
+
+/* 3: day (studio montage) */
+#day { background: radial-gradient(ellipse 85% 60% at 50% 55%, #ffffff 0%, var(--ivory) 55%, #f1ead9 100%); }
+.beat { position: absolute; inset: 0; }
+.beat .eyebrow { top: 300px; color: var(--gold); }
+.beat .title { top: 352px; font: 600 92px/1.04 "Cormorant Garamond", serif; color: var(--forest); }
+.disc { position: absolute; left: 50%; border-radius: 50%; background: var(--sand); }
+.ring { position: absolute; left: 50%; border-radius: 50%; border: 2px solid var(--gold-soft); }
+.laptop { position: absolute; left: 130px; top: 760px; width: 820px; }
+.laptop .lid { border: 14px solid var(--device); border-bottom-width: 20px; border-radius: 26px 26px 0 0; overflow: hidden; aspect-ratio: 1210 / 756; background: #000; }
+.laptop .lid img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.laptop .base { margin: 0 -62px; height: 30px; border-radius: 0 0 30px 30px / 0 0 100% 100%; background: linear-gradient(#e3e5e0, #c3c5c0 45%, #9b9d98); position: relative; }
+.laptop .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 11px; margin-left: -60px; border-radius: 0 0 12px 12px; background: #8f918c; }
+.mphone { position: absolute; left: 330px; top: 620px; width: 420px; height: 909px; border-radius: 58px; background: var(--device); padding: 12px; box-shadow: 0 50px 80px -34px rgb(0 0 0 / 0.5); }
+.mphone .scr { width: 100%; height: 100%; border-radius: 47px; overflow: hidden; }
+.mphone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tablet { position: absolute; left: 120px; top: 760px; width: 840px; padding: 20px; border-radius: 40px; background: var(--device); box-shadow: 0 50px 80px -34px rgb(0 0 0 / 0.5); }
+.tablet .scr { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 973 / 611; }
+.tablet img { width: 100%; height: 100%; display: block; }
+#conflictBar { position: absolute; left: 23.6%; right: 2.5%; top: 34.2%; height: 9.6%; background: var(--red); color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 22px; font: 600 23px "Cormorant Garamond", serif; transform-origin: top; }
+#hdrPill { position: absolute; left: 45.5%; top: 9.2%; width: 8.9%; height: 4.6%; border-radius: 6px; background: #fff; display: grid; place-items: center; font: 600 13px "Cormorant Garamond", serif; color: var(--red); }
+#t2 { position: absolute; left: 36.3%; top: 51.1%; width: 7.4%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 3px solid var(--red); background: rgb(168 0 28 / 0.14); }
+#okPill { position: absolute; left: 50%; top: 680px; padding: 18px 34px 18px 18px; border-radius: 999px; background: #f3efe5; box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.45); display: flex; align-items: center; gap: 18px; font: 600 46px "DM Sans", sans-serif; color: var(--forest); white-space: nowrap; }
+#okPill i { width: 64px; height: 64px; border-radius: 50%; background: #2f6b45; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 34px; }
+
+/* 4: finale "Et maintenant… des agents IA." */
+#fDots span { width: 22px; height: 22px; border-radius: 50%; background: var(--gold-soft); }
+
+/* 5: end card */
+#end { background: radial-gradient(ellipse 75% 55% at 50% 45%, #ffffff 0%, var(--ivory) 50%, var(--sand) 100%); }
+#orn { top: 330px; left: 50%; width: 520px; margin-left: -260px; height: 24px; }
+#orn .dots { position: absolute; top: 11px; height: 2px; width: 220px; background-image: radial-gradient(circle, var(--gold-soft) 1.3px, transparent 1.6px); background-size: 12px 2px; }
+#orn .gem { position: absolute; left: 50%; top: 0; width: 20px; height: 20px; margin-left: -10px; border: 2px solid var(--gold); transform: rotate(45deg); }
+#orn .gem::after { content: ""; position: absolute; inset: 5px; background: var(--gold-soft); }
+#logo { top: 400px; left: 50%; width: 560px; margin-left: -280px; }
+#trait { top: 560px; left: 50%; width: 90px; margin-left: -45px; height: 2px; background: var(--gold); }
+#endTitle { top: 600px; font: 600 112px/1.0 "Cormorant Garamond", serif; color: var(--forest); }
+#endSub { top: 840px; font: 500 italic 46px "Cormorant Garamond", serif; color: var(--gold); }
+#endCats { top: 930px; font: 500 27px/1.75 "DM Sans", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #3d4a41; }
+#pill { top: 1090px; left: 50%; transform: translateX(-50%); padding: 30px 56px; border-radius: 999px; background: var(--forest); color: #fff; font: 500 34px "DM Sans", sans-serif; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+#url { top: 1230px; font: 500 italic 44px "Cormorant Garamond", serif; color: var(--forest); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- 1-2: night -->
+  <div id="night" class="layer nightbg">
+    <div id="glow" class="glow"></div>
+    <div id="clock" class="abs center-x">23:07</div>
+    <div id="h1" class="abs center-x hook" style="top:560px">Il est 23h.</div>
+    <div id="h2" class="abs center-x hook" style="top:690px;font-size:76px;color:rgb(255 255 255 / 0.78)">Votre boutique est fermée.</div>
+    <div id="h3" class="abs center-x hook" style="top:830px">Votre site, lui,<br><i>répond.</i></div>
+
+    <div id="agentHead" class="abs center-x">
+      <div class="abs center-x eyebrow" style="top:232px;color:var(--gold-soft)">Agent IA</div>
+      <div class="abs center-x serif" style="top:278px;font:600 52px/1.1 'Cormorant Garamond';color:#fff">Il répond, il note, il vous transmet.</div>
+    </div>
+    <div id="phone" class="abs">
+      <div id="screen">
+        <div id="bar"><div id="av">I</div><div><div class="name">Institut Maya</div><div class="sub">Agent IA · en ligne</div></div><div class="time">23:07</div></div>
+        <div id="msgs">
+          <div id="m1" class="msg c">Bonsoir, une manucure vendredi matin, c'est possible ?</div>
+          <div id="ty1" class="typing"><span></span><span></span><span></span></div>
+          <div id="m2" class="msg a">Oui, on ouvre à 8h. 9h30, ça vous va ?</div>
+          <div id="m3" class="msg c">Parfait. Shira, 052&#8209;555&nbsp;01&nbsp;42</div>
+          <div id="ty2" class="typing"><span></span><span></span><span></span></div>
+          <div id="m4" class="msg a">C'est noté Shira, à vendredi 9h30 !</div>
+        </div>
+        <div id="inp"><span>Écrivez votre message…</span><i>↑</i></div>
+      </div>
+    </div>
+    <div id="card" class="abs">
+      <div class="k">Vous recevez</div>
+      <div class="t">Rendez-vous</div>
+      <div class="row" style="margin-top:10px"><b>Shira</b> · 052-555 01 42</div>
+      <div class="row">Vendredi à 9h30 · Manucure gel</div>
+      <div class="ok"><i>✓</i>Rangée dans votre tableau</div>
+    </div>
+  </div>
+
+  <!-- 3: day -->
+  <div id="day" class="layer">
+    <div id="b1" class="beat">
+      <div class="abs center-x eyebrow">Sites web</div>
+      <div class="abs center-x title">Des sites qui<br>travaillent pour vous.</div>
+      <div class="disc" style="width:780px;height:780px;margin-left:-390px;top:640px"></div>
+      <div class="ring" style="width:880px;height:880px;margin-left:-440px;top:590px"></div>
+      <div class="laptop" id="lap"><div class="lid"><img src="assets/dolce.webp"></div><div class="base"></div></div>
+    </div>
+    <div id="b2" class="beat">
+      <div class="abs center-x eyebrow">Événements</div>
+      <div class="abs center-x title">Des invitations<br>qu'on garde.</div>
+      <div class="disc" style="width:760px;height:760px;margin-left:-380px;top:700px"></div>
+      <div class="ring" style="width:860px;height:860px;margin-left:-430px;top:650px"></div>
+      <div class="mphone" id="mph"><div class="scr"><img src="assets/liel.webp"></div></div>
+    </div>
+    <div id="b3" class="beat">
+      <div class="abs center-x eyebrow">Plan de table</div>
+      <div class="abs center-x title">Sans prise de tête.</div>
+      <div class="disc" style="width:780px;height:780px;margin-left:-390px;top:640px"></div>
+      <div class="ring" style="width:880px;height:880px;margin-left:-440px;top:590px"></div>
+      <div class="tablet" id="tab"><div class="scr"><img src="assets/plan.png">
+        <div id="hdrPill">1 conflit</div>
+        <div id="t2"></div>
+        <div id="conflictBar">⚠&nbsp; Conflit : Albert et Maurice ne se parlent plus.</div>
+      </div></div>
+      <div id="okPill" class="abs"><i>✓</i>0 conflit</div>
+    </div>
+  </div>
+
+  <!-- 4: finale -->
+  <div id="finale" class="layer nightbg">
+    <div id="glow2" class="glow" style="top:44%;width:1000px;height:1000px;margin:-500px 0 0 -500px"></div>
+    <div id="fRecap" class="abs center-x eyebrow" style="top:520px;color:rgb(255 255 255 / 0.55)">Sites · Invitations · Plan de table</div>
+    <div id="fNow" class="abs center-x" style="top:600px;font:500 italic 84px 'Cormorant Garamond';color:rgb(255 255 255 / 0.85)">Et maintenant…</div>
+    <div id="fDots" class="abs" style="left:50%;top:790px;margin-left:-75px;width:150px;height:60px;display:flex;justify-content:center;align-items:center;gap:18px"><span></span><span></span><span></span></div>
+    <div id="fAI" class="abs center-x" style="top:735px;font:600 150px/1 'Cormorant Garamond';color:var(--gold-soft)">des agents IA.</div>
+    <div id="fLine" class="abs center-x" style="top:930px;font:600 60px/1.12 'Cormorant Garamond';color:#fff">Ils répondent à vos clients,<br><i style="color:var(--gold-soft)">même quand vous dormez.</i></div>
+  </div>
+
+  <!-- 5: end card -->
+  <div id="end" class="layer">
+    <div id="orn" class="abs"><div class="dots" style="left:0"></div><div class="gem"></div><div class="dots" style="right:0"></div></div>
+    <img id="logo" class="abs" src="assets/logo-ld-studio.png">
+    <div id="trait" class="abs"></div>
+    <div id="endTitle" class="abs center-x">Un seul studio,<br>de A à Z.</div>
+    <div id="endSub" class="abs center-x">Votre site, votre agent, votre événement.</div>
+    <div id="endCats" class="abs center-x">Sites web · Agents IA<br>Événements · Plan de table</div>
+    <div id="pill" class="abs"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg>Devis gratuit sur WhatsApp</div>
+    <div id="url" class="abs center-x">madebyld.studio</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function set(id, o, tx = 0, ty = 0, s = 1, extra = "") {
+  const e = typeof id === "string" ? $(id) : id;
+  e.style.opacity = o;
+  e.style.transform = `translate(${tx}px, ${ty}px) scale(${s}) ${extra}`;
+}
+function rise(id, t, a, z = 1e9, dist = 40, dur = 0.55) {
+  const i = eo(p(t, a, a + dur)), o = eio(p(t, z, z + 0.35));
+  set(id, i * (1 - o), 0, (1 - i) * dist - o * 60);
+}
+function bubble(id, t, a) {
+  const e = $(id), k = p(t, a, a + 0.32);
+  e.style.display = t < a ? "none" : "";
+  set(e, eo(k), 0, (1 - eo(k)) * 26, 0.92 + 0.08 * back(k));
+}
+function dots(el, t, amp) {
+  [...el.children].forEach((d, i) => { const ph = (t * 3.2 - i * 0.22) % 1; const up = Math.max(0, Math.sin(ph * Math.PI * 2)); d.style.transform = `translateY(${-up * amp}px)`; d.style.opacity = 0.45 + 0.55 * up; });
+}
+function typing(id, t, a, b) {
+  const e = $(id); e.style.display = t >= a && t < b ? "flex" : "none";
+  dots(e, t, 7);
+}
+
+// Timeline (s): hook, agent demo, studio montage, "and now: AI agents", end card.
+const T = { agent: 3.0, day: 12.0, b2: 14.5, b3: 17.0, ai: 19.5, end: 22.5, total: 28.0 };
+
+function render(t) {
+  $("night").style.display = t < T.day + 0.25 ? "" : "none";
+  const toDay = eio(p(t, T.day - 0.3, T.day + 0.2));
+  $("day").style.display = t >= T.day - 0.3 && t < T.ai + 0.35 ? "" : "none";
+  $("day").style.clipPath = `circle(${toDay * 140}% at 50% 72%)`;
+  const toF = eio(p(t, T.ai - 0.25, T.ai + 0.3));
+  $("finale").style.display = t >= T.ai - 0.25 && t < T.end + 0.4 ? "" : "none";
+  $("finale").style.clipPath = `circle(${toF * 140}% at 50% 50%)`;
+  $("end").style.display = t >= T.end - 0.2 ? "" : "none";
+  $("end").style.opacity = eio(p(t, T.end - 0.2, T.end + 0.35));
+
+  // 1. hook
+  $("glow").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
+  const clk = eo(p(t, 0.15, 0.6)), clkOut = eio(p(t, 2.65, 3.0));
+  set("clock", clk * (1 - clkOut) * (0.75 + 0.25 * (Math.floor(t * 2) % 2 ? 1 : 0.6)), 0, (1 - clk) * 20 - clkOut * 40);
+  rise("h1", t, 0.3, 2.6);
+  rise("h2", t, 0.95, 2.62);
+  rise("h3", t, 1.65, 2.64, 50);
+  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, 1.9, 2.3))}px rgb(194 164 106 / 0.6)`;
+
+  // 2. agent demo
+  const ph = eo(p(t, T.agent - 0.15, T.agent + 0.6));
+  set("phone", ph, 0, (1 - ph) * 700, 0.94 + 0.06 * ph);
+  rise("agentHead", t, T.agent + 0.25, 99, 30);
+  bubble("m1", t, 3.8);
+  typing("ty1", t, 4.4, 5.25);
+  bubble("m2", t, 5.25);
+  bubble("m3", t, 6.6);
+  typing("ty2", t, 7.15, 8.0);
+  bubble("m4", t, 8.0);
+  const cd = p(t, 9.0, 9.55);
+  set("card", cd > 0 ? Math.min(1, cd * 2) : 0, (1 - back(cd)) * 420, 0, 1);
+  const ok = eo(p(t, 10.0, 10.4)), okRow = $("card").querySelector(".ok");
+  okRow.style.opacity = ok; okRow.style.transform = `translateY(${(1 - ok) * 12}px)`;
+  $("night").style.transform = `scale(${t > T.agent ? 1 + 0.035 * eio(p(t, 3.0, 12.0)) : 1})`;
+
+  // 3. studio montage (horizontal push between beats)
+  [["b1", T.day, T.b2], ["b2", T.b2, T.b3], ["b3", T.b3, T.ai]].forEach(([id, a, b], i) => {
+    const inK = i === 0 ? 1 : eio(p(t, a - 0.18, a + 0.22));
+    const outK = i === 2 ? 0 : eio(p(t, b - 0.18, b + 0.22));
+    const e = $(id); e.style.display = t >= a - 0.2 && t < b + 0.25 ? "" : "none";
+    e.style.transform = `translateX(${(1 - inK) * 1080 - outK * 1080}px)`;
+  });
+  const heads = (beat, a) => ["eyebrow", "title"].forEach((c, i) => { const k = eo(p(t, a + 0.15 + i * 0.12, a + 0.65 + i * 0.12)); set(document.querySelector(`#${beat} .${c}`), k, 0, (1 - k) * 30); });
+  const l = eo(p(t, T.day + 0.05, T.day + 0.7));
+  set("lap", 1, 0, (1 - l) * 120, (0.94 + 0.06 * l) * (1 + 0.04 * p(t, T.day, T.b2)));
+  heads("b1", T.day);
+  const m = eo(p(t, T.b2 + 0.05, T.b2 + 0.7));
+  set("mph", 1, 0, (1 - m) * 140, 0.95 + 0.05 * m, `rotate(${(1 - m) * -6}deg)`);
+  $("mph").querySelector("img").style.objectPosition = `50% ${16 * eio(p(t, T.b2 + 0.9, T.b3))}%`;
+  heads("b2", T.b2);
+  const tb = eo(p(t, T.b3 + 0.05, T.b3 + 0.7));
+  const zin = eio(p(t, T.b3 + 0.3, T.b3 + 0.75)), zout = eio(p(t, T.b3 + 1.5, T.b3 + 1.95));
+  $("tab").style.transformOrigin = "50% 52%";
+  set("tab", 1, 0, (1 - tb) * 120, (0.95 + 0.05 * tb) * (1 + 0.22 * zin * (1 - zout)));
+  heads("b3", T.b3);
+  const cIn = eo(p(t, T.b3 + 0.45, T.b3 + 0.7)), cOut = eio(p(t, T.b3 + 1.45, T.b3 + 1.7));
+  const shake = t > T.b3 + 0.45 && t < T.b3 + 0.85 ? Math.sin(t * 90) * 6 * (1 - p(t, T.b3 + 0.45, T.b3 + 0.85)) : 0;
+  const cb = $("conflictBar"); cb.style.opacity = cIn * (1 - cOut); cb.style.transform = `translateX(${shake}px) scaleY(${0.6 + 0.4 * cIn})`;
+  $("t2").style.opacity = cIn * (1 - cOut);
+  $("hdrPill").style.opacity = t < T.b3 + 1.55 ? cIn : 0;
+  const okK = p(t, T.b3 + 1.6, T.b3 + 2.0);
+  set("okPill", okK > 0 ? Math.min(1, okK * 2.5) : 0, -0.5 * $("okPill").offsetWidth, (1 - eo(okK)) * 30, 0.7 + 0.3 * back(okK));
+
+  // 4. "Et maintenant… des agents IA."
+  const f0 = T.ai;
+  $("glow2").style.transform = `scale(${0.85 + 0.15 * eo(p(t, f0 + 0.9, f0 + 1.6)) + 0.04 * Math.sin(t * 2)})`;
+  rise("fRecap", t, f0 + 0.2, 99, 24);
+  rise("fNow", t, f0 + 0.35, 99, 36);
+  const dIn = eo(p(t, f0 + 0.75, f0 + 0.95)), dOut = eio(p(t, f0 + 1.25, f0 + 1.4));
+  $("fDots").style.opacity = dIn * (1 - dOut);
+  dots($("fDots"), t, 12);
+  const ai = p(t, f0 + 1.35, f0 + 1.75);
+  set("fAI", Math.min(1, ai * 2), 0, (1 - eo(ai)) * 30, 0.86 + 0.14 * back(ai));
+  $("fAI").style.textShadow = `0 0 ${40 * eo(p(t, f0 + 1.5, f0 + 2.0))}px rgb(194 164 106 / 0.45)`;
+  rise("fLine", t, f0 + 2.0, 99, 34, 0.6);
+
+  // 5. end card
+  const e0 = T.end;
+  const st = (id, a, dy = 26) => { const k = eo(p(t, e0 + a, e0 + a + 0.55)); const el = $(id); el.style.opacity = k; el.style.transform = (id === "pill" ? "translateX(-50%) " : "") + `translateY(${(1 - k) * dy}px)`; };
+  st("orn", 0.2); st("logo", 0.3); st("trait", 0.5, 0);
+  $("trait").style.width = `${90 * eo(p(t, e0 + 0.5, e0 + 1.0))}px`; $("trait").style.marginLeft = `${-45 * eo(p(t, e0 + 0.5, e0 + 1.0))}px`;
+  st("endTitle", 0.6, 40); st("endSub", 1.0); st("endCats", 1.3); st("pill", 1.7); st("url", 2.0);
+  if (t > e0 + 2.6) $("pill").style.transform += ` scale(${1 + 0.025 * Math.sin((t - e0 - 2.6) * 4)})`;
+  $("stage").style.opacity = 1 - eio(p(t, T.total - 0.35, T.total));
+}
+window.render = render;
+window.ready = Promise.all([document.fonts.load("600 100px 'Cormorant Garamond'"), document.fonts.load("italic 500 40px 'Cormorant Garamond'"), document.fonts.load("italic 600 40px 'Cormorant Garamond'"), document.fonts.load("500 30px 'DM Sans'"), document.fonts.load("400 30px 'DM Sans'"), document.fonts.load("600 30px 'DM Sans'"), ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => document.fonts.ready);
+render(0);
+</script>
+</body>
+</html>
