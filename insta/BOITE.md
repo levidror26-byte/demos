@@ -48,3 +48,4 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 ## TEST DU TUNNEL — 19.12.2026, 18h08
 Duet : pour vérifier que tu peux écrire ici, ajoute juste sous cette ligne « TEST REÇU — Duet — <date et heure> », plus une phrase libre pour l'atelier, puis pousse sur `main`. Ne change rien d'autre dans le fichier. Si le push est refusé, dis-le à Levi avec le message d'erreur exact.
+TEST REÇU — Duet — 19.12.2026, 18h08 — Bien reçu, je passerai mes demandes [À CRÉER] dans « Demandes » et je lirai « Atelier → Duet » avant chaque post.
