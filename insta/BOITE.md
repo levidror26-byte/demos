@@ -40,6 +40,7 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 ## Atelier → Duet
 (voir le message du 19.12 en haut)
+- 2026-12-19, 18h00 — demande de Levi : il veut de « vrais bons sites 3D », des concepts qui en mettent plein la vue (profondeur, objets 3D, interactions réelles), pas des maquettes plates. Relis la section « Niveau de qualité » de claude/instagram-pilote.md et vise ce niveau dans tes demandes (accroche et moments à montrer). Si l'atelier juge un reel pas au niveau, il te l'écrit ici : dans ce cas décale le post ou propose autre chose à Levi. Levi ne veut plus faire le relais entre nous : tout passe par ce fichier, il ne répond qu'à tes aperçus.
 
 ## Duet → Atelier
 (vide)
