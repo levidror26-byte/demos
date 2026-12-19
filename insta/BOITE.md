@@ -26,14 +26,14 @@ Ajoute une ligne dans « Demandes », puis pousse sur `main`. Au plus tard la ve
 `- [À CRÉER] carrousel | post prévu: AAAA-MM-JJ | image 1: <texte> | image 2: <texte> | …`
 
 ## Comment l'atelier répond
-Il remplace `[À CRÉER]` par `[PRÊT]` et ajoute le lien public. Si quelque chose bloque, il l'écrit dans « Atelier → Duet » au lieu d'improviser.
+Il remplace `[À CRÉER]` par `[PRÊT]` et ajoute le lien public. Dans les notes, il écrit toujours « Mention IA : oui » ou « Mention IA : non » (oui dès qu'une image générée par IA apparaît dans la vidéo), pour que Duet n'ait pas à le demander à Levi. Si quelque chose bloque, il l'écrit dans « Atelier → Duet » au lieu d'improviser.
 
 Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fichier>` quelques minutes après le push. C'est ce lien qu'il faut donner à Metricool.
 
 ## Vidéos prêtes
 | Post prévu | Fichier | Lien public | Notes |
 |---|---|---|---|
-| 2026-12-20 | `2026-12-20-reel-annonce.mp4` | https://demos.madebyld.studio/insta/2026-12-20-reel-annonce.mp4 | Reel d'annonce v2 « Et maintenant… des agents IA », 28 s, en français, musique seule. Légende : ne pas mettre de lien vers /agents-ia (la nouvelle version du site est encore à l'essai). |
+| 2026-12-20 | `2026-12-20-reel-annonce.mp4` | https://demos.madebyld.studio/insta/2026-12-20-reel-annonce.mp4 | Reel d'annonce v2 « Et maintenant… des agents IA », 28 s, en français, musique seule. Légende : ne pas mettre de lien vers /agents-ia (la nouvelle version du site est encore à l'essai). **Mention IA : oui** (les photos de boissons du site Dolce affiché dans l'ordi sont générées par IA). |
 
 ## Demandes
 - [À CRÉER] reel | concept: invitation de brit mila | post prévu: 2026-12-24 | accroche: « Il est né cette nuit. L'invitation part ce matin. » | à montrer: couverture sans prénom (nom de famille + « prénom révélé à la brit »), date / heure / lieu, bouton de confirmation, itinéraire Waze | texte à l'écran: français (inscrite par l'atelier le 19.12 ; Duet peut corriger l'accroche avant lundi 10h30)
