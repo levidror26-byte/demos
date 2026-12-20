@@ -38,7 +38,7 @@ for b,(c,mel,hi) in enumerate(bars):
 # soft chimes on the visit's moments (reveals, confirmation)
 for i,(tt,k) in enumerate(zip(EV['dayOn'],[77,79,81,82,84,86,88,89])):
     note(m(k+12), tt, 1.2, 0.055 if i<7 else 0.09)
-for tt,ks in [(EV['tap']+0.1,[84,89]),(EV['pTap']+0.22,[91,86]),(EV['send']+0.4,[84,89,93,96])]:
+for tt,ks in [(EV['tap']+0.1,[84,89]),(EV['pTap']+0.22,[91,86]),(EV['send']+0.4,[84,89,93,96]),(EV['lang']+0.18,[89,93])]:
     for j,k in enumerate(ks): note(m(k+12), tt+j*0.09, 1.6, 0.07)
 # gentle room
 d=int(SR*0.19); e=np.copy(out)

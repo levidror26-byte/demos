@@ -94,10 +94,10 @@ section{position:relative;z-index:1}
 #prog{position:relative;margin:26px auto 0;width:300px}
 #prog .rail{position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:var(--line)}
 .pr{position:relative;display:grid;grid-template-columns:1fr 46px 1fr;gap:14px;align-items:center;height:68px}
-.pr .tm{text-align:right;font-size:26px;font-weight:300;color:var(--strong)}
+.pr .tm{font-size:26px;font-weight:300;color:var(--strong)}
 .pr .ic{height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center}
 .pr .ic svg{width:26px;height:26px}
-.pr .lb{text-align:left;font-size:12.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+.pr .lb{font-size:12.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text);white-space:nowrap}
 
 /* lieu */
 #arch{margin:26px auto 0;width:252px;height:290px;border-radius:126px 126px 10px 10px;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
@@ -132,6 +132,43 @@ section{position:relative;z-index:1}
 #thanks .z{margin-top:20px;font-size:40px;line-height:1}
 #thBow{width:74px;height:58px;margin-bottom:12px}
 footer{position:relative;z-index:1;padding:50px 0 70px;font-size:11px;letter-spacing:.2em;color:var(--soft)}
+
+
+/* bouton de langue, toujours visible */
+#langPill{position:absolute;right:16px;top:62px;z-index:40;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(253,252,248,.95);border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(63,92,121,.5);font:500 12.5px/16px "Jost",sans-serif;color:var(--soft)}
+#langPill span{padding:5px 12px;border-radius:999px}
+#langPill span.on{background:var(--fill);color:#fff}
+#langHe{font-family:"AssistantHe",sans-serif;font-weight:600;font-size:14px}
+/* version en hébreu */
+@font-face{font-family:"BellefairHe";src:url(fonts/bellefair-hebrew-400-normal.woff2) format("woff2")}
+@font-face{font-family:"BellefairLat";src:url(fonts/bellefair-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantHe";font-weight:300;src:url(fonts/assistant-hebrew-300-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantHe";font-weight:400;src:url(fonts/assistant-hebrew-400-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantHe";font-weight:600;src:url(fonts/assistant-hebrew-600-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantLat";font-weight:300;src:url(fonts/assistant-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantLat";font-weight:400;src:url(fonts/assistant-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"AssistantLat";font-weight:600;src:url(fonts/assistant-latin-600-normal.woff2) format("woff2")}
+.pr .tm{text-align:end}.pr .lb{text-align:start}
+#page.he{direction:rtl;font-family:"AssistantHe","AssistantLat",sans-serif}
+#page.he .ttl,#page.he #h1,#page.he #hFam,#page.he .scr,#page.he #thanks .m,#page.he #banner span{font-family:"BellefairHe","BellefairLat",serif}
+#page.he #h1{font-size:76px;top:422px}
+#page.he .ttl{font-size:46px !important}
+#page.he #hFam{font-size:38px;top:692px}
+#page.he .cap{letter-spacing:.12em;padding-left:0;font-size:15.5px}
+#page.he #hD1{letter-spacing:0;font-size:22px}
+#page.he #hD2{font-size:17px}
+#page.he #dodos{font-size:34px}
+#page.he #lNote{font-size:27px}
+#page.he #thanks .m{font-size:50px}
+#page.he #thanks .z{font-size:38px}
+#page.he #banner span{font-size:42px;top:24px}
+#page.he .pr .lb{letter-spacing:.06em;font-size:15px}
+#page.he .day i{letter-spacing:0;font-size:12px}
+#page.he #note{font-size:19px}
+#page.he #lName{letter-spacing:0;font-size:22px}
+#page.he #lAddr,#page.he #thanks .q{font-size:17px}
+#page.he .btnO{letter-spacing:.06em;padding:0 30px;font-size:15px}
+#page.he footer{letter-spacing:.04em;font-size:12.5px}
 
 /* ---------- ouverture : le faire-part noué ---------- */
 #open{position:absolute;inset:0;z-index:50;perspective:1500px;pointer-events:none}
@@ -221,7 +258,6 @@ footer{position:relative;z-index:1;padding:50px 0 70px;font-size:11px;letter-spa
 
       <!-- ============ accueil ============ -->
       <section id="hero">
-        <div id="lang"><span>FR</span><span>עב</span></div>
         <svg id="br"><use href="#branches"/></svg>
         <div id="oval"><img src="assets/pieds.jpg" alt=""></div>
         <h1 id="h1">Brit Mila</h1>
@@ -306,6 +342,7 @@ footer{position:relative;z-index:1;padding:50px 0 70px;font-size:11px;letter-spa
       <footer>Invitation créée par LD Studio</footer>
     </div>
 
+    <div id="langPill"><span id="langFr" class="on">FR</span><span id="langHe">עברית</span></div>
     <canvas id="confetti" width="780" height="1688"></canvas>
 
     <!-- ============ ouverture ============ -->
@@ -405,6 +442,33 @@ function topOf(el) { let y = 0; while (el && el !== page) { y += el.offsetTop; e
 let T = {}, G = [], TAPS = [], DRAGS = [], TYPE = [], RV = [], bursts = [];
 const R = rng(20261224), jit = (a, b) => a + (b - a) * R();
 
+
+/* ---------------- hébreu (à faire relire par Levi) ---------------- */
+(() => { const w = $("when").querySelectorAll("p"); w[0].id = "wDay"; w[2].id = "wHeb";
+  document.querySelectorAll(".pr .tm").forEach((e, i) => (e.id = "tm" + i)); document.querySelectorAll(".pr .lb").forEach((e, i) => (e.id = "lb" + i));
+  const th = $("thanks"); th.querySelector(".m").id = "thM"; th.querySelector(".p").id = "thP"; th.querySelector(".q").id = "thQ"; th.querySelector(".z").id = "thZ";
+  $("banner").querySelector("span").id = "bnS"; document.querySelector("footer").id = "foot"; })();
+const HINT_SVG = $("hHint").querySelector("svg").outerHTML;
+const HE = {
+  h1: "ברית מילה", hUp: "של בננו", hD1: "יום חמישי, 31 בדצמבר 2026", hD2: "בשעה 8:30, בית הכנסת בית יוסף<br>רחוב הזית 8, רעננה", hFam: "משפחת אטיאס", hHint: "גללו" + HINT_SVG,
+  jTitle: "שמונה ימים אחר כך", jHint: "החליקו כדי לספור", wDay: "יום חמישי, 31 בדצמבר 2026", hour: "8:30", wHeb: "כ״א בטבת תשפ״ז", dodos: "עוד 7 לילות…",
+  pTitle: "וקוראים לו…", bnS: "ניסיון יפה!", pH1: "געו כדי לגלות", pH2: "השם יתגלה בברית",
+  gTitle: "סדר הבוקר", note: "<b>8:30 בדיוק.</b> כן, זה מוקדם.<br>יהיה קפה.", tm0: "8:30", tm1: "9:15", tm2: "9:45", lb0: "שחרית", lb1: "ברית מילה", lb2: "ארוחת בוקר",
+  lTitle: "המקום", lName: "בית הכנסת בית יוסף", lAddr: "רחוב הזית 8, רעננה", lNote: "והבורקסים כבר הוזמנו", waze: "ניווט ב-Waze",
+  rTitle: "אישור הגעה", thM: "תודה נועם!", thP: "הניחוש נרשם: איתן", thQ: "התשובה ביום חמישי, בברית.", thZ: "מזל טוב",
+  foot: "ההזמנה נוצרה על ידי LD Studio",
+};
+const DAYS_HE = ["ה׳ 24", "ו׳ 25", "ש׳ 26", "א׳ 27", "ב׳ 28", "ג׳ 29", "ד׳ 30", "ה׳ 31"];
+const FR = {}; for (const k in HE) FR[k] = $(k).innerHTML;
+let curHe = false;
+function setLang(he) {
+  if (he === curHe) return; curHe = he;
+  for (const k in HE) $(k).innerHTML = he ? HE[k] : FR[k];
+  DAYS.forEach(([d, n], i) => ($("d" + i).querySelector("i").textContent = he ? DAYS_HE[i] : `${d} ${n}`));
+  page.classList.toggle("he", he);
+}
+window.setLang = setLang;
+
 function gestureOffset(g, t) {            // how far one flick has moved the page at time t
   if (t <= g.t0) return 0;
   const u = (t - g.t0) / g.td;
@@ -418,7 +482,7 @@ function scrollAt(t) {
     y += gestureOffset(G[i], stop);
     if (t < G[i].stop) break;
   }
-  return y;
+  return Math.max(0, y);
 }
 const kbP = (t) => eo(p(t, T.fP + 0.05, T.fP + 0.38)) * (1 - eio(p(t, T.kbDown + 0.04, T.kbDown + 0.36)));
 
@@ -426,10 +490,11 @@ function plan() {
   const Y = { jours: topOf($("jTitle")) - 138, prenom: topOf($("pTitle")) - 214, prog: topOf($("gTitle")) - 150, lieu: topOf($("lTitle")) - 100, rsvp: topOf($("rTitle")) - 142 };
   let c = 0, y = 0;
   const touchStop = (t) => { if (G.length) G[G.length - 1].stop = Math.min(G[G.length - 1].stop, t); };
-  const flick = (F, slow) => {             // one thumb flick of total length F
+  const flick = (F, slow, fast) => {       // one thumb flick of total length F (negative = back up)
     touchStop(c);
-    const dd = clamp(F * jit(0.38, 0.46), 60, 235), td = slow ? jit(0.34, 0.44) : jit(0.21, 0.29);
-    const g = { t0: c, td, dd, v0: slow ? 0 : (F - dd) / TAU, stop: 1e9, x0: jit(236, 300), y0: jit(560, 650), arc: jit(8, 20) };
+    const sg = F < 0 ? -1 : 1, A = Math.abs(F);
+    const dd = clamp(A * jit(0.38, 0.46), 60, 235), td = slow ? jit(0.34, 0.44) : fast ? jit(0.15, 0.19) : jit(0.21, 0.29);
+    const g = { t0: c, td, dd: sg * dd, v0: slow ? 0 : sg * (A - dd) / TAU, stop: 1e9, x0: jit(236, 300), y0: sg < 0 ? jit(250, 330) : jit(560, 650), arc: jit(8, 20) };
     if (slow) g.dd = F;
     G.push(g); c += td;
   };
@@ -464,7 +529,9 @@ function plan() {
   tap("joie", "tYes", 0.6, 0.55); c += 0.66;
   tap("plus", "gPlus", 0.45, 0.55); c += 0.86;
   tap("send", "send", 0.58, 0.5, 0.13);
-  T.end = c + 2.3; T.dur = T.end + 3.5;
+  c += 2.15; tap("lang", "langHe", 0.5, 0.55); c += 1.0;        // switches to Hebrew, looks, then back to the top quickly
+  for (let k = 0; k < 3; k++) { const pos = scrollAt(c); flick(k < 2 ? -Math.min(pos * 0.98, jit(1000, 1200)) : -pos, false, true); if (k < 2) c += jit(0.34, 0.44); }
+  T.end = c + 2.05; T.dur = T.end + 3.5;
   for (const o of TYPE) TAPS.push({ t: o.t, dur: jit(0.07, 0.11), elFn: () => keyOf(o), fx: jit(0.4, 0.6), fy: jit(0.45, 0.62), dx: 0, dy: 0, key: true });
   touchStop(T.end);
 
@@ -481,7 +548,7 @@ function plan() {
   const COL = ["#8db4d9", "#b3d1ec", "#5d86ae", "#b9c9b3", "#dfeaf5", "#ffffff"];
   bursts = [{ t0: T.all + 0.05, x: 195, y: 470, parts: makeBurst(5, 46, COL) }, { t0: T.send + 0.34, x: 195, y: 440, parts: makeBurst(9, 84, COL) }];
   window.DUR = T.dur;
-  window.EVENTS = { tap: T.tap, dayOn: T.dayOn, pTap: T.pTap, send: T.send, end: T.end, dur: T.dur, keys: TYPE.map((o) => o.t) };
+  window.EVENTS = { lang: T.lang, tap: T.tap, dayOn: T.dayOn, pTap: T.pTap, send: T.send, end: T.end, dur: T.dur, keys: TYPE.map((o) => o.t) };
 }
 function init() {
   plan();
@@ -540,7 +607,7 @@ function fieldHTML(f, ph, focus, t) {
   const caret = focus && (Math.floor((t * 1000) / 530) % 2 === 0 || t - lastKey(f, t) < 0.45) ? '<span class="caret"></span>' : "";
   return txt ? txt + caret : (focus ? caret : "") + `<span class="ph">${ph}</span>`;
 }
-const HERO = [["oval", 0, 1], ["br", 0.1, 0], ["h1", 0.3, 0], ["hUp", 0.45, 0], ["hDv", 0.5, 0], ["hD1", 0.6, 0], ["hD2", 0.68, 0], ["hFam", 0.82, 0], ["hHint", 1.2, 0], ["lang", 0.9, 0]];
+const HERO = [["oval", 0, 1], ["br", 0.1, 0], ["h1", 0.3, 0], ["hUp", 0.45, 0], ["hDv", 0.5, 0], ["hD1", 0.6, 0], ["hD2", 0.68, 0], ["hFam", 0.82, 0], ["hHint", 1.2, 0], ["langPill", 0.9, 0]];
 function render(t) {
   /* opening: the tied card */
   const o = t - T.tap - 0.06, op = $("open");
@@ -562,8 +629,11 @@ function render(t) {
   } else op.style.display = "none";
 
   /* page */
+  setLang(t >= T.lang + 0.16);
   const sy = scrollAt(t);
   page.style.transform = `translateY(${-sy}px)`;
+  page.style.opacity = t < T.lang + 0.04 ? 1 : t < T.lang + 0.16 ? 1 - 0.88 * p(t, T.lang + 0.04, T.lang + 0.16) : 0.12 + 0.88 * eo(p(t, T.lang + 0.16, T.lang + 0.55));
+  $("langFr").classList.toggle("on", t < T.lang + 0.05); $("langHe").classList.toggle("on", t >= T.lang + 0.05);
   const h0 = T.tap + 1.0;
   for (const [id, d, isOval] of HERO) {
     const e = eo4(p(t, h0 + d, h0 + d + 0.9)), el = $(id);
@@ -638,7 +708,7 @@ function render(t) {
 window.render = render;
 window.ready = (async () => {
   await document.fonts.ready;
-  await Promise.all(["16px 'Pinyon Script'", "300 16px Jost", "400 16px Jost", "500 16px Jost", "16px 'Frank Ruhl Libre'", "400 16px 'DM Sans'", "500 16px 'DM Sans'", "600 16px 'DM Sans'", "600 16px Inter", "italic 300 16px Jost", "italic 400 16px Jost", "500 16px 'Frank Ruhl Libre'"].map((f) => document.fonts.load(f, f.includes("Frank") ? "עב" : "Aé")));
+  await Promise.all(["16px 'Pinyon Script'", "300 16px Jost", "400 16px Jost", "500 16px Jost", "16px 'Frank Ruhl Libre'", "400 16px 'DM Sans'", "500 16px 'DM Sans'", "600 16px 'DM Sans'", "600 16px Inter", "16px BellefairHe", "16px BellefairLat", "300 16px AssistantHe", "400 16px AssistantHe", "600 16px AssistantHe", "300 16px AssistantLat", "400 16px AssistantLat", "italic 300 16px Jost", "italic 400 16px Jost", "500 16px 'Frank Ruhl Libre'"].map((f) => document.fonts.load(f, /Frank|He/.test(f) ? "עב" : "Aé")));
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
   init(); render(0);
   return true;

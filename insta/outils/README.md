@@ -23,7 +23,8 @@ Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12
 - **Des gestes de vrai pouce** (fonction `plan()` de `reel.html`) : on tire la page puis elle continue sur son élan, parfois en deux fois ; pauses de lecture de durées différentes ; appuis un peu décentrés ; frappe à rythme irrégulier. Pas de faute de frappe volontaire.
 - **Écran de fin** : toujours le modèle de Levi (ornement, logo, titre hébreu + sous-titre français, catégories avec celle du jour soulignée, bouton sur deux lignes, adresse du site), aux couleurs et polices de l'invitation. Le logo est recoloré à partir du logo officiel.
 - **Barre du haut du téléphone** : comme un vrai iPhone (heure en gras, cloche barrée, réseau, wifi, batterie pleine en capsule, tout en noir). Levi l'a demandé.
-- **Hébreu** : seulement des textes fournis par Levi, recopiés lettre pour lettre.
+- **Passage en hébreu à la fin** (demande de Levi) : bouton « FR | עברית » toujours visible ; après la réponse, le pouce le touche, toute l'invitation passe en hébreu (de droite à gauche), puis trois coups de pouce rapides jusqu'en haut. L'hébreu de l'invitation est écrit par l'atelier (objet `HE` de `reel.html`) et Levi le relit sur une planche d'images fixes (`heproof.py`) avant tout dépôt.
+- **Hébreu de l'écran de fin** : seulement les textes fournis par Levi, recopiés lettre pour lettre.
 - **Photos** : demandées à Muse par e-mail, récupérées dans la boîte de Levi.
 
 Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash.py` (taches d'aquarelle dessinées une fois), `render.py` (une scène par fichier), `probe.py` (écrit les instants des gestes pour la musique), `music.py` (boîte à musique de secours, calée sur ces instants). Les chemins `/tmp/brit3/...` sont à adapter.
