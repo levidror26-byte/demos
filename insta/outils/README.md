@@ -22,6 +22,7 @@ Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12
 - **Pas d'accroche, pas de titres, pas de zooms** : le reel est l'invitation dans un téléphone, puis l'écran de fin.
 - **Des gestes de vrai pouce** (fonction `plan()` de `reel.html`) : on tire la page puis elle continue sur son élan, parfois en deux fois ; pauses de lecture de durées différentes ; appuis un peu décentrés ; frappe à rythme irrégulier. Pas de faute de frappe volontaire.
 - **Écran de fin** : toujours le modèle de Levi (ornement, logo, titre hébreu + sous-titre français, catégories avec celle du jour soulignée, bouton sur deux lignes, adresse du site), aux couleurs et polices de l'invitation. Le logo est recoloré à partir du logo officiel.
+- **Barre du haut du téléphone** : comme un vrai iPhone (heure en gras, cloche barrée, réseau, wifi, batterie pleine en capsule, tout en noir). Levi l'a demandé.
 - **Hébreu** : seulement des textes fournis par Levi, recopiés lettre pour lettre.
 - **Photos** : demandées à Muse par e-mail, récupérées dans la boîte de Levi.
 

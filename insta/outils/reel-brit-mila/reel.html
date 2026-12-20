@@ -29,11 +29,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4}
 .scr{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--script)}
 .cap{font-size:12.5px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);padding-left:.3em}
 
-#status{position:absolute;left:0;right:0;top:0;height:56px;z-index:90;font-family:"DM Sans",sans-serif;color:var(--strong);background:linear-gradient(var(--paper) 78%,rgba(253,252,248,0))}
-#status .time{position:absolute;left:34px;top:16px;font-weight:600;font-size:15px}
-#status .island{position:absolute;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#12161c}
-#status .icons{position:absolute;right:28px;top:17px;display:flex;gap:6px;align-items:center}
-#homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--strong);opacity:.85;z-index:95}
+@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+#status{position:absolute;left:0;right:0;top:0;height:70px;z-index:90;color:#000;background:linear-gradient(var(--paper) 58%,rgba(253,252,248,0))}
+#status .time{position:absolute;left:35px;top:17px;font:600 17px/22px "Inter",sans-serif;letter-spacing:-.022em;font-feature-settings:"tnum" 0,"ss01" 1}
+#status .bell{position:absolute;left:84px;top:20.500px;width:15px;height:16px}
+#status .island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+#status .icons{position:absolute;right:29px;top:21.500px;height:13px;display:flex;gap:6.500px;align-items:center}
+#status .icons svg{display:block}
+#homebar{position:absolute;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:#000;z-index:95}
 
 /* ---------- page ---------- */
 #page{position:absolute;left:0;top:0;width:390px;background:var(--paper);text-align:center}
@@ -330,11 +333,13 @@ footer{position:relative;z-index:1;padding:50px 0 70px;font-size:11px;letter-spa
     <div id="kb"></div>
 
     <div id="status">
-      <span class="time">10:58</span><div class="island"></div>
+      <span class="time">10:58</span>
+      <svg class="bell" viewBox="0 0 15 16" fill="currentColor"><path d="M7.500 1.300a4.300 4.300 0 0 0-4.300 4.300v2.500c0 .5-.2 1-.5 1.400l-.9 1.200c-.4.5 0 1.200.6 1.200h10.200c.6 0 1-.7.6-1.200l-.9-1.200c-.3-.4-.5-.9-.5-1.400V5.600a4.300 4.300 0 0 0-4.300-4.300z"/><path d="M5.700 13.100a1.900 1.900 0 0 0 3.600 0z"/><path d="M1.600 1.400l11.800 12.700" fill="none" stroke="#fdfcf8" stroke-width="3" stroke-linecap="round"/><path d="M1.600 1.400l11.800 12.700" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"/></svg>
+      <div class="island"></div>
       <div class="icons">
-        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.500" width="3" height="6.500" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M1.500 4.200a10 10 0 0 1 14 0"/><path d="M4 6.900a6.400 6.400 0 0 1 9 0"/><circle cx="8.500" cy="10" r="1.100" fill="currentColor" stroke="none"/></svg>
-        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.500" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor"/><path d="M24.500 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" fill="currentColor" fill-opacity=".5"/></svg>
+        <svg width="18.500" height="12" viewBox="0 0 18.500 12" fill="currentColor"><rect x="0" y="8.200" width="3.200" height="3.800" rx="1"/><rect x="5.100" y="5.600" width="3.200" height="6.400" rx="1"/><rect x="10.200" y="2.900" width="3.200" height="9.100" rx="1"/><rect x="15.300" y="0" width="3.200" height="12" rx="1" opacity=".3"/></svg>
+        <svg width="17" height="12.300" viewBox="0 0 17 12.300"><defs><clipPath id="wfc"><path d="M8.500 12.600L-2.800 .9V-4h22.600V.9z"/></clipPath></defs><g clip-path="url(#wfc)" fill="none" stroke="currentColor"><circle cx="8.500" cy="11.600" r="9.700" stroke-width="2.300"/><circle cx="8.500" cy="11.600" r="5.900" stroke-width="2.300"/><circle cx="8.500" cy="11.600" r="2.600" fill="currentColor" stroke="none"/></g></svg>
+        <svg width="27.500" height="13" viewBox="0 0 27.500 13"><defs><clipPath id="btc"><rect x="0" y="0" width="24.500" height="13" rx="4.300"/></clipPath></defs><rect x="0" y="0" width="24.500" height="13" rx="4.300" fill="currentColor" opacity=".32"/><rect x="0" y="0" width="19.200" height="13" fill="currentColor" clip-path="url(#btc)"/><path d="M25.800 4.400v4.200c.9-.3 1.500-1.100 1.500-2.100s-.6-1.800-1.500-2.100z" fill="currentColor" opacity=".4"/></svg>
       </div>
     </div>
     <div id="homebar"></div>
@@ -633,7 +638,7 @@ function render(t) {
 window.render = render;
 window.ready = (async () => {
   await document.fonts.ready;
-  await Promise.all(["16px 'Pinyon Script'", "300 16px Jost", "400 16px Jost", "500 16px Jost", "16px 'Frank Ruhl Libre'", "400 16px 'DM Sans'", "500 16px 'DM Sans'", "600 16px 'DM Sans'", "italic 300 16px Jost", "italic 400 16px Jost", "500 16px 'Frank Ruhl Libre'"].map((f) => document.fonts.load(f, f.includes("Frank") ? "עב" : "Aé")));
+  await Promise.all(["16px 'Pinyon Script'", "300 16px Jost", "400 16px Jost", "500 16px Jost", "16px 'Frank Ruhl Libre'", "400 16px 'DM Sans'", "500 16px 'DM Sans'", "600 16px 'DM Sans'", "600 16px Inter", "italic 300 16px Jost", "italic 400 16px Jost", "500 16px 'Frank Ruhl Libre'"].map((f) => document.fonts.load(f, f.includes("Frank") ? "עב" : "Aé")));
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
   init(); render(0);
   return true;
