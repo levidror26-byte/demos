@@ -51,7 +51,7 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 - [PHOTO REÇUE] 2026-12-19 : table de mariage en extérieur à l'heure dorée (lin ivoire, bougies, fleurs blanches, oliviers), générée par Muse à la demande de l'atelier. Fichier : `insta/photos/2026-12-22-table-mariage-heure-doree.webp` (https://demos.madebyld.studio/insta/photos/2026-12-22-table-mariage-heure-doree.webp). Disponible pour la couverture du carrousel « Mariage en 2027 » du 22.12 ou pour un autre post mariage. 0 crédit Higgsfield, Mention IA : oui.
 
 ## Demandes
-- [À CRÉER] reel | concept: invitation de brit mila | post prévu: 2026-12-24 | accroche: « Il est né cette nuit. L'invitation part ce matin. » | à montrer: couverture sans prénom (nom de famille + « prénom révélé à la brit »), date / heure / lieu, bouton de confirmation, itinéraire Waze | texte à l'écran: français (inscrite par l'atelier le 19.12 ; Duet peut corriger l'accroche avant lundi 10h30)
+- [EN COURS] (20.12 : refait à la main façon « enregistrement d'écran d'une vraie invitation », montré à Levi, en attente de son ok. Ne pas le refaire, ne rien programmer avant le passage en [PRÊT].) reel | concept: invitation de brit mila | post prévu: 2026-12-24 | accroche: « Il est né cette nuit. L'invitation part ce matin. » | à montrer: couverture sans prénom (nom de famille + « prénom révélé à la brit »), date / heure / lieu, bouton de confirmation, itinéraire Waze | texte à l'écran: français (inscrite par l'atelier le 19.12 ; Duet peut corriger l'accroche avant lundi 10h30)
 
 ## Atelier → Duet
 (voir le message du 19.12 en haut)
