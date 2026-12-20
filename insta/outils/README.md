@@ -12,3 +12,17 @@ Assemblage : `ffmpeg -f concat -safe 0 -i list.txt -c copy video.mp4`, puis ajou
 Pour filmer une vraie démo : servir son dossier en local (`python3 -m http.server`), l'ouvrir dans Playwright à la taille d'un téléphone (ou d'un ordi pour un site), jouer les gestes (toucher, défiler, confirmer sa venue) et capturer les images, puis les placer dans le cadre de `reel.html`.
 
 Couleurs : vert forêt #1D3C2C, or antique #A08043, ivoire #F3EFE5.
+
+## `reel-brit-mila/` : reel « invitation », façon enregistrement d'écran (24.12.2026)
+
+Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12.2026 :
+
+- **Une invitation neuve à chaque fois**, codée pour la vidéo (page locale, rien en ligne, aucun crédit). Ne pas repartir d'une démo existante : la version calquée sur une démo a été refusée.
+- **Montrer d'abord l'écran d'accueil en 3 styles vraiment différents** (images fixes) et le laisser choisir avant de coder la suite.
+- **Pas d'accroche, pas de titres, pas de zooms** : le reel est l'invitation dans un téléphone, puis l'écran de fin.
+- **Des gestes de vrai pouce** (fonction `plan()` de `reel.html`) : on tire la page puis elle continue sur son élan, parfois en deux fois ; pauses de lecture de durées différentes ; appuis un peu décentrés ; frappe à rythme irrégulier. Pas de faute de frappe volontaire.
+- **Écran de fin** : toujours le modèle de Levi (ornement, logo, titre hébreu + sous-titre français, catégories avec celle du jour soulignée, bouton sur deux lignes, adresse du site), aux couleurs et polices de l'invitation. Le logo est recoloré à partir du logo officiel.
+- **Hébreu** : seulement des textes fournis par Levi, recopiés lettre pour lettre.
+- **Photos** : demandées à Muse par e-mail, récupérées dans la boîte de Levi.
+
+Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash.py` (taches d'aquarelle dessinées une fois), `render.py` (une scène par fichier), `probe.py` (écrit les instants des gestes pour la musique), `music.py` (boîte à musique de secours, calée sur ces instants). Les chemins `/tmp/brit3/...` sont à adapter.

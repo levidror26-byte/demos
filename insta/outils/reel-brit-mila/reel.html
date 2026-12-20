@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Pinyon Script";font-weight:400;src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:300;src:url(fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:400;src:url(fonts/frank-ruhl-libre-hebrew-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+
+:root{
+  --paper:#fdfcf8; --script:#5d86ae; --strong:#3f5c79; --text:#51708f; --soft:#7a94ad; --line:#a9c3dc; --fill:#5d86ae;
+  --sage:#8fa58a; --leaf:#b9c9b3;
+  --forest:#1d3c2c; --ld-gold:#86672c; --ld-gold-soft:#c2a46a; --ld-ivory:#faf7f0; --ld-sand:#efe6d3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 95% 60% at 50% 30%,#ffffff 0%,#f3f4f4 45%,#dbe5ee 100%)}
+#phone{position:absolute;left:154px;top:120px;width:771px;height:1634px;border-radius:98px;background:#2a2c2a;padding:15px;box-shadow:0 60px 110px -40px rgba(50,70,100,.5),0 0 0 2px #53564f inset,0 0 0 3px #1b1c1a}
+#clip{position:relative;width:741px;height:1604px;border-radius:84px;overflow:hidden;background:var(--paper)}
+#screen{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.9);transform-origin:0 0;overflow:hidden;background:var(--paper);color:var(--text);font-family:"Jost",sans-serif;font-weight:300}
+.scr{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--script)}
+.cap{font-size:12.5px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);padding-left:.3em}
+
+#status{position:absolute;left:0;right:0;top:0;height:56px;z-index:90;font-family:"DM Sans",sans-serif;color:var(--strong);background:linear-gradient(var(--paper) 78%,rgba(253,252,248,0))}
+#status .time{position:absolute;left:34px;top:16px;font-weight:600;font-size:15px}
+#status .island{position:absolute;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#12161c}
+#status .icons{position:absolute;right:28px;top:17px;display:flex;gap:6px;align-items:center}
+#homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--strong);opacity:.85;z-index:95}
+
+/* ---------- page ---------- */
+#page{position:absolute;left:0;top:0;width:390px;background:var(--paper);text-align:center}
+.wash{position:absolute;z-index:0;pointer-events:none}
+section{position:relative;z-index:1}
+.sec{padding:84px 30px 0}
+.ttl{font:400 50px/1.05 "Pinyon Script",cursive;color:var(--script)}
+.sprig{display:block;margin:14px auto 0;width:120px;height:18px}
+
+/* accueil */
+#hero{height:812px}
+#lang{position:absolute;right:26px;top:66px;font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--strong);display:flex;gap:10px;align-items:center}
+#lang span:last-child{opacity:.5;font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:14px;letter-spacing:0}
+#br{position:absolute;left:40px;top:76px;width:310px;height:360px}
+#oval{position:absolute;left:83px;top:112px;width:224px;height:286px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+#oval img{width:100%;height:100%;object-fit:cover;object-position:44% 60%;display:block}
+#h1{position:absolute;left:0;right:0;top:420px;font:400 80px/1 "Pinyon Script",cursive;color:var(--script)}
+#hUp{position:absolute;left:0;right:0;top:512px;font-size:13px;letter-spacing:.34em;padding-left:.34em}
+#hDv{position:absolute;left:115px;top:546px;width:160px;height:16px}
+#hD1{position:absolute;left:0;right:0;top:580px;font-size:21px;font-weight:400;color:var(--strong);letter-spacing:.04em}
+#hD2{position:absolute;left:0;right:0;top:612px;font-size:16px;line-height:1.5}
+#hFam{position:absolute;left:0;right:0;top:690px;font:400 40px/1 "Pinyon Script",cursive;color:var(--script)}
+#hHint{position:absolute;left:0;right:0;top:760px}
+#hHint svg{display:block;margin:6px auto 0}
+
+/* 8 jours */
+#days{margin:26px auto 0;width:316px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 12px}
+.day{position:relative;height:70px}
+.day .ring{position:absolute;inset:3px;border-radius:50%;border:1px solid var(--line)}
+.day img{position:absolute;left:-7px;top:-7px;width:84px;height:84px;opacity:0}
+.day.last img{left:-13px;top:-13px;width:96px;height:96px}
+.day b{position:absolute;left:0;right:0;top:14px;font-weight:400;font-size:27px;line-height:28px;color:var(--soft)}
+.day i{position:absolute;left:0;right:0;top:42px;font-style:normal;font-weight:400;font-size:10.5px;letter-spacing:.06em;color:var(--soft)}
+.day.on b,.day.on i{color:#fff}
+.day .mg{position:absolute;left:50%;top:-12px;width:20px;height:20px;margin-left:-10px;opacity:0}
+#when{margin-top:30px;height:206px}
+#hour{font-weight:300;font-size:76px;line-height:1.05;color:var(--strong);letter-spacing:.02em;margin:2px 0 0}
+#dodos{margin-top:14px;font-size:36px;line-height:1}
+
+/* prénom */
+#secret{position:relative;margin:28px auto 0;width:310px;height:112px}
+#tiles{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;gap:6px}
+.tile{position:relative;width:54px;height:62px}
+.tile img{position:absolute;left:-5px;top:-5px;width:64px;height:72px}
+.tile span{position:absolute;inset:0;font-weight:300;font-size:30px;line-height:60px;color:var(--script)}
+#banner{position:absolute;left:20px;top:10px;width:270px;height:92px;opacity:0}
+#banner img{position:absolute;inset:0;width:100%;height:100%}
+#banner span{position:absolute;left:0;right:0;top:21px;font:400 44px/1 "Pinyon Script",cursive;color:#27496c}
+#pHint{position:relative;margin-top:16px;height:20px}
+#pHint p{position:absolute;left:0;right:0;top:0}
+
+/* programme */
+#note{margin-top:16px;font-size:18px;line-height:1.45;font-weight:300;color:var(--text)}
+#note b{font-weight:500;color:var(--strong)}
+#prog{position:relative;margin:26px auto 0;width:300px}
+#prog .rail{position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:var(--line)}
+.pr{position:relative;display:grid;grid-template-columns:1fr 46px 1fr;gap:14px;align-items:center;height:68px}
+.pr .tm{text-align:right;font-size:26px;font-weight:300;color:var(--strong)}
+.pr .ic{height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center}
+.pr .ic svg{width:26px;height:26px}
+.pr .lb{text-align:left;font-size:12.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+
+/* lieu */
+#arch{margin:26px auto 0;width:252px;height:290px;border-radius:126px 126px 10px 10px;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+#arch img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
+#lName{margin-top:26px;font-size:21px;font-weight:400;color:var(--strong);letter-spacing:.04em}
+#lAddr{margin-top:4px;font-size:16px}
+#lNote{margin-top:12px;font-size:28px;line-height:1.05}
+.btnO{display:inline-block;margin-top:18px;height:44px;padding:0 28px 0 calc(28px + .22em);border:1px solid #7fa3c5;border-radius:999px;font-size:13px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--strong);line-height:42px}
+
+/* réponse */
+#form{position:relative;margin:30px auto 0;width:310px;height:346px;text-align:left}
+#formIn{position:absolute;inset:0}
+.fld{height:58px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.fld.focus{border-bottom-color:var(--fill);box-shadow:0 1px 0 var(--fill)}
+.fld label{display:block;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.fld .v{margin-top:4px;font-size:22px;font-weight:400;color:var(--strong);height:30px;line-height:30px;white-space:nowrap}
+.fld .v .ph{color:#b9c8d8;font-weight:300}
+.caret{display:inline-block;width:1.5px;height:22px;margin-left:1px;vertical-align:-4px;background:var(--fill)}
+#choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tog{height:44px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:400;line-height:42px;text-align:center;color:var(--soft)}
+.tog.on{border-color:var(--fill);background:#e6eff8;color:var(--strong)}
+#guests{margin-top:14px;height:50px;display:flex;align-items:center;justify-content:space-between}
+#guests .gl{font-size:17px;color:var(--text)}
+#guests .ctl{display:flex;align-items:center;gap:14px}
+#guests .b{height:36px;width:36px;border-radius:50%;border:1px solid var(--line);color:var(--strong);font-size:22px;font-weight:300;line-height:33px;text-align:center}
+#gN{width:16px;text-align:center;font-size:22px;font-weight:400;color:var(--strong)}
+#send{margin-top:14px;height:50px;border-radius:999px;background:var(--fill);color:#fff;font-size:13px;font-weight:500;letter-spacing:.26em;padding-left:.26em;text-transform:uppercase;line-height:50px;text-align:center}
+#thanks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+#thanks .m{white-space:nowrap;font:400 54px/1 "Pinyon Script",cursive;color:var(--script)}
+#thanks .p{margin-top:18px}
+#thanks .q{margin-top:8px;font-size:17px}
+#thanks .z{margin-top:20px;font-size:40px;line-height:1}
+#thBow{width:74px;height:58px;margin-bottom:12px}
+footer{position:relative;z-index:1;padding:50px 0 70px;font-size:11px;letter-spacing:.2em;color:var(--soft)}
+
+/* ---------- ouverture : le faire-part noué ---------- */
+#open{position:absolute;inset:0;z-index:50;perspective:1500px;pointer-events:none}
+.flap{position:absolute;top:0;width:195px;height:844px;overflow:hidden;background:var(--paper)}
+#flapL{left:0;transform-origin:0 50%}
+#flapR{left:195px;transform-origin:100% 50%}
+.cover{position:absolute;top:0;width:390px;height:844px;background:var(--paper);text-align:center}
+#flapR .cover{left:-195px}
+.shade{position:absolute;inset:0;background:#34506e;opacity:0}
+.cover .mz{position:absolute;left:0;right:0;top:214px;font:400 86px/1 "Pinyon Script",cursive;color:var(--script)}
+.cover .gc{position:absolute;left:0;right:0;top:312px}
+.cover .fm{position:absolute;left:0;right:0;top:548px;font:400 40px/1 "Pinyon Script",cursive;color:var(--script)}
+.cover .hint{position:absolute;left:0;right:0;top:660px}
+.cover .heb{position:absolute;left:0;right:0;top:686px;font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:15px;color:var(--soft)}
+#seam{position:absolute;left:194.5px;top:0;width:1px;height:844px;background:rgba(93,134,174,.28)}
+#ribL,#ribR{position:absolute;top:438px;height:24px;width:205px;background:linear-gradient(#a9cdee 0%,#8dbbe4 38%,#79abd9 70%,#93bfe6 100%);box-shadow:0 5px 9px -5px rgba(52,80,110,.5)}
+#ribL{left:-10px}#ribR{right:-10px}
+#bow{position:absolute;left:95px;top:372px;width:200px;height:160px}
+
+/* keyboard */
+#kb{position:absolute;left:0;right:0;bottom:0;height:262px;z-index:80;background:#d2d5db;padding:8px 3px 0;font-family:"DM Sans",sans-serif;font-weight:400}
+.krow{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.key{height:42px;width:32.4px;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.32);font-size:22px;line-height:40px;text-align:center;color:#111}
+.key.sp{background:#abb1bb;font-size:15px;line-height:42px}
+.key.on{background:#b9bec7}.key.sp.on{background:#fff}
+.key.w42{width:42px}.key.w88{width:88px}.key.grow{flex:1;background:#fff;font-size:15px;line-height:42px}
+
+#confetti{position:absolute;left:0;top:0;width:390px;height:844px;z-index:45;pointer-events:none}
+#touchLayer{position:absolute;inset:0;z-index:200;pointer-events:none}
+#touch{position:absolute;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(63,92,121,.2);border:2.5px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(40,60,90,.22);opacity:0}
+
+/* écran de fin LD Studio (modèle de Levi), aux couleurs et typos de l'invitation */
+@font-face{font-family:"Jost";font-weight:300;font-style:italic;src:url(fonts/jost-latin-300-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-style:italic;src:url(fonts/jost-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2")}
+#end{position:absolute;inset:0;z-index:300;background:radial-gradient(ellipse 80% 58% at 50% 44%,#ffffff 0%,#fdfcf8 46%,#e3edf6 100%);display:none;--main:#3f5c79;--acc:#7d9a78}
+#end .abs{position:absolute}#end .cx{left:0;right:0;text-align:center}
+#end .wash{opacity:.75}
+#orn{top:392px;left:50%;width:520px;margin-left:-260px;height:30px}
+#orn .dots{position:absolute;top:14px;height:2px;width:214px;background-image:radial-gradient(circle,#9db9d4 1.4px,transparent 1.7px);background-size:12px 2px}
+#orn svg{position:absolute;left:50%;top:0;width:30px;height:30px;margin-left:-15px;color:var(--main)}
+#logo{top:462px;left:50%;width:540px;margin-left:-270px}
+#trait{top:622px;left:50%;width:90px;margin-left:-45px;height:2px;background:var(--acc)}
+#endTitle{top:664px;font:500 122px/1.1 "Frank Ruhl Libre",serif;color:var(--main)}
+#endSub{top:824px;font:italic 300 46px/1.2 "Jost",sans-serif;color:var(--acc)}
+#catsHe{top:956px;font:400 38px/1.3 "Frank Ruhl Libre",serif;color:#7a94ad}
+#catsFr{top:1024px;font:400 29px/1.3 "Jost",sans-serif;letter-spacing:.04em;color:#7a94ad}
+#end .hl{position:relative;display:inline-block;color:var(--main);font-weight:500}
+#end .hl svg{position:absolute;left:-4%;bottom:-13px;width:108%;height:12px}
+#pill{top:1140px;left:50%;padding:26px 60px 28px 50px;border-radius:999px;background:var(--main);color:#fff;display:flex;align-items:center;gap:26px;white-space:nowrap;box-shadow:0 26px 40px -24px rgba(63,92,121,.7)}
+#pill div{text-align:center}
+#pill .he{font:500 40px/1.2 "Frank Ruhl Libre",serif}
+#pill .fr{font:400 29px/1.25 "Jost",sans-serif;opacity:.92}
+#url{top:1350px;font:italic 400 44px "Jost",sans-serif;color:var(--main)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="magen" viewBox="0 0 20 20"><path d="M10 1.500L17.400 14.200H2.600z M10 18.500L2.600 5.800h14.800z" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linejoin="round"/></symbol>
+  <symbol id="sprig" viewBox="0 0 120 18"><path d="M8 9h104" fill="none" stroke="#8fa58a" stroke-width="1" stroke-linecap="round"/><g fill="#b9c9b3"><ellipse cx="30" cy="5.500" rx="8" ry="3" transform="rotate(-22 30 5.500)"/><ellipse cx="34" cy="12.500" rx="8" ry="3" transform="rotate(22 34 12.500)"/><ellipse cx="54" cy="5.500" rx="8" ry="3" transform="rotate(-22 54 5.500)"/><ellipse cx="90" cy="5.500" rx="8" ry="3" transform="rotate(22 90 5.500)"/><ellipse cx="86" cy="12.500" rx="8" ry="3" transform="rotate(-22 86 12.500)"/><ellipse cx="66" cy="5.500" rx="8" ry="3" transform="rotate(22 66 5.500)"/></g><circle cx="60" cy="9" r="2.200" fill="#8fb0cf"/></symbol>
+  <symbol id="branches" viewBox="0 0 310 360"><g fill="none" stroke="#8fa58a" stroke-width="1.400" stroke-linecap="round"><path d="M30 330C2 250 4 130 60 50"/><path d="M280 330c28-80 26-200-30-280"/></g><g fill="#b9c9b3" opacity=".9"><ellipse cx="20" cy="270" rx="13" ry="5" transform="rotate(-60 20 270)"/><ellipse cx="34" cy="240" rx="13" ry="5" transform="rotate(20 34 240)"/><ellipse cx="12" cy="205" rx="13" ry="5" transform="rotate(-70 12 205)"/><ellipse cx="30" cy="170" rx="13" ry="5" transform="rotate(25 30 170)"/><ellipse cx="18" cy="135" rx="13" ry="5" transform="rotate(-65 18 135)"/><ellipse cx="44" cy="105" rx="13" ry="5" transform="rotate(35 44 105)"/><ellipse cx="38" cy="72" rx="13" ry="5" transform="rotate(-50 38 72)"/><ellipse cx="290" cy="270" rx="13" ry="5" transform="rotate(60 290 270)"/><ellipse cx="276" cy="240" rx="13" ry="5" transform="rotate(-20 276 240)"/><ellipse cx="298" cy="205" rx="13" ry="5" transform="rotate(70 298 205)"/><ellipse cx="280" cy="170" rx="13" ry="5" transform="rotate(-25 280 170)"/><ellipse cx="292" cy="135" rx="13" ry="5" transform="rotate(65 292 135)"/><ellipse cx="266" cy="105" rx="13" ry="5" transform="rotate(-35 266 105)"/><ellipse cx="272" cy="72" rx="13" ry="5" transform="rotate(50 272 72)"/></g></symbol>
+  <linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4d5f1"/><stop offset=".45" stop-color="#8dbbe4"/><stop offset="1" stop-color="#6fa3d4"/></linearGradient>
+  <linearGradient id="satD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0dd"/><stop offset="1" stop-color="#5a8fc3"/></linearGradient>
+  <symbol id="bowS" viewBox="0 0 200 160">
+    <g id="bTails"><path d="M92 78C76 104 62 128 50 150l22-3C82 126 94 104 104 84z" fill="url(#satD)"/><path d="M108 78c16 26 30 50 42 72l-22-3C118 126 106 104 96 84z" fill="url(#sat)"/></g>
+    <g id="bLoops"><path d="M100 76C78 34 34 24 14 44C-2 62 10 96 40 100C64 102 88 92 100 76z" fill="url(#sat)"/><path d="M100 76C80 54 48 48 34 60C26 70 34 84 52 86C70 86 88 82 100 76z" fill="#5f95c8" opacity=".55"/>
+    <path d="M100 76C122 34 166 24 186 44C202 62 190 96 160 100C136 102 112 92 100 76z" fill="url(#sat)"/><path d="M100 76C120 54 152 48 166 60C174 70 166 84 148 86C130 86 112 82 100 76z" fill="#5f95c8" opacity=".55"/></g>
+    <rect x="87" y="60" width="26" height="34" rx="10" fill="url(#satD)"/><path d="M92 64q8 4 16 0" fill="none" stroke="#c5def3" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="bg"></div>
+  <div id="phone"><div id="clip"><div id="screen">
+
+    <div id="page">
+      <img class="wash" src="assets/w1.png" style="left:-110px;top:-80px;width:320px">
+      <img class="wash" src="assets/w2.png" style="right:-130px;top:220px;width:280px">
+      <img class="wash" src="assets/w3.png" style="left:-90px;top:610px;width:340px">
+      <img class="wash" src="assets/w5.png" style="right:-150px;top:940px;width:320px">
+      <img class="wash" src="assets/w4.png" style="left:-130px;top:1280px;width:300px">
+      <img class="wash" src="assets/w1.png" style="right:-140px;top:1640px;width:320px;transform:scaleX(-1)">
+      <img class="wash" src="assets/w3.png" style="left:-150px;top:2060px;width:340px">
+      <img class="wash" src="assets/w2.png" style="right:-140px;top:2480px;width:280px">
+      <img class="wash" src="assets/w5.png" style="left:-150px;top:2860px;width:320px">
+      <img class="wash" src="assets/w4.png" style="right:-130px;top:3150px;width:300px">
+
+      <!-- ============ accueil ============ -->
+      <section id="hero">
+        <div id="lang"><span>FR</span><span>עב</span></div>
+        <svg id="br"><use href="#branches"/></svg>
+        <div id="oval"><img src="assets/pieds.jpg" alt=""></div>
+        <h1 id="h1">Brit Mila</h1>
+        <p id="hUp" class="cap">de notre fils</p>
+        <svg id="hDv" viewBox="0 0 160 16" fill="none" stroke="#8fb0cf" stroke-width="1"><path d="M0 8h66 M94 8h66"/><path d="M80 1l6 10.500H74z M80 15l-6-10.500h12z"/></svg>
+        <p id="hD1">Jeudi 31 décembre 2026</p>
+        <p id="hD2">à 8h30, synagogue Beth Yossef<br>8 rue HaZayit, Raanana</p>
+        <p id="hFam">Famille Attias</p>
+        <div id="hHint" class="cap">Découvrir<svg width="16" height="9" viewBox="0 0 16 9" fill="none" stroke="#7a94ad" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7 7-7"/></svg></div>
+      </section>
+
+      <!-- ============ 8 jours ============ -->
+      <section id="secJ" class="sec" style="padding-top:60px">
+        <h2 class="ttl" id="jTitle" style="font-size:43px;white-space:nowrap">Huit jours plus tard</h2>
+        <svg class="sprig"><use href="#sprig"/></svg>
+        <p class="cap" id="jHint" style="margin-top:18px">Glissez pour compter</p>
+        <div id="days"></div>
+        <div id="when">
+          <p class="cap">Jeudi 31 décembre 2026</p>
+          <p id="hour">8h30</p>
+          <p class="cap">21 Tevet 5787</p>
+          <p id="dodos" class="scr">Plus que 7 dodos…</p>
+        </div>
+      </section>
+
+      <!-- ============ prénom ============ -->
+      <section id="secP" class="sec" style="padding-top:70px">
+        <h2 class="ttl" id="pTitle">Et il s'appelle…</h2>
+        <svg class="sprig"><use href="#sprig"/></svg>
+        <div id="secret">
+          <div id="tiles"></div>
+          <div id="banner"><img src="assets/stroke.png" alt=""><span>Bien essayé&nbsp;!</span></div>
+        </div>
+        <div id="pHint"><p class="cap" id="pH1">Touchez pour le découvrir</p><p class="cap" id="pH2">Le prénom sera révélé à la brit</p></div>
+      </section>
+
+      <!-- ============ programme ============ -->
+      <section id="secG" class="sec">
+        <h2 class="ttl" id="gTitle">Le programme</h2>
+        <svg class="sprig"><use href="#sprig"/></svg>
+        <p id="note"><b>8h30 pile.</b> Oui, c'est tôt.<br>Le café est prévu.</p>
+        <div id="prog">
+          <div class="rail"></div>
+          <div class="pr"><div class="tm">8h30</div><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#6f97be" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 9h23v13h-23z"/><path d="M8.500 9v13 M11 9v13 M21 9v13 M23.500 9v13"/><path d="M5 22l-1.200 4.500 M7.200 22l-.3 4.500 M27 22l1.200 4.500 M24.800 22l.3 4.500"/></svg></div><div class="lb">Cha'harit</div></div>
+          <div class="pr"><div class="tm">9h15</div><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#6f97be" stroke-width="1.300" stroke-linejoin="round"><path d="M16 4.500L26 21.500H6z M16 27.500L6 10.500h20z"/></svg></div><div class="lb">Brit mila</div></div>
+          <div class="pr"><div class="tm">9h45</div><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#6f97be" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h15v5a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z"/><path d="M21 15.500h2a3 3 0 0 1 0 6h-2.500"/><path d="M10.500 5c-1.200 1.800 1.200 3 0 5 M15.500 5c-1.200 1.800 1.200 3 0 5"/></svg></div><div class="lb">Petit-déjeuner</div></div>
+        </div>
+      </section>
+
+      <!-- ============ lieu ============ -->
+      <section id="secL" class="sec">
+        <h2 class="ttl" id="lTitle">Le lieu</h2>
+        <svg class="sprig"><use href="#sprig"/></svg>
+        <div id="arch"><img src="assets/table.jpg" alt=""></div>
+        <p id="lName">Synagogue Beth Yossef</p>
+        <p id="lAddr">8 rue HaZayit, Raanana</p>
+        <p id="lNote" class="scr">et les bourekas sont déjà commandés</p>
+        <div class="btnO" id="waze">Itinéraire Waze</div>
+      </section>
+
+      <!-- ============ réponse ============ -->
+      <section id="secR" class="sec">
+        <h2 class="ttl" id="rTitle">Votre réponse</h2>
+        <svg class="sprig"><use href="#sprig"/></svg>
+        <div id="form">
+          <div id="formIn">
+            <div class="fld" id="fP"><label>Votre prénom</label><div class="v" id="vP"></div></div>
+            <div class="fld" id="fG"><label>Votre pronostic pour son prénom</label><div class="v" id="vG"></div></div>
+            <div id="choice"><div class="tog" id="tYes">Avec joie</div><div class="tog" id="tNo">Hélas, non</div></div>
+            <div id="guests"><span class="gl">Nous serons</span><div class="ctl"><div class="b">−</div><span id="gN">1</span><div class="b" id="gPlus">+</div></div></div>
+            <div id="send">Envoyer</div>
+          </div>
+          <div id="thanks">
+            <svg id="thBow" viewBox="0 0 200 160"><use href="#bowS"/></svg>
+            <p class="m">Merci Noam&nbsp;!</p>
+            <p class="cap p">Pronostic noté : Eitan</p>
+            <p class="q">Réponse jeudi, à la brit.</p>
+            <p class="z scr">Mazal Tov</p>
+          </div>
+        </div>
+      </section>
+      <footer>Invitation créée par LD Studio</footer>
+    </div>
+
+    <canvas id="confetti" width="780" height="1688"></canvas>
+
+    <!-- ============ ouverture ============ -->
+    <div id="open">
+      <div class="flap" id="flapL">
+        <div class="cover" id="cover">
+          <img class="wash" src="assets/w1.png" style="left:-100px;top:-60px;width:320px">
+          <img class="wash" src="assets/w3.png" style="right:-120px;top:560px;width:340px">
+          <img class="wash" src="assets/w4.png" style="right:-110px;top:60px;width:260px">
+          <svg style="position:absolute;left:135px;top:140px;width:120px;height:18px"><use href="#sprig"/></svg>
+          <p class="mz">Mazal Tov</p>
+          <p class="gc cap">C'est un garçon</p>
+          <p class="fm">Famille Attias</p>
+          <p class="hint cap" data-hint>Touchez le ruban</p>
+          <p class="heb" dir="rtl" data-hint>לחצו לפתיחה</p>
+        </div>
+        <div class="shade"></div>
+      </div>
+      <div class="flap" id="flapR"><div class="shade"></div></div>
+      <div id="seam"></div>
+      <div id="ribL"></div><div id="ribR"></div>
+      <svg id="bow" viewBox="0 0 200 160"><use href="#bowS"/></svg>
+    </div>
+
+    <div id="kb"></div>
+
+    <div id="status">
+      <span class="time">10:58</span><div class="island"></div>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.500" width="3" height="6.500" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M1.500 4.200a10 10 0 0 1 14 0"/><path d="M4 6.900a6.400 6.400 0 0 1 9 0"/><circle cx="8.500" cy="10" r="1.100" fill="currentColor" stroke="none"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.500" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor"/><path d="M24.500 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" fill="currentColor" fill-opacity=".5"/></svg>
+      </div>
+    </div>
+    <div id="homebar"></div>
+  </div></div></div>
+
+  <div id="touchLayer"><div id="touch"></div></div>
+
+  <div id="end">
+    <img class="wash abs" src="assets/w1.png" style="left:-260px;top:-180px;width:820px">
+    <img class="wash abs" src="assets/w3.png" style="right:-300px;top:1260px;width:880px">
+    <div id="orn" class="abs"><div class="dots" style="left:0"></div><svg><use href="#magen"/></svg><div class="dots" style="right:0"></div></div>
+    <img id="logo" class="abs" src="assets/logo-bleu.png" alt="">
+    <div id="trait" class="abs"></div>
+    <div id="endTitle" class="abs cx" dir="rtl">הזמנה שזוכרים.</div>
+    <div id="endSub" class="abs cx">L'invitation dont on se souvient.</div>
+    <div id="catsHe" class="abs cx" dir="rtl">חתונה · חינה · בר/בת מצווה · <span class="hl">ברית<svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="#3f5c79" stroke-width="2.600" stroke-linecap="round"><path d="M2 7c12-7 20 5 32 0s20-7 32 0s20 5 32 0"/></svg></span></div>
+    <div id="catsFr" class="abs cx">Mariage · Henné · Bar/Bat mitsva · <span class="hl">Brit<svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="#3f5c79" stroke-width="2.600" stroke-linecap="round"><path d="M2 7c12-7 20 5 32 0s20-7 32 0s20 5 32 0"/></svg></span></div>
+    <div id="pill" class="abs"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.500"><path d="M3.500 20.500l1.300-4.100A8.500 8.500 0 1 1 8 19.600z"/></svg><div><p class="he" dir="rtl">הצעת מחיר בוואטסאפ</p><p class="fr">Devis gratuit sur WhatsApp</p></div></div>
+    <div id="url" class="abs cx">madebyld.studio</div>
+  </div>
+</div>
+
+<script>
+const S = 1.9, VH = 844, TAU = 0.36;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eo4 = (x) => 1 - Math.pow(1 - x, 4);
+const ei = (x) => x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const spring = (x) => 1 - Math.exp(-6.5 * x) * Math.cos(11 * x);
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ---------------- build repeated bits ---------------- */
+const DAYS = [["jeu.", 24], ["ven.", 25], ["sam.", 26], ["dim.", 27], ["lun.", 28], ["mar.", 29], ["mer.", 30], ["jeu.", 31]];
+$("days").innerHTML = DAYS.map(([d, n], i) => `<div class="day${i === 7 ? " last" : ""}" id="d${i}"><div class="ring"></div><img src="assets/${i === 7 ? "dot8" : "dot"}.png" alt=""><b>${i + 1}</b><i>${d} ${n}</i>${i === 7 ? '<svg class="mg" style="color:#5d86ae"><use href="#magen"/></svg>' : ""}</div>`).join("");
+$("tiles").innerHTML = Array.from({ length: 5 }, () => '<div class="tile"><img src="assets/tile.png" alt=""><span>?</span></div>').join("");
+$("flapR").insertBefore($("cover").cloneNode(true), $("flapR").firstChild).removeAttribute("id");
+const rows = ["azertyuiop", "qsdfghjklm", "wxcvbn'"];
+(function buildKb() {
+  let h = "";
+  rows.forEach((r, i) => {
+    h += '<div class="krow">';
+    if (i === 2) h += '<div class="key sp w42" id="kShift"><svg width="19" height="17" viewBox="0 0 19 17" fill="none" stroke="#111" stroke-width="1.600" stroke-linejoin="round"><path d="M9.500 1.500l8 8h-4.500v6h-7v-6H1.500z"/></svg></div>';
+    for (const c of r) h += `<div class="key ch" data-k="${c}">${c}</div>`;
+    if (i === 2) h += '<div class="key sp w42" id="kDel"><svg width="23" height="17" viewBox="0 0 23 17" fill="none" stroke="#111" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"><path d="M7.500 1.500h13a1.500 1.500 0 0 1 1.500 1.500v11a1.500 1.500 0 0 1-1.500 1.500h-13L1 8.500z"/><path d="M11 5.500l6 6 M17 5.500l-6 6"/></svg></div>';
+    h += "</div>";
+  });
+  h += '<div class="krow"><div class="key sp w88">123</div><div class="key grow">espace</div><div class="key sp w88" id="kRet">retour</div></div>';
+  $("kb").innerHTML = h;
+})();
+const keyEl = {};
+document.querySelectorAll(".key.ch").forEach((k) => (keyEl[k.dataset.k] = k));
+const keyOf = (o) => (o.op === "del" ? $("kDel") : keyEl[o.k.toLowerCase()]);
+
+/* ---------------- the visit: written like a person does it ----------------
+   One thumb. It reads, flicks (drag then inertia), sometimes needs a second
+   flick, taps a little off-centre, types unevenly and fixes a typo. */
+const page = $("page");
+function topOf(el) { let y = 0; while (el && el !== page) { y += el.offsetTop; el = el.offsetParent; } return y; }
+let T = {}, G = [], TAPS = [], DRAGS = [], TYPE = [], RV = [], bursts = [];
+const R = rng(20261224), jit = (a, b) => a + (b - a) * R();
+
+function gestureOffset(g, t) {            // how far one flick has moved the page at time t
+  if (t <= g.t0) return 0;
+  const u = (t - g.t0) / g.td;
+  if (u < 1) { const s = g.v0 * g.td / g.dd; return g.dd * ((s - 2) * u * u * u + (3 - s) * u * u); }
+  return g.dd + g.v0 * TAU * (1 - Math.exp(-(t - g.t0 - g.td) / TAU));
+}
+function scrollAt(t) {
+  let y = 0;
+  for (let i = 0; i < G.length; i++) {
+    const stop = Math.min(t, G[i].stop);   // the next touch catches the page
+    y += gestureOffset(G[i], stop);
+    if (t < G[i].stop) break;
+  }
+  return y;
+}
+const kbP = (t) => eo(p(t, T.fP + 0.05, T.fP + 0.38)) * (1 - eio(p(t, T.kbDown + 0.04, T.kbDown + 0.36)));
+
+function plan() {
+  const Y = { jours: topOf($("jTitle")) - 138, prenom: topOf($("pTitle")) - 214, prog: topOf($("gTitle")) - 150, lieu: topOf($("lTitle")) - 100, rsvp: topOf($("rTitle")) - 142 };
+  let c = 0, y = 0;
+  const touchStop = (t) => { if (G.length) G[G.length - 1].stop = Math.min(G[G.length - 1].stop, t); };
+  const flick = (F, slow) => {             // one thumb flick of total length F
+    touchStop(c);
+    const dd = clamp(F * jit(0.38, 0.46), 60, 235), td = slow ? jit(0.34, 0.44) : jit(0.21, 0.29);
+    const g = { t0: c, td, dd, v0: slow ? 0 : (F - dd) / TAU, stop: 1e9, x0: jit(236, 300), y0: jit(560, 650), arc: jit(8, 20) };
+    if (slow) g.dd = F;
+    G.push(g); c += td;
+  };
+  const goTo = (target, parts) => {        // reach a section in one or two flicks, like a thumb does
+    const D = target - y;
+    if (parts.length === 1) { flick(D); c += jit(1.05, 1.2); }
+    else {
+      const F1 = D * parts[0]; flick(F1); const gap = jit(0.62, 0.8); c += gap;
+      const done = gestureOffset(G[G.length - 1], c);          // where the first flick is when the thumb comes back
+      const rest = D - done; flick(rest, rest < 70); c += jit(0.95, 1.1);
+    }
+    y = target;
+  };
+  const tap = (name, el, fx, fy, hold) => { touchStop(c); T[name] = c; TAPS.push({ t: c, dur: hold || jit(0.09, 0.15), el, fx, fy, dx: jit(-1.5, 1.5), dy: jit(-1, 2) }); };
+
+  c = 1.55; tap("tap", "bow", 0.56, 0.5, 0.14);                 // looks at the card, then touches the bow
+  T.open = c + 1.8; c = T.open + 2.15;                          // reads the welcome screen
+  goTo(Y.jours, [0.63, 0.37]); c += 0.25;
+  // counts the eight days: two swipes, not perfectly straight
+  T.rowA = [c, c + 1.25]; c += 1.25 + 0.5; T.rowB = [c, c + 1.3]; c += 1.3;
+  T.all = c + 0.1; c += 1.95;                                   // reads the date
+  goTo(Y.prenom, [0.72, 0.28]); c += 0.2;
+  tap("pTap", "tiles", 0.58, 0.55); c += 1.75;
+  goTo(Y.prog, [1]); c += 0.85;
+  goTo(Y.lieu, [0.66, 0.34]); c += 1.0;
+  goTo(Y.rsvp, [0.6, 0.4]); c += 0.1;
+  tap("fP", "fP", 0.34, 0.66); c += 0.62;
+  for (const [k, d] of [["N", 0], ["o", 0.25], ["a", 0.19], ["m", 0.29]]) { c += d; TYPE.push({ t: c, k, f: "P", op: "add" }); }
+  c += 0.78; tap("fG", "fG", 0.3, 0.66); c += 0.55;
+  for (const [k, d, op] of [["E", 0, "add"], ["i", 0.23, "add"], ["t", 0.28, "add"], ["a", 0.21, "add"], ["n", 0.3, "add"]]) { c += d; TYPE.push({ t: c, k, f: "G", op }); }
+  c += 0.62; tap("kbDown", "kRet", 0.45, 0.5); c += 0.82;
+  tap("joie", "tYes", 0.6, 0.55); c += 0.66;
+  tap("plus", "gPlus", 0.45, 0.55); c += 0.86;
+  tap("send", "send", 0.58, 0.5, 0.13);
+  T.end = c + 2.3; T.dur = T.end + 3.5;
+  for (const o of TYPE) TAPS.push({ t: o.t, dur: jit(0.07, 0.11), elFn: () => keyOf(o), fx: jit(0.4, 0.6), fy: jit(0.45, 0.62), dx: 0, dy: 0, key: true });
+  touchStop(T.end);
+
+  // when each day lights up = when the thumb passes over it
+  T.dayOn = [];
+  const sweep = (a, b) => (t) => { const u = p(t, a, b); return 0.55 * u + 0.45 * eio(u); };
+  T.swA = sweep(...T.rowA); T.swB = sweep(...T.rowB);
+  for (let i = 0; i < 8; i++) {
+    const [a, b] = i < 4 ? T.rowA : T.rowB, sw = i < 4 ? T.swA : T.swB, need = (22 + (i % 4) * 82) / (22 + 3 * 82 + 18);
+    let tt = a; while (tt < b && sw(tt) < need) tt += 1 / 120;
+    T.dayOn.push(tt);
+  }
+  T.all = T.dayOn[7] + 0.12;
+  const COL = ["#8db4d9", "#b3d1ec", "#5d86ae", "#b9c9b3", "#dfeaf5", "#ffffff"];
+  bursts = [{ t0: T.all + 0.05, x: 195, y: 470, parts: makeBurst(5, 46, COL) }, { t0: T.send + 0.34, x: 195, y: 440, parts: makeBurst(9, 84, COL) }];
+  window.DUR = T.dur;
+  window.EVENTS = { tap: T.tap, dayOn: T.dayOn, pTap: T.pTap, send: T.send, end: T.end, dur: T.dur, keys: TYPE.map((o) => o.t) };
+}
+function init() {
+  plan();
+  const firstIn = (yy, margin) => { for (let f = Math.round(T.open * 30); f < T.dur * 30; f++) { const t = f / 30; if (yy < scrollAt(t) + VH - margin) return t; } return 1e9; };
+  const sel = ".sec > .ttl, .sec > .sprig, #jHint, #days, #secret, #pHint, #note, .pr, #arch, #lName, #lAddr, #lNote, #waze, #form, footer";
+  RV = [...document.querySelectorAll(sel)].map((el) => ({ el, t: firstIn(topOf(el), 70) }));
+}
+
+/* ---------------- petals ---------------- */
+const cf = $("confetti").getContext("2d");
+function makeBurst(seed, n, colors) {
+  const r = rng(seed);
+  return Array.from({ length: n }, () => {
+    const ang = (-90 + (r() - 0.5) * 110) * Math.PI / 180, sp = 380 + r() * 520;
+    return { vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, w: 6 + r() * 6, h: 3 + r() * 3, rot: r() * 6.3, vr: (r() - 0.5) * 9, col: colors[Math.floor(r() * colors.length)], ph: r() * 6.3 };
+  });
+}
+function drawConfetti(t) {
+  cf.setTransform(2, 0, 0, 2, 0, 0); cf.clearRect(0, 0, 390, 844);
+  for (const b of bursts) {
+    const tau = t - b.t0; if (tau < 0 || tau > 2.5) continue;
+    const k = 2.6, e = (1 - Math.exp(-k * tau)) / k;
+    for (const q of b.parts) {
+      const x = b.x + q.vx * e + Math.sin(q.ph + tau * 3) * 10, y = b.y + q.vy * e + 190 * tau * tau;
+      cf.globalAlpha = clamp(1 - (tau - 1.3) / 1.1) * 0.95; cf.fillStyle = q.col;
+      cf.save(); cf.translate(x, y); cf.rotate(q.rot + q.vr * tau); cf.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(q.ph + tau * 5)));
+      cf.beginPath(); cf.ellipse(0, 0, q.w / 2, q.h / 2, 0, 0, 7); cf.fill(); cf.restore();
+    }
+  }
+  cf.globalAlpha = 1;
+}
+
+/* ---------------- the thumb ---------------- */
+function at(el, fx, fy) { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; }
+function thumb(t) {
+  // returns {x, y, a, down} for the touch that is on screen now, if any
+  let best = null;
+  const offer = (a0, a1, fn, inT, outT) => { const al = p(t, a0 - inT, a0) * (1 - p(t, a1, a1 + outT)); if (al > 0.001 && (!best || al >= best.a)) best = { a: al, fn, down: t >= a0 && t <= a1 }; };
+  for (const k of TAPS) offer(k.t, k.t + k.dur, () => { const [x, y] = at(k.elFn ? k.elFn() : $(k.el), k.fx, k.fy); const u = p(t, k.t, k.t + k.dur); return [x + k.dx * u * S, y + k.dy * u * S]; }, k.key ? 0.05 : 0.08, k.key ? 0.1 : 0.16);
+  for (const g of G) offer(g.t0, g.t0 + g.td, () => { const c0 = $("clip").getBoundingClientRect(); const d = gestureOffset(g, Math.min(t, g.t0 + g.td)); const u = clamp(d / g.dd); return [c0.left + (g.x0 - g.arc * u * u) * S, c0.top + (g.y0 - d) * S]; }, 0.07, 0.1);
+  [[T.rowA, T.swA, 0, 3], [T.rowB, T.swB, 4, 7]].forEach(([[a, b], sw, i0, i1]) => offer(a - 0.1, b, () => { const A = at($("d" + i0), 0.5, 0.56), B = at($("d" + i1), 0.5, 0.5); const u = sw(t); return [lerp(A[0] - 22 * S, B[0] + 18 * S, u), lerp(A[1], B[1], u) + Math.sin(u * 3.1) * -7 * S + Math.sin(u * 11) * 1.5 * S]; }, 0.08, 0.14));
+  return best;
+}
+function drawTouch(t) {
+  const el = $("touch"), b = thumb(t);
+  if (!b) { el.style.opacity = 0; return; }
+  const [x, y] = b.fn();
+  el.style.opacity = b.a * 0.9; el.style.transform = `translate(${x}px, ${y}px) scale(${b.down ? 0.9 : 1.08})`;
+}
+
+/* ---------------- render ---------------- */
+function textOf(f, t) { let s = ""; for (const o of TYPE) if (o.f === f && o.t <= t) s = o.op === "del" ? s.slice(0, -1) : s + o.k; return s; }
+function lastKey(f, t) { let l = -9; for (const o of TYPE) if (o.f === f && o.t <= t) l = o.t; return l; }
+function fieldHTML(f, ph, focus, t) {
+  const txt = textOf(f, t);
+  const caret = focus && (Math.floor((t * 1000) / 530) % 2 === 0 || t - lastKey(f, t) < 0.45) ? '<span class="caret"></span>' : "";
+  return txt ? txt + caret : (focus ? caret : "") + `<span class="ph">${ph}</span>`;
+}
+const HERO = [["oval", 0, 1], ["br", 0.1, 0], ["h1", 0.3, 0], ["hUp", 0.45, 0], ["hDv", 0.5, 0], ["hD1", 0.6, 0], ["hD2", 0.68, 0], ["hFam", 0.82, 0], ["hHint", 1.2, 0], ["lang", 0.9, 0]];
+function render(t) {
+  /* opening: the tied card */
+  const o = t - T.tap - 0.06, op = $("open");
+  if (t < T.open + 0.1) {
+    op.style.display = "";
+    const pull = ei(p(o, 0.02, 0.55));
+    $("bow").style.transform = `scale(${(o > -0.08 && o < 0.1 ? 0.94 : 1) * lerp(1, 0.25, pull)}) rotate(${-14 * pull}deg)`;
+    $("bow").style.opacity = 1 - p(o, 0.32, 0.56);
+    const sl = ei(p(o, 0.24, 0.9));
+    $("ribL").style.transform = `translateX(${-230 * sl}px)`; $("ribR").style.transform = `translateX(${230 * sl}px)`;
+    const ang = 122 * eio(p(o, 0.62, 1.8));
+    $("flapL").style.transform = `rotateY(${-ang}deg)`; $("flapR").style.transform = `rotateY(${ang}deg)`;
+    const fade = 1 - p(o, 1.5, 1.82);
+    $("flapL").style.opacity = fade; $("flapR").style.opacity = fade;
+    document.querySelectorAll(".shade").forEach((s) => (s.style.opacity = 0.34 * Math.sin(Math.min(ang, 90) * Math.PI / 180)));
+    $("seam").style.opacity = 1 - p(o, 0.57, 0.72);
+    const ha = o < 0 ? 0.62 + 0.38 * Math.sin(t * 3 + 1.2) : 1 - p(o, 0, 0.25);
+    document.querySelectorAll("[data-hint]").forEach((h) => (h.style.opacity = ha));
+  } else op.style.display = "none";
+
+  /* page */
+  const sy = scrollAt(t);
+  page.style.transform = `translateY(${-sy}px)`;
+  const h0 = T.tap + 1.0;
+  for (const [id, d, isOval] of HERO) {
+    const e = eo4(p(t, h0 + d, h0 + d + 0.9)), el = $(id);
+    el.style.opacity = e; el.style.transform = isOval ? `scale(${lerp(0.93, 1, e)})` : `translateY(${14 * (1 - e)}px)`;
+  }
+  $("hHint").style.opacity = eo4(p(t, h0 + 1.2, h0 + 2)) * (0.6 + 0.4 * Math.sin(t * 3));
+  for (const r of RV) { const e = eo4(p(t, r.t, r.t + 0.8)); r.el.style.opacity = e; r.el.style.transform = `translateY(${16 * (1 - e)}px)`; }
+
+  /* 8 jours */
+  DAYS.forEach((_, i) => {
+    const el = $("d" + i), on = t >= T.dayOn[i], q = p(t, T.dayOn[i], T.dayOn[i] + 0.3);
+    el.classList.toggle("on", on);
+    const img = el.querySelector("img");
+    img.style.opacity = on ? eo(p(t, T.dayOn[i], T.dayOn[i] + 0.12)) : 0;
+    img.style.transform = `scale(${on ? lerp(0.5, 1, clamp(spring(q))) + (i === 7 ? 0.08 * Math.sin(Math.min(q, 1) * Math.PI) : 0) : 0.5})`;
+    if (i === 7) { const m = el.querySelector(".mg"), e = eo(p(t, T.dayOn[7] + 0.1, T.dayOn[7] + 0.5)); m.style.opacity = e; m.style.transform = `translateY(${8 * (1 - e)}px)`; }
+  });
+  $("jHint").style.opacity = Math.min(parseFloat($("jHint").style.opacity || 1), 1 - p(t, T.dayOn[0] - 0.1, T.dayOn[0] + 0.3));
+  const fa = eo(p(t, T.all + 0.1, T.all + 0.75));
+  $("when").style.opacity = fa; $("when").style.transform = `translateY(${14 * (1 - fa)}px)`;
+  $("dodos").style.opacity = eo(p(t, T.all + 0.55, T.all + 1.15));
+
+  /* prénom */
+  const tau = t - T.pTap - 0.05;
+  $("secret").style.transform = tau > 0 ? `rotate(${Math.sin(tau * 36) * 3.4 * Math.exp(-tau * 6)}deg) translateX(${Math.sin(tau * 36) * 5 * Math.exp(-tau * 6)}px)` : "";
+  const bn = p(tau, 0.16, 0.42);
+  $("banner").style.opacity = eo(bn); $("banner").style.transform = `rotate(-5deg) scale(${lerp(1.5, 1, eo(bn))})`;
+  $("pH1").style.opacity = 1 - p(tau, 0, 0.2); $("pH2").style.opacity = p(tau, 0.45, 0.8);
+
+  /* réponse */
+  const focP = t >= T.fP + 0.05 && t < T.fG + 0.05, focG = t >= T.fG + 0.05 && t < T.kbDown + 0.05;
+  $("fP").className = "fld" + (focP ? " focus" : ""); $("fG").className = "fld" + (focG ? " focus" : "");
+  $("vP").innerHTML = fieldHTML("P", "Prénom", focP, t); $("vG").innerHTML = fieldHTML("G", "5 lettres…", focG, t);
+  const j = T.joie + 0.05, pl = T.plus + 0.05, sd = T.send + 0.07;
+  $("tYes").className = "tog" + (t >= j ? " on" : "");
+  $("tYes").style.transform = `scale(${t >= T.joie && t < j + 0.12 ? 0.97 : 1})`;
+  $("gN").textContent = t >= pl ? "2" : "1";
+  $("gN").style.transform = `scale(${1 + 0.35 * (1 - p(t, pl, pl + 0.25)) * (t >= pl ? 1 : 0)})`;
+  $("gPlus").style.background = t >= T.plus && t < pl + 0.14 ? "#e6eff8" : "";
+  $("send").style.transform = `scale(${t >= T.send && t < sd + 0.12 ? 0.97 : 1})`;
+  const sent = p(t, sd + 0.1, sd + 0.3);
+  $("formIn").style.opacity = 1 - sent; $("formIn").style.visibility = sent >= 1 ? "hidden" : "";
+  const th = eo(p(t, sd + 0.28, sd + 0.75));
+  $("thanks").style.opacity = th; $("thanks").style.transform = `translateY(${12 * (1 - th)}px)`;
+  const sp = p(t, sd + 0.38, sd + 1.2);
+  $("thBow").style.transform = `scale(${t < sd + 0.38 ? 0 : spring(sp)}) rotate(${-30 * Math.exp(-6 * sp) * Math.cos(9 * sp)}deg)`;
+
+  /* keyboard */
+  const kp = kbP(t), kb = $("kb");
+  kb.style.display = kp > 0.001 ? "" : "none"; kb.style.transform = `translateY(${262 * (1 - kp)}px)`;
+  if (kp > 0.001) {
+    const upper = (focP && !textOf("P", t)) || (focG && !textOf("G", t));
+    for (const k in keyEl) { keyEl[k].textContent = upper ? k.toUpperCase() : k; keyEl[k].classList.remove("on"); }
+    $("kShift").classList.toggle("on", upper); $("kDel").classList.remove("on");
+    for (const o of TYPE) if (t >= o.t && t < o.t + 0.12) keyOf(o).classList.add("on");
+    $("kRet").classList.toggle("on", t >= T.kbDown && t < T.kbDown + 0.14);
+  }
+
+  drawConfetti(t);
+  drawTouch(t);
+
+  /* end card */
+  const end = $("end");
+  if (t >= T.end - 0.05) {
+    end.style.display = "block"; end.style.opacity = eio(p(t, T.end, T.end + 0.5));
+    const e0 = T.end + 0.3;
+    const st = (id, d, dy = 26, base = "") => { const e = eo(p(t, e0 + d, e0 + d + 0.6)); const el = $(id); el.style.opacity = e; el.style.transform = `${base} translateY(${dy * (1 - e)}px)`; };
+    st("orn", 0, 0); st("logo", 0.05, 20); st("endTitle", 0.26); st("endSub", 0.44); st("catsHe", 0.6, 18); st("catsFr", 0.68, 18); st("pill", 0.84, 26, "translateX(-50%)"); st("url", 1.0, 18);
+    $("trait").style.transform = `scaleX(${eo(p(t, e0 + 0.2, e0 + 0.7))})`; $("trait").style.opacity = p(t, e0 + 0.2, e0 + 0.3);
+  } else end.style.display = "none";
+}
+window.render = render;
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all(["16px 'Pinyon Script'", "300 16px Jost", "400 16px Jost", "500 16px Jost", "16px 'Frank Ruhl Libre'", "400 16px 'DM Sans'", "500 16px 'DM Sans'", "600 16px 'DM Sans'", "italic 300 16px Jost", "italic 400 16px Jost", "500 16px 'Frank Ruhl Libre'"].map((f) => document.fonts.load(f, f.includes("Frank") ? "עב" : "Aé")));
+  await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+  init(); render(0);
+  return true;
+})();
+</script>
+</body>
+</html>
