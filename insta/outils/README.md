@@ -28,3 +28,9 @@ Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12
 - **Photos** : demandées à Muse par e-mail, récupérées dans la boîte de Levi.
 
 Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash.py` (taches d'aquarelle dessinées une fois), `render.py` (une scène par fichier), `probe.py` (écrit les instants des gestes pour la musique), `music.py` (boîte à musique de secours, calée sur ces instants). Les chemins `/tmp/brit3/...` sont à adapter.
+
+## Couvertures (règle du 20.12.2026)
+- 1080 × 1920. Tout ce qui compte tient dans le rectangle du milieu 1080 × 1440 (de y = 240 à y = 1680) : c'est ce que montre la grille du profil.
+- 3 types qui tournent : vert forêt + titre or ; crème + téléphone ou fenêtre de navigateur avec la vraie capture ; photo plein cadre (Muse) + petit titre ivoire en bas. Une photo sur trois environ, jamais deux du même type à la suite.
+- Écran d'un téléphone ou d'un navigateur : toujours la vraie capture. Si une image générée (ChatGPT, Gemini) refait l'écran, on recolle la vraie capture par-dessus (déformation en perspective), sinon on y trouve de faux textes, surtout en hébreu.
+- La couverture part avec la vidéo dans la livraison.
