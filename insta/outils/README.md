@@ -18,19 +18,26 @@ Couleurs : vert forêt #1D3C2C, or antique #A08043, ivoire #F3EFE5.
 Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12.2026 :
 
 - **Une invitation neuve à chaque fois**, codée pour la vidéo (page locale, rien en ligne, aucun crédit). Ne pas repartir d'une démo existante : la version calquée sur une démo a été refusée.
-- **Montrer d'abord l'écran d'accueil en 3 styles vraiment différents** (images fixes) et le laisser choisir avant de coder la suite.
+- **L'atelier choisit lui-même le style** de l'écran d'accueil (règle du 22.12 : plus d'étape où l'on attend Levi). Il en dessine 3 vraiment différents en images fixes, garde le meilleur et note son choix dans la livraison.
 - **Pas d'accroche, pas de titres, pas de zooms** : le reel est l'invitation dans un téléphone, puis l'écran de fin.
 - **Des gestes de vrai pouce** (fonction `plan()` de `reel.html`) : on tire la page puis elle continue sur son élan, parfois en deux fois ; pauses de lecture de durées différentes ; appuis un peu décentrés ; frappe à rythme irrégulier. Pas de faute de frappe volontaire.
 - **Écran de fin** : toujours le modèle de Levi (ornement, logo, titre hébreu + sous-titre français, catégories avec celle du jour soulignée, bouton sur deux lignes, adresse du site), aux couleurs et polices de l'invitation. Le logo est recoloré à partir du logo officiel.
 - **Barre du haut du téléphone** : comme un vrai iPhone (heure en gras, cloche barrée, réseau, wifi, batterie pleine en capsule, tout en noir). Levi l'a demandé.
-- **Passage en hébreu à la fin** (demande de Levi) : bouton « FR | עברית » toujours visible ; après la réponse, le pouce le touche, toute l'invitation passe en hébreu (de droite à gauche), puis trois coups de pouce rapides jusqu'en haut. L'hébreu de l'invitation est écrit par l'atelier (objet `HE` de `reel.html`) et Levi le relit sur une planche d'images fixes (`heproof.py`) avant tout dépôt.
+- **Passage en hébreu à la fin** (demande de Levi) : bouton « FR | עברית » toujours visible ; après la réponse, le pouce le touche, toute l'invitation passe en hébreu (de droite à gauche), puis trois coups de pouce rapides jusqu'en haut. L'hébreu de l'invitation est écrit par l'atelier (objet `HE` de `reel.html`). L'atelier joint une planche d'images fixes (`heproof.py`) à la livraison, et Duet la montre à Levi avec l'aperçu final, avant publication.
 - **Hébreu de l'écran de fin** : seulement les textes fournis par Levi, recopiés lettre pour lettre.
-- **Photos** : demandées à Muse par e-mail, récupérées dans la boîte de Levi.
+- **Photos** : générées directement par l'atelier avec Higgsfield ou ElevenLabs (règle du 22.12). Muse ne fait plus de photos : il lui faut l'accord de Levi à chaque fois.
 
 Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash.py` (taches d'aquarelle dessinées une fois), `render.py` (une scène par fichier), `probe.py` (écrit les instants des gestes pour la musique), `music.py` (boîte à musique de secours, calée sur ces instants). Les chemins `/tmp/brit3/...` sont à adapter.
 
+## Images générées (règle du 22.12.2026)
+- Plus aucune personne dans la boucle avant l'aperçu final : l'atelier fait tout seul. Levi n'intervient qu'à la fin, quand Duet lui montre le post avant de le programmer.
+- Toute image nécessaire (photo de couverture, fond, objet, ambiance) est générée directement par l'atelier, avec Higgsfield (crédits restants, 4 crédits max par post) ou ElevenLabs (une image à la fois). On ne demande plus rien à Muse.
+- Jamais d'achat de crédits avec de l'argent réel. Si les crédits sont épuisés, l'atelier fait sans photo (couverture verte ou crème) et l'écrit dans la livraison.
+- Pour chaque image livrée : « Généré avec : Higgsfield / ElevenLabs », « Crédits dépensés : X », « Mention IA : oui ».
+- Mêmes règles de style : pas de rendu qui fait IA ou banque d'images, pas de texte dans l'image, pas de visage reconnaissable, couleurs LD Studio.
+
 ## Couvertures (règle du 20.12.2026)
 - 1080 × 1920. Tout ce qui compte tient dans le rectangle du milieu 1080 × 1440 (de y = 240 à y = 1680) : c'est ce que montre la grille du profil.
-- 3 types qui tournent : vert forêt + titre or ; crème + téléphone ou fenêtre de navigateur avec la vraie capture ; photo plein cadre (Muse) + petit titre ivoire en bas. Une photo sur trois environ, jamais deux du même type à la suite.
+- 3 types qui tournent : vert forêt + titre or ; crème + téléphone ou fenêtre de navigateur avec la vraie capture ; photo plein cadre (générée par l'atelier) + petit titre ivoire en bas. Une photo sur trois environ, jamais deux du même type à la suite.
 - Écran d'un téléphone ou d'un navigateur : toujours la vraie capture. Si une image générée (ChatGPT, Gemini) refait l'écran, on recolle la vraie capture par-dessus (déformation en perspective), sinon on y trouve de faux textes, surtout en hébreu.
 - La couverture part avec la vidéo dans la livraison.
