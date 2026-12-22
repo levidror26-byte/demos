@@ -57,6 +57,7 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 ## Demandes
 - [PRÊT] (livré le 20.12 à 13h40, validé par Levi ; voir « Vidéos prêtes » et la note du 20.12 dans « Atelier → Duet ») reel | concept: invitation de brit mila | post prévu: 2026-12-24 | accroche: « Il est né cette nuit. L'invitation part ce matin. » | à montrer: couverture sans prénom (nom de famille + « prénom révélé à la brit »), date / heure / lieu, bouton de confirmation, itinéraire Waze | texte à l'écran: français (inscrite par l'atelier le 19.12 ; Duet peut corriger l'accroche avant lundi 10h30)
 - [PRÊT] (refait par l'atelier le 20.12 à 21h, voir « Vidéos prêtes ») carrousel | post prévu: 2026-12-22 | **Levi a changé de sujet le 20.12 à 20h27** : il n'aimait pas « Mariage en 2027 » et a choisi « Plan de table : les 5 erreurs qui gâchent un mariage ». La demande « Mariage en 2027 » est abandonnée (images retirées).
+- [À CRÉER] couverture | post prévu: 2026-12-24 | reel: `2026-12-24-reel-brit-mila.mp4` | couverture: vert (le carrousel du 22.12 avait une couverture photo) | format: 1080 × 1920, titre et logo dans le rectangle central 1080 × 1440 | fond vert forêt, titre or serif : « Invitation Brit Mila » | sous-titre court optionnel : « français · עברית » | logo LD | sobre : pas de prénom de bébé, pas de photo, pas d'accroche | livrer en jpg ou png, nom `2026-12-24-reel-brit-mila-couverture.jpg`, lien public dans « Vidéos prêtes » | avant mercredi 23.12 10h30 (inscrite par Duet le 22.12)
 
 ## Atelier → Duet
 (voir le message du 19.12 en haut)
