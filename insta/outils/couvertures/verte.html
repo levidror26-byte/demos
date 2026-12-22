@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture verte LD Studio</title>
+<!-- Couverture type 1 : vert forêt + titre or. 1080 x 1920, tout l'essentiel entre y = 240 et y = 1680.
+     Paramètres dans l'adresse : ?l1=Invitation&l2=Brit%20Mila&sub=fran%C3%A7ais%20%C2%B7%20%D7%A2%D7%91%D7%A8%D7%99%D7%AA&guide=1 -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(../reel-annonce/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Assistant";font-weight:400;src:url(../reel-brit-mila/fonts/assistant-hebrew-400-normal.woff2) format("woff2")}
+:root{--vert:#1D3C2C;--or:#A08043;--ivoire:#F3EFE5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:var(--vert);position:relative;font-family:"Cormorant Garamond",serif}
+.lueur{position:absolute;inset:0;background:radial-gradient(ellipse 760px 900px at 50% 48%,rgba(243,239,229,.07),rgba(243,239,229,0) 70%)}
+.bloc{position:absolute;left:0;right:0;top:240px;height:1440px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sur{font-style:italic;font-weight:500;font-size:92px;line-height:1;color:var(--ivoire);letter-spacing:.01em}
+.titre{font-weight:500;font-size:212px;line-height:1.02;color:var(--or);letter-spacing:-.005em;margin-top:14px;white-space:nowrap}
+.orn{display:flex;align-items:center;gap:22px;margin-top:64px}
+.orn i{display:block;width:150px;height:2px;background:var(--or);opacity:.85}
+.orn b{display:block;width:13px;height:13px;background:var(--or);transform:rotate(45deg)}
+.sub{margin-top:58px;font-family:"DM Sans","Assistant",sans-serif;font-size:42px;letter-spacing:.16em;color:var(--ivoire);opacity:.92}
+.sub .he{font-family:"Assistant",sans-serif;letter-spacing:.06em;font-size:46px}
+.logo{position:absolute;left:50%;top:1452px;width:330px;transform:translateX(-50%)}
+.guide{position:absolute;left:0;right:0;top:240px;height:1440px;border-top:3px dashed #f33;border-bottom:3px dashed #f33;display:none}
+.guide.on{display:block}
+</style>
+</head>
+<body>
+<div class="lueur"></div>
+<div class="bloc">
+  <div class="sur" id="l1">Invitation</div>
+  <div class="titre" id="l2">Brit Mila</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="sub" id="sub"></div>
+</div>
+<img class="logo" src="../reel-annonce/assets/logo-ld-studio-light.png" alt="LD Studio">
+<div class="guide" id="guide"></div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('l1')!==null)document.getElementById('l1').textContent=q.get('l1');
+if(q.get('l2')!==null)document.getElementById('l2').textContent=q.get('l2');
+const sub=q.get('sub')!==null?q.get('sub'):'français · עברית';
+const el=document.getElementById('sub');
+// l'hébreu est mis dans son propre bloc (police et sens de lecture)
+sub.split(/([\u0590-\u05FF][\u0590-\u05FF\s"'־]*)/).forEach(p=>{
+  if(!p)return;
+  if(/[\u0590-\u05FF]/.test(p)){const s=document.createElement('span');s.className='he';s.dir='rtl';s.lang='he';s.textContent=p;el.appendChild(s);}
+  else el.appendChild(document.createTextNode(p));
+});
+if(!sub)el.style.display='none';
+if(q.get('guide'))document.getElementById('guide').classList.add('on');
+// le titre ne dépasse jamais 900 px de large
+const t=document.getElementById('l2');let fs=212;
+document.fonts.ready.then(()=>{while(t.scrollWidth>900&&fs>90){fs-=4;t.style.fontSize=fs+'px';}document.body.dataset.pret='1';});
+</script>
+</body>
+</html>

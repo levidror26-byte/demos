@@ -41,3 +41,4 @@ Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash
 - 3 types qui tournent : vert forêt + titre or ; crème + téléphone ou fenêtre de navigateur avec la vraie capture ; photo plein cadre (générée par l'atelier) + petit titre ivoire en bas. Une photo sur trois environ, jamais deux du même type à la suite.
 - Écran d'un téléphone ou d'un navigateur : toujours la vraie capture. Si une image générée (ChatGPT, Gemini) refait l'écran, on recolle la vraie capture par-dessus (déformation en perspective), sinon on y trouve de faux textes, surtout en hébreu.
 - La couverture part avec la vidéo dans la livraison.
+- Modèle du type vert : `couvertures/verte.html` (deux lignes de titre, sous-titre, logo ; textes passés dans l'adresse) et `couvertures/rendre.py` pour sortir le jpg. Exemple : `python3 rendre.py verte.html sortie.jpg "l1=Invitation&l2=Brit Mila&sub=français · עברית"` ; ajouter un 4e argument pour voir les limites du rectangle central.
