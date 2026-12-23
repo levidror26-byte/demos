@@ -29,6 +29,20 @@ Modèle à reprendre pour les reels d'invitation. Ce que Levi a validé le 20.12
 
 Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash.py` (taches d'aquarelle dessinées une fois), `render.py` (une scène par fichier), `probe.py` (écrit les instants des gestes pour la musique), `music.py` (boîte à musique de secours, calée sur ces instants). Les chemins `/tmp/brit3/...` sont à adapter.
 
+## `reel-agent-ia/` : reel « vraie démo filmée » (27.12.2026)
+
+Modèle à reprendre quand il faut filmer un VRAI site en ligne dans un téléphone (pas une page codée pour la vidéo). Ici : la démo d'agent IA du site LD Studio, puis l'assistant déjà en place sur le site d'un client.
+
+- **Rien n'est redessiné dans l'écran** : ce sont deux prises réelles, faites avec Playwright (`cap_ld.py`, `cap_em.py`). Les réponses des deux agents sont celles reçues pendant la prise. Seul ce qu'un navigateur sans écran ne montre pas est ajouté au montage : barre du haut de l'iPhone, barre d'adresse, clavier, menu du sélecteur « Activité », point du pouce.
+- **Prise nette** : la page est affichée sur 780 px de large mais mise en page comme un téléphone de 390 px (balise viewport forcée, voir `commun.py`), et enregistrée image par image (`rec.py`, écran diffusé par Chromium, 60 images par seconde, avec l'heure de chaque image et de chaque geste).
+- **Polices** : Google Fonts n'est pas joignable depuis l'atelier. `commun.py` sert les mêmes polices en local (paquets `@fontsource/...`, à installer avec npm dans ce dossier ; la commande est dans le fichier).
+- **Gestes de vrai pouce** : appuis un peu décentrés, coups de pouce avec élan, frappe à rythme irrégulier, pas de faute de frappe. Les défilements avancent par pas d'une image du reel (`scroll.js`, partagé entre la prise et le montage) : le montage retrouve pour chaque image celle de la prise qui est à la bonne hauteur, donc pas de saccade.
+- **Vitesse** : la prise de la démo passe à 1,15 fois sa vitesse dans le montage ; celle du site client est à vitesse réelle, et sa dernière image est tenue un peu moins d'une seconde pour laisser lire la réponse. Aucune attente n'est coupée.
+- **Site client** : on ouvre le chat et on écrit la question AVANT de filmer, pour ne jamais montrer le haut de l'accueil ni une adresse. Une seule question par prise (c'est le vrai assistant du client). Regarder la réponse avant de livrer : pas de ville, pas d'adresse.
+- **Écran de fin** : celui du reel d'annonce (logo, « Un seul studio, de A à Z. », catégories, « Devis gratuit sur WhatsApp », madebyld.studio), avec « Agents IA » souligné. Pas d'hébreu.
+
+Refaire le reel : `python3 cap_ld.py` puis `python3 cap_em.py` (prises dans `prises/`, non versionnées), `python3 build_data.py` (écrit `data.js`), `python3 stills.py 4.2,16.5,26` (images fixes de contrôle), puis `python3 render.py nom t0 t1` par scène et l'assemblage habituel. `phone_png.py` sort le téléphone seul pour la couverture.
+
 ## Images générées (règle du 22.12.2026)
 - Plus aucune personne dans la boucle avant l'aperçu final : l'atelier fait tout seul. Levi n'intervient qu'à la fin, quand Duet lui montre le post avant de le programmer.
 - Toute image nécessaire (photo de couverture, fond, objet, ambiance) est générée directement par l'atelier, avec Higgsfield (crédits restants, 4 crédits max par post) ou ElevenLabs (une image à la fois). On ne demande plus rien à Muse.
@@ -41,4 +55,5 @@ Fichiers : `reel.html` (invitation + gestes + écran de fin, `render(t)`), `wash
 - 3 types qui tournent : vert forêt + titre or ; crème + téléphone ou fenêtre de navigateur avec la vraie capture ; photo plein cadre (générée par l'atelier) + petit titre ivoire en bas. Une photo sur trois environ, jamais deux du même type à la suite.
 - Écran d'un téléphone ou d'un navigateur : toujours la vraie capture. Si une image générée (ChatGPT, Gemini) refait l'écran, on recolle la vraie capture par-dessus (déformation en perspective), sinon on y trouve de faux textes, surtout en hébreu.
 - La couverture part avec la vidéo dans la livraison.
+- Modèle du type crème + téléphone : `couvertures/creme-telephone.html` (petit surtitre or, grand titre vert, téléphone avec la vraie capture ; textes et image passés dans l'adresse). Exemple : `python3 rendre.py creme-telephone.html sortie.jpg "img=/chemin/telephone.png&sur=La vraie démo&titre=Agent IA"`. Le png du téléphone sort de `reel-agent-ia/phone_png.py`.
 - Modèle du type vert : `couvertures/verte.html` (deux lignes de titre, sous-titre, logo ; textes passés dans l'adresse) et `couvertures/rendre.py` pour sortir le jpg. Exemple : `python3 rendre.py verte.html sortie.jpg "l1=Invitation&l2=Brit Mila&sub=français · עברית"` ; ajouter un 4e argument pour voir les limites du rectangle central.

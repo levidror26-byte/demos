@@ -1,0 +1,7 @@
+prises/
+data.js
+out/
+stills/
+node_modules/
+__pycache__/
+*.part.mp4

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture crème + téléphone LD Studio</title>
+<!-- Couverture type 2 : fond crème + téléphone avec la VRAIE capture. 1080 x 1920, tout l'essentiel entre y = 240 et y = 1680.
+     Paramètres dans l'adresse : ?img=chemin/du/telephone.png&sur=La%20vraie%20d%C3%A9mo&titre=Agent%20IA&guide=1
+     img = un png du téléphone entier (771 x 1634, fond transparent), sorti par reel-agent-ia/phone_png.py. -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(../reel-annonce/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+:root{--vert:#1D3C2C;--or:#A08043;--ivoire:#F3EFE5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:var(--ivoire);position:relative;font-family:"Cormorant Garamond",serif}
+.lueur{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1000px at 50% 58%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.disque{position:absolute;left:50%;top:786px;width:940px;height:940px;margin-left:-470px;border-radius:50%;background:#e9e0cb;opacity:.7}
+.anneau{position:absolute;left:50%;top:738px;width:1036px;height:1036px;margin-left:-518px;border-radius:50%;border:2px solid var(--or);opacity:.38}
+.sur{position:absolute;left:0;right:0;top:268px;text-align:center;font-family:"DM Sans",sans-serif;font-weight:500;font-size:36px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);padding-left:.3em}
+.titre{position:absolute;left:0;right:0;top:322px;text-align:center;font-weight:500;font-size:212px;line-height:1;color:var(--vert);letter-spacing:-.005em;white-space:nowrap}
+.tel{position:absolute;left:50%;top:618px;width:640px;margin-left:-320px;filter:drop-shadow(0 46px 60px rgba(70,58,30,.34))}
+.guide{position:absolute;left:0;right:0;top:240px;height:1440px;border-top:3px dashed #f33;border-bottom:3px dashed #f33;display:none}
+.guide.on{display:block}
+</style>
+</head>
+<body>
+<div class="lueur"></div>
+<div class="disque"></div>
+<div class="anneau"></div>
+<div class="sur" id="sur">La vraie démo</div>
+<div class="titre"><span id="titre">Agent IA</span></div>
+<img class="tel" id="tel" alt="">
+<div class="guide" id="guide"></div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('sur')!==null)document.getElementById('sur').textContent=q.get('sur');
+if(q.get('titre')!==null)document.getElementById('titre').textContent=q.get('titre');
+if(q.get('guide'))document.getElementById('guide').classList.add('on');
+const tel=document.getElementById('tel');tel.src=q.get('img')||'';
+// le titre ne dépasse jamais 920 px de large
+const t=document.getElementById('titre');let fs=212;
+Promise.all([document.fonts.ready,tel.decode().catch(()=>{})]).then(()=>{while(t.offsetWidth>920&&fs>90){fs-=4;t.parentNode.style.fontSize=fs+'px';}document.body.dataset.pret='1';});
+</script>
+</body>
+</html>

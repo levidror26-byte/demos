@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Reel « agent IA, vraie démo filmée » (27.12.2026). 1080 x 1920, render(t) dessine l'image de l'instant t.
+     Les deux téléphones montrent des prises réelles (cap_ld.py, cap_em.py) : rien n'est redessiné dans l'écran,
+     sauf ce qu'un navigateur sans écran ne sait pas montrer : barre iPhone, barre d'adresse, clavier, menu du
+     sélecteur et point du pouce. -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(../reel-annonce/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;src:url(../reel-annonce/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(../reel-annonce/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(../reel-annonce/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;src:url(../reel-annonce/fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(../reel-brit-mila/fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{--forest:#1d3c2c;--deep:#16301f;--gold:#86672c;--gold-soft:#c2a46a;--ivory:#faf7f0;--sand:#efe6d3;--device:#2a2c2a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.layer{position:absolute;inset:0}
+.abs{position:absolute}.cx{left:0;right:0;text-align:center}
+.nightbg{background:radial-gradient(ellipse 80% 55% at 50% 42%,#24452f 0%,var(--deep) 60%,#0f2216 100%)}
+.glow{position:absolute;left:50%;top:44%;width:940px;height:940px;margin:-470px 0 0 -470px;border-radius:50%;background:radial-gradient(circle,rgb(194 164 106 / .2) 0%,rgb(194 164 106 / .06) 45%,transparent 70%)}
+.big{font:600 108px/1.06 "Cormorant Garamond",serif;color:#fff}
+.big i{font-style:italic;color:var(--gold-soft)}
+.dots3{position:absolute;left:50%;width:150px;margin-left:-75px;height:40px;display:flex;justify-content:center;align-items:center;gap:18px}
+.dots3 span{width:20px;height:20px;border-radius:50%;background:var(--gold-soft)}
+.rule{position:absolute;left:50%;width:96px;margin-left:-48px;height:2px;background:var(--gold-soft)}
+
+/* ---------- téléphone ---------- */
+#day{background:radial-gradient(ellipse 95% 60% at 50% 32%,#ffffff 0%,var(--ivory) 48%,#ece3cf 100%)}
+#phone{position:absolute;left:154px;top:120px;width:771px;height:1634px;border-radius:98px;background:var(--device);padding:15px;box-shadow:0 60px 110px -40px rgba(60,52,30,.55),0 0 0 2px #53564f inset,0 0 0 3px #1b1c1a}
+#clip{position:relative;width:741px;height:1604px;border-radius:84px;overflow:hidden;background:#fff}
+#screen{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.9);transform-origin:0 0;overflow:hidden;background:#fff}
+#view{position:absolute;left:0;top:54px;width:390px;display:block}
+#status{position:absolute;left:0;right:0;top:0;height:54px;z-index:90;color:#000;background:#fff}
+#status .time{position:absolute;left:35px;top:17px;font:600 17px/22px "Inter",sans-serif;letter-spacing:-.022em}
+#status .bell{position:absolute;left:84px;top:20.5px;width:15px;height:16px}
+#status .island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+#status .icons{position:absolute;right:29px;top:21.5px;height:13px;display:flex;gap:6.5px;align-items:center}
+#status .icons svg{display:block}
+#safari{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:60;background:#f7f6f3;border-top:.5px solid rgba(0,0,0,.14)}
+#safari .pill{position:absolute;left:14px;right:14px;top:7px;height:42px;border-radius:13px;background:#e8e7e3;display:flex;align-items:center;justify-content:center;gap:6px;font:400 16.5px/1 "Inter",sans-serif;color:#111;letter-spacing:-.01em}
+#safari .pill svg.lock{width:11px;height:13px;opacity:.55}
+#safari .pill svg.rl{position:absolute;right:12px;top:12px;width:17px;height:18px;opacity:.6}
+#safari .pill .aa{position:absolute;left:13px;top:12px;font:500 15px/18px "Inter",sans-serif;opacity:.6;letter-spacing:-.04em}
+#safari.dark{background:#141416;border-top-color:rgba(255,255,255,.12)}
+#safari.dark .pill{background:#2b2b2f;color:#f2f2f2}
+#homebar{position:absolute;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:#000;z-index:95}
+
+/* clavier iOS (français) */
+#kb{position:absolute;left:0;right:0;bottom:0;height:262px;z-index:80;background:#d2d5db;padding:8px 3px 0;font-family:"DM Sans",sans-serif;font-weight:400}
+.krow{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.key{height:42px;width:32.4px;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.32);font-size:22px;line-height:40px;text-align:center;color:#111}
+.key.sp{background:#abb1bb;font-size:15px;line-height:42px}
+.key.on{background:#b9bec7}.key.sp.on{background:#fff}
+.key.w42{width:42px}.key.w88{width:88px}.key.w47{width:47.5px}.key.grow{flex:1;background:#fff;font-size:15px;line-height:42px}
+.key.gap{margin-right:8px}.key.gapl{margin-left:8px}
+
+/* menu du sélecteur (iOS) */
+#menu{position:absolute;z-index:70;width:236px;border-radius:13px;background:rgba(249,249,249,.97);box-shadow:0 14px 48px rgba(0,0,0,.24),0 0 0 .5px rgba(0,0,0,.08);font:400 17px/44px "Inter",sans-serif;color:#111;letter-spacing:-.02em;overflow:hidden;transform-origin:30% 0;opacity:0}
+#menu div{height:44px;padding-left:42px;position:relative;border-bottom:.5px solid rgba(60,60,67,.24);white-space:nowrap}
+#menu div:last-child{border-bottom:0}
+#menu div.on{background:rgba(0,0,0,.09)}
+#menu div svg{position:absolute;left:15px;top:15px;width:15px;height:14px;display:none}
+#menu div.cur svg{display:block}
+
+#touch{position:absolute;left:0;top:0;width:35px;height:35px;margin:-17.5px 0 0 -17.5px;border-radius:50%;background:rgba(120,130,125,.34);border:1.4px solid rgba(255,255,255,.9);box-shadow:0 1px 6px rgba(30,40,35,.28);opacity:0;z-index:200}
+
+/* ---------- fin ---------- */
+#end{background:radial-gradient(ellipse 75% 55% at 50% 45%,#ffffff 0%,var(--ivory) 50%,var(--sand) 100%)}
+#orn{top:330px;left:50%;width:520px;margin-left:-260px;height:24px}
+#orn .dots{position:absolute;top:11px;height:2px;width:220px;background-image:radial-gradient(circle,var(--gold-soft) 1.3px,transparent 1.6px);background-size:12px 2px}
+#orn .gem{position:absolute;left:50%;top:0;width:20px;height:20px;margin-left:-10px;border:2px solid var(--gold);transform:rotate(45deg)}
+#orn .gem::after{content:"";position:absolute;inset:5px;background:var(--gold-soft)}
+#logo{top:400px;left:50%;width:560px;margin-left:-280px}
+#trait{top:560px;left:50%;width:90px;margin-left:-45px;height:2px;background:var(--gold)}
+#endTitle{top:600px;font:600 112px/1.0 "Cormorant Garamond",serif;color:var(--forest)}
+#endSub{top:840px;font:500 italic 46px "Cormorant Garamond",serif;color:var(--gold)}
+#endCats{top:930px;font:500 27px/1.75 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3d4a41}
+#endCats b{font-weight:600;color:var(--forest);position:relative;display:inline-block}
+#endCats b svg{position:absolute;left:-3%;bottom:2px;width:104%;height:10px}
+#pill{top:1090px;left:50%;transform:translateX(-50%);padding:30px 56px;border-radius:999px;background:var(--forest);color:#fff;font:500 34px "DM Sans",sans-serif;display:flex;align-items:center;gap:18px;white-space:nowrap}
+#url{top:1230px;font:500 italic 44px "Cormorant Garamond",serif;color:var(--forest)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- accroche -->
+  <div id="hook" class="layer nightbg">
+    <div id="glow" class="glow"></div>
+    <div id="hDots" class="dots3" style="top:520px"><span></span><span></span><span></span></div>
+    <div id="h1" class="abs cx big" style="top:622px;font-size:126px">Teste un agent IA</div>
+    <div id="h2" class="abs cx big" style="top:762px;font-size:126px">sur ton business.</div>
+    <div id="h3" class="abs cx big" style="top:968px;font-size:152px"><i>Là, maintenant.</i></div>
+  </div>
+
+  <!-- téléphone : les deux prises réelles -->
+  <div id="day" class="layer">
+    <div id="phone"><div id="clip"><div id="screen">
+      <img id="view" alt="">
+      <div id="status">
+        <span class="time">10:58</span>
+        <svg class="bell" viewBox="0 0 15 16" fill="currentColor"><path d="M7.5 1.3a4.3 4.3 0 0 0-4.3 4.3v2.5c0 .5-.2 1-.5 1.400l-.9 1.200c-.4.5 0 1.200.6 1.200h10.200c.6 0 1-.7.6-1.200l-.9-1.200c-.3-.4-.5-.9-.5-1.400V5.600a4.300 4.300 0 0 0-4.300-4.300z"/><path d="M5.700 13.100a1.900 1.900 0 0 0 3.600 0z"/><path id="bellCut" d="M1.600 1.400l11.800 12.700" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M1.600 1.400l11.800 12.700" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"/></svg>
+        <div class="island"></div>
+        <div class="icons">
+          <svg width="18.5" height="12" viewBox="0 0 18.5 12" fill="currentColor"><rect x="0" y="8.200" width="3.200" height="3.800" rx="1"/><rect x="5.100" y="5.600" width="3.200" height="6.400" rx="1"/><rect x="10.200" y="2.900" width="3.200" height="9.100" rx="1"/><rect x="15.300" y="0" width="3.200" height="12" rx="1" opacity=".3"/></svg>
+          <svg width="17" height="12.3" viewBox="0 0 17 12.3"><defs><clipPath id="wfc"><path d="M8.500 12.600L-2.800 .9V-4h22.600V.9z"/></clipPath></defs><g clip-path="url(#wfc)" fill="none" stroke="currentColor"><circle cx="8.500" cy="11.600" r="9.700" stroke-width="2.300"/><circle cx="8.500" cy="11.600" r="5.900" stroke-width="2.300"/><circle cx="8.500" cy="11.600" r="2.600" fill="currentColor" stroke="none"/></g></svg>
+          <svg width="27.5" height="13" viewBox="0 0 27.5 13"><defs><clipPath id="btc"><rect x="0" y="0" width="24.500" height="13" rx="4.300"/></clipPath></defs><rect x="0" y="0" width="24.500" height="13" rx="4.300" fill="currentColor" opacity=".32"/><rect x="0" y="0" width="19.200" height="13" fill="currentColor" clip-path="url(#btc)"/><path d="M25.800 4.400v4.200c.9-.3 1.500-1.100 1.500-2.100s-.6-1.800-1.500-2.100z" fill="currentColor" opacity=".4"/></svg>
+        </div>
+      </div>
+      <div id="menu"></div>
+      <div id="safari"><div class="pill"><span class="aa">aA</span><svg class="lock" viewBox="0 0 11 13" fill="currentColor"><path d="M2.300 5.300V3.700a3.200 3.200 0 0 1 6.400 0v1.600h.4c.7 0 1.200.5 1.200 1.200v5.100c0 .7-.5 1.200-1.200 1.200H1.900c-.7 0-1.200-.5-1.200-1.200V6.500c0-.7.5-1.200 1.200-1.200zm1.300 0h3.800V3.700a1.900 1.900 0 0 0-3.800 0z"/></svg><span id="dom">madebyld.studio</span><svg class="rl" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M14.300 9.800a5.800 5.800 0 1 1-2-4.400"/><path d="M12.700 1.800v3.800H8.900"/></svg></div></div>
+      <div id="kb"><div id="kbAbc"></div><div id="kbNum"></div></div>
+      <div id="homebar"></div>
+      <div id="touch"></div>
+    </div></div></div>
+  </div>
+
+  <!-- carte entre les deux prises -->
+  <div id="card" class="layer nightbg">
+    <div class="glow"></div>
+    <div id="cRule" class="rule" style="top:700px"></div>
+    <div id="c1" class="abs cx big" style="top:752px;font-size:124px">Déjà en place</div>
+    <div id="c2" class="abs cx big" style="top:896px;font-size:124px">chez <i>un vrai client.</i></div>
+  </div>
+
+  <!-- phrases de fin -->
+  <div id="outro" class="layer nightbg">
+    <div id="glow3" class="glow"></div>
+    <div id="o1" class="abs cx big" style="top:660px;font-size:160px">Ça t'a plu ?</div>
+    <div id="o2" class="abs cx big" style="top:880px;font-size:104px">On le met <i>sur ton site.</i></div>
+    <div id="o3" class="abs cx big" style="top:680px;font-size:110px">Pas encore de site ?</div>
+    <div id="o4" class="abs cx big" style="top:838px;font-size:158px"><i>On fait les deux.</i></div>
+  </div>
+
+  <!-- écran de fin LD Studio (celui du reel d'annonce, « Agents IA » souligné) -->
+  <div id="end" class="layer">
+    <div id="orn" class="abs"><div class="dots" style="left:0"></div><div class="gem"></div><div class="dots" style="right:0"></div></div>
+    <img id="logo" class="abs" src="../reel-annonce/assets/logo-ld-studio.png" alt="">
+    <div id="trait" class="abs"></div>
+    <div id="endTitle" class="abs cx">Un seul studio,<br>de A à Z.</div>
+    <div id="endSub" class="abs cx">Votre site, votre agent, votre événement.</div>
+    <div id="endCats" class="abs cx">Sites web · <b>Agents IA<svg viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" stroke="#a08043" stroke-width="2.200" stroke-linecap="round"><path id="catLine" d="M2 6 C 30 2, 70 9, 98 4"/></svg></b><br>Événements · Plan de table</div>
+    <div id="pill" class="abs"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.700"><path d="M3.500 20.500l1.300-4.100A8.500 8.500 0 1 1 8 19.600z"/></svg>Devis gratuit sur WhatsApp</div>
+    <div id="url" class="abs cx">madebyld.studio</div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function set(id, o, tx = 0, ty = 0, s = 1) { const e = typeof id === "string" ? $(id) : id; e.style.opacity = o; e.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; }
+function rise(id, t, a, z = 1e9, dist = 40, dur = 0.55) { const i = eo(p(t, a, a + dur)), o = eio(p(t, z, z + 0.32)); set(id, i * (1 - o), 0, (1 - i) * dist - o * 60); }
+function dots(el, t, amp) { [...el.children].forEach((d, i) => { const ph = (t * 3.2 - i * 0.22) % 1; const up = Math.max(0, Math.sin(ph * Math.PI * 2)); d.style.transform = `translateY(${-up * amp}px)`; d.style.opacity = 0.45 + 0.55 * up; }); }
+
+/* ---------- les deux prises ---------- */
+const SB = 54, KBH = 262;
+const LD = CAP.LD, EM = CAP.EM;
+const evs = (cap, k) => cap.events.filter((e) => e.k === k);
+const ev1 = (cap, k) => evs(cap, k)[0];
+const mark = (cap, n) => cap.events.find((e) => e.k === "mark" && e.name === n).t;
+
+/* Montage (s). La prise de la démo passe à 1,15 fois sa vitesse ; celle du site client est à vitesse réelle,
+   puis la dernière image est tenue pour laisser lire la réponse. */
+const SPEED = 1.15, EM0 = 0.5, EM_HOLD = 0.95;
+const T = { demo: 3.0 };
+T.card = T.demo + mark(LD, "end") / SPEED;
+T.client = T.card + 1.35;
+T.outro = T.client + (mark(EM, "end") - EM0) + EM_HOLD;
+T.o2 = T.outro + 1.6;
+T.end = T.outro + 3.2;
+T.total = T.end + 3.2;
+window.T = T;
+
+/* clavier */
+const ROWS = ["azertyuiop", "qsdfghjklm", "wxcvbn'"], NUM = ["1234567890", "-/:;()€&@\"", ".,?!'"];
+const SHIFT = '<svg width="19" height="17" viewBox="0 0 19 17" fill="none" stroke="#111" stroke-width="1.600" stroke-linejoin="round"><path d="M9.500 1.500l8 8h-4.500v6h-7v-6H1.500z"/></svg>';
+const DEL = '<svg width="23" height="17" viewBox="0 0 23 17" fill="none" stroke="#111" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"><path d="M7.500 1.500h13a1.500 1.500 0 0 1 1.500 1.500v11a1.500 1.500 0 0 1-1.500 1.500h-13L1 8.500z"/><path d="M11 5.500l6 6 M17 5.500l-6 6"/></svg>';
+(function buildKb() {
+  let h = "";
+  ROWS.forEach((r, i) => {
+    h += '<div class="krow">';
+    if (i === 2) h += `<div class="key sp w42" id="kShift">${SHIFT}</div>`;
+    for (const c of r) h += `<div class="key ch" data-k="${c}">${c}</div>`;
+    if (i === 2) h += `<div class="key sp w42">${DEL}</div>`;
+    h += "</div>";
+  });
+  h += '<div class="krow"><div class="key sp w88" id="k123">123</div><div class="key grow" data-k=" ">espace</div><div class="key sp w88">retour</div></div>';
+  $("kbAbc").innerHTML = h;
+  h = "";
+  NUM.forEach((r, i) => {
+    h += '<div class="krow">';
+    if (i === 2) h += '<div class="key sp w42 gap">#+=</div>';
+    for (const c of r) h += `<div class="key ch${i === 2 ? " w47" : ""}" data-k="${c === '"' ? "&quot;" : c}">${c === "&" ? "&amp;" : c}</div>`;
+    if (i === 2) h += `<div class="key sp w42 gapl">${DEL}</div>`;
+    h += "</div>";
+  });
+  h += '<div class="krow"><div class="key sp w88" id="kAbc">ABC</div><div class="key grow" data-k=" ">espace</div><div class="key sp w88">retour</div></div>';
+  $("kbNum").innerHTML = h;
+})();
+const keyIn = (layer, ch) => [...$(layer).querySelectorAll(".key[data-k]")].find((k) => k.dataset.k === ch);
+
+/* les défilements (scroll.js, recopié dans data.js) : pendant un geste, on prend l'image de la prise qui est
+   exactement à la hauteur voulue, pas seulement la plus proche dans le temps */
+function pick(cap, tau) {
+  const s = cap.events.find((e) => e.k === "scroll" && tau >= e.t - 1e-6 && tau <= e.tEnd + 0.1);
+  if (!s) return frameAt(cap, tau);
+  const y = Math.round(s.sy0 + scrollOff(s, Math.min(Math.max(0, tau - s.t), Math.min(scrollDur(s), s.tEnd - s.t))));
+  let best = null, bd = 1e9;
+  const prev = frameAt(cap, tau), score = (f) => Math.abs(f.sy - y) * 10 + Math.abs(f.t - tau - 0.03);
+  if (prev.t < tau - 0.09) { best = prev; bd = Math.abs(prev.sy - y) * 10; }   // la page ne bougeait pas : sa dernière image compte aussi
+  for (const f of cap.frames) { if (f.t < tau - 0.09) continue; if (f.t > tau + 0.13) break; const d = Math.abs(f.sy - y) * 10 + Math.abs(f.t - tau - 0.03); if (d < bd) { bd = d; best = f; } }
+  return best || frameAt(cap, tau);
+}
+function frameAt(cap, tau) { const F = cap.frames; let lo = 0, hi = F.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (F[m].t <= tau) lo = m; else hi = m - 1; } return F[lo]; }
+const sInScreen = (el) => { const a = el.getBoundingClientRect(), b = $("screen").getBoundingClientRect(); return [(a.left + a.width / 2 - b.left) / 1.9, (a.top + a.height / 2 - b.top) / 1.9]; };
+
+async function drawPhone(cap, tau, dark) {
+  const f = pick(cap, tau), v = $("view");
+  if (v.dataset.f !== f.f) { v.dataset.f = f.f; v.src = f.f; await v.decode(); }
+  v.style.height = f.h + "px";
+  /* barre du haut : elle prend la couleur du haut de la page, comme dans Safari */
+  const c = dark ? [12, 12, 13] : f.c, lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], ink = lum < 150 ? "#fff" : "#000";
+  const col = `rgb(${c[0]},${c[1]},${c[2]})`;
+  $("status").style.background = col; $("status").style.color = ink; $("bellCut").setAttribute("stroke", col);
+  $("screen").style.background = dark ? "#0c0c0d" : "#fff"; $("clip").style.background = dark ? "#0c0c0d" : "#fff";
+  $("safari").classList.toggle("dark", !!dark); $("homebar").style.background = dark ? "#fff" : "#000";
+  $("dom").textContent = dark ? "lemeraude-paris.com" : "madebyld.studio";
+
+  /* clavier */
+  const up = ev1(cap, "kbup"), down = ev1(cap, "resized") || ev1(cap, "kbdown");
+  const tUp = up ? up.t : -1, tDown = down ? down.t : 1e9;
+  const kp = eo(p(tau, tUp, tUp + 0.33)) * (1 - eio(p(tau, tDown + 0.02, tDown + 0.3)));
+  $("kb").style.transform = `translateY(${(1 - kp) * (KBH + 4)}px)`;
+  $("homebar").style.background = kp > 0.5 ? "#000" : dark ? "#fff" : "#000";
+  let mode = "abc"; for (const e of evs(cap, "kbmode")) if (e.t + (e.dur || 0) <= tau) mode = e.mode;
+  $("kbAbc").style.display = mode === "abc" ? "" : "none"; $("kbNum").style.display = mode === "num" ? "" : "none";
+  const keys = evs(cap, "key"), shift = keys.length ? tau < keys[0].t + keys[0].dur : false;
+  $("kShift").classList.toggle("on", shift);
+  $("kbAbc").querySelectorAll(".key.ch").forEach((k) => { k.textContent = shift ? k.dataset.k.toUpperCase() : k.dataset.k; k.classList.remove("on"); });
+  document.querySelectorAll("#kb .key").forEach((k) => k.classList.remove("on"));
+  $("kShift").classList.toggle("on", shift);
+
+  /* le pouce */
+  let best = null;
+  const offer = (a0, a1, pos, inT, outT) => { const al = p(tau, a0 - inT, a0) * (1 - p(tau, a1, a1 + outT)); if (al > 0.001 && (!best || al >= best.a)) best = { a: al, pos, down: tau >= a0 && tau <= a1 }; };
+  for (const e of evs(cap, "tap")) offer(e.t, e.t + e.dur, () => [e.x, e.y + SB], 0.08, 0.16);
+  for (const g of evs(cap, "scroll")) if (g.kind === "flick") offer(g.t, g.t + g.td, () => { const u = clamp((tau - g.t) / g.td), d = scrollOff(g, u * g.td); return [g.x0 - g.arc * u * u, g.y0 - d + SB]; }, 0.07, 0.1);
+  for (const e of keys) {
+    let layer = "abc"; for (const m of evs(cap, "kbmode")) if (m.t + (m.dur || 0) <= e.t + 0.001) layer = m.mode;
+    const el = keyIn(layer === "num" ? "kbNum" : "kbAbc", e.ch.toLowerCase());
+    if (!el) continue;
+    if (tau >= e.t && tau < e.t + e.dur + 0.04) el.classList.add("on");
+    offer(e.t, e.t + e.dur, () => sInScreen(el), 0.05, 0.1);
+  }
+  for (const m of evs(cap, "kbmode")) { if (m.auto) continue; const el = $(m.mode === "num" ? "k123" : "kAbc"); if (tau >= m.t && tau < m.t + m.dur + 0.03) el.classList.add("on"); offer(m.t, m.t + m.dur, () => sInScreen(el), 0.05, 0.1); }
+
+  /* menu du sélecteur */
+  const so = ev1(cap, "selopen"), st = ev1(cap, "seltap"), sc = ev1(cap, "selclose"), menu = $("menu");
+  if (so) {
+    if (!menu.dataset.built) { menu.dataset.built = 1; menu.innerHTML = so.opts.map((o, i) => `<div class="${i === so.cur ? "cur" : ""}"><svg viewBox="0 0 15 14" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.500 7.500l4 4 8-9.500"/></svg>${o}</div>`).join(""); }
+    const k = eo(p(tau, so.t + 0.03, so.t + 0.24)) * (1 - p(tau, sc.t + 0.02, sc.t + 0.16));
+    menu.style.left = so.rect[0] + 14 + "px"; menu.style.top = so.rect[1] + so.rect[3] + SB + 7 + "px";
+    menu.style.opacity = k; menu.style.transform = `scale(${0.86 + 0.14 * eo(p(tau, so.t + 0.03, so.t + 0.24))})`;
+    [...menu.children].forEach((d, i) => d.classList.toggle("on", i === st.idx && tau >= st.t && tau < sc.t + 0.16));
+    offer(st.t, st.t + st.dur, () => [so.rect[0] + 14 + 118, so.rect[1] + so.rect[3] + SB + 7 + 44 * st.idx + 23], 0.08, 0.14);
+  } else menu.style.opacity = 0;
+
+  const el = $("touch");
+  if (!best) el.style.opacity = 0;
+  else { const [x, y] = best.pos(); el.style.opacity = best.a * 0.95; el.style.transform = `translate(${x}px, ${y}px) scale(${best.down ? 0.9 : 1.1})`; }
+}
+
+async function render(t) {
+  /* quelles couches */
+  const inDemo = t >= T.demo - 0.3 && t < T.card + 0.35, inClient = t >= T.client - 0.45 && t < T.outro + 0.4;
+  $("hook").style.display = t < T.demo + 0.3 ? "" : "none";
+  $("day").style.display = inDemo || inClient ? "" : "none";
+  $("card").style.display = t >= T.card - 0.3 && t < T.client + 0.5 ? "" : "none";
+  $("outro").style.display = t >= T.outro - 0.3 && t < T.end + 0.4 ? "" : "none";
+  $("end").style.display = t >= T.end - 0.2 ? "" : "none";
+
+  /* 1. accroche */
+  $("glow").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
+  const hd = eo(p(t, 0.1, 0.5)) * (1 - eio(p(t, 2.5, 2.8)));
+  $("hDots").style.opacity = hd; dots($("hDots"), t, 9);
+  rise("h1", t, 0.25, 2.56);
+  rise("h2", t, 0.62, 2.6);
+  rise("h3", t, 1.28, 2.64, 50);
+  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, 1.5, 1.95))}px rgb(194 164 106 / .55)`;
+
+  /* 2. la vraie démo, dans le téléphone */
+  if (inDemo && !inClient) {
+    const k = eio(p(t, T.demo - 0.28, T.demo + 0.22));
+    $("day").style.clipPath = `circle(${k * 140}% at 50% 70%)`;
+    const ph = eo(p(t, T.demo - 0.12, T.demo + 0.6));
+    set("phone", 1, 0, (1 - ph) * 640, 0.95 + 0.05 * ph);
+    await drawPhone(LD, clamp((t - T.demo) * SPEED, 0, mark(LD, "end")), false);
+  }
+
+  /* 3. la carte, puis le site du client */
+  const cIn = eio(p(t, T.card - 0.26, T.card + 0.26)), cOut = eio(p(t, T.client - 0.2, T.client + 0.28));
+  $("card").style.clipPath = cOut > 0 ? `inset(0 0 ${cOut * 100}% 0)` : `circle(${cIn * 140}% at 50% 50%)`;
+  $("cRule").style.transform = `scaleX(${eo(p(t, T.card + 0.1, T.card + 0.5))})`;
+  rise("c1", t, T.card + 0.12, 1e9, 36, 0.45);
+  rise("c2", t, T.card + 0.3, 1e9, 36, 0.45);
+  if (inClient) {
+    $("day").style.clipPath = "none";
+    const ph = eo(p(t, T.client - 0.2, T.client + 0.42));
+    set("phone", 1, 0, (1 - ph) * 90, 0.97 + 0.03 * ph);
+    await drawPhone(EM, clamp(EM0 + (t - T.client), EM0, mark(EM, "end")), true);
+  }
+
+  /* 4. les deux phrases */
+  const oIn = eio(p(t, T.outro - 0.26, T.outro + 0.26));
+  $("outro").style.clipPath = `circle(${oIn * 140}% at 50% 50%)`;
+  $("glow3").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
+  rise("o1", t, T.outro + 0.12, T.o2 - 0.3, 40, 0.45);
+  rise("o2", t, T.outro + 0.42, T.o2 - 0.26, 40, 0.45);
+  rise("o3", t, T.o2 + 0.02, 1e9, 40, 0.45);
+  rise("o4", t, T.o2 + 0.34, 1e9, 46, 0.5);
+  $("o4").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, T.o2 + 0.5, T.o2 + 1))}px rgb(194 164 106 / .5)`;
+
+  /* 5. écran de fin */
+  $("end").style.opacity = eio(p(t, T.end - 0.2, T.end + 0.32));
+  const a = T.end;
+  const o = eo(p(t, a + 0.1, a + 0.6)); $("orn").style.opacity = o; $("orn").style.transform = `scaleX(${0.6 + 0.4 * o})`;
+  const lg = eo(p(t, a + 0.18, a + 0.75)); set("logo", lg, 0, (1 - lg) * 24);
+  $("trait").style.transform = `scaleX(${eo(p(t, a + 0.4, a + 0.8))})`;
+  rise("endTitle", t, a + 0.42, 1e9, 34, 0.5);
+  rise("endSub", t, a + 0.66, 1e9, 26, 0.5);
+  rise("endCats", t, a + 0.82, 1e9, 22, 0.5);
+  const cl = $("catLine"), len = 100; cl.style.strokeDasharray = len; cl.style.strokeDashoffset = len * (1 - eo(p(t, a + 1.25, a + 1.7)));
+  const pl = p(t, a + 1.0, a + 1.4); $("pill").style.opacity = Math.min(1, pl * 2.5); $("pill").style.transform = `translateX(-50%) scale(${0.86 + 0.14 * back(pl)})`;
+  rise("url", t, a + 1.25, 1e9, 18, 0.45);
+}
+window.render = render;
+window.ready = Promise.all([document.fonts.ready, $("logo").decode(), ...["500 20px 'Cormorant Garamond'", "600 20px 'Cormorant Garamond'", "italic 600 20px 'Cormorant Garamond'", "italic 500 20px 'Cormorant Garamond'", "400 20px 'DM Sans'", "500 20px 'DM Sans'", "400 20px Inter", "500 20px Inter", "600 20px Inter"].map((f) => document.fonts.load(f))]).then(() => true);
+</script>
+</body>
+</html>
