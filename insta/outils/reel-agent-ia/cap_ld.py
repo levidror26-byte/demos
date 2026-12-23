@@ -5,7 +5,9 @@ from commun import *
 from rec import *
 OUT=sys.argv[1] if len(sys.argv)>1 else 'prises/ld'
 Q="Une coupe jeudi matin ?"
-SPEED=1.15   # the edit plays this take at 1.15x: scrolls are stepped on the edit's frames
+SPEED=1.0    # vitesse de la prise dans le montage : les défilements avancent par pas d'une image du reel
+# Instants des gestes (s depuis le début de la prise), calés sur les phrases de la voix off (voir reel.html, VOIX)
+C={"own":0.55,"flick1":1.05,"select":2.0,"option":2.75,"exemple":5.3,"flick2":6.75,"creer":7.65,"cadre":8.2,"champ":9.25,"frappe":9.8}
 rnd=random.Random(27)
 jit=lambda a,b: a+(b-a)*rnd.random()
 async def main():
@@ -17,11 +19,9 @@ async def main():
         await pg.wait_for_timeout(1500)
         await pg.get_by_role('button',name='REFUSER').evaluate('e=>e.click()')
         await pg.evaluate(RUN_JS)
-        # where the site's own "Essayer la démo" link scrolls to (measured once, then back to the top)
+        # on part du bloc de la démo, là où le lien « Essayer la démo » du site amène
         await pg.get_by_role('link',name='ESSAYER LA DÉMO').evaluate('e=>e.click()')
-        await pg.wait_for_timeout(1600); anchor=await pg.evaluate('scrollY')
-        await pg.evaluate("scrollTo({top:0,behavior:'instant'})")
-        await pg.wait_for_timeout(5200)       # let the hero phone play its little conversation
+        await pg.wait_for_timeout(2500)
         r=Rec(ctx,pg,OUT); await r.start()
         sleep=asyncio.sleep
         async def rect(loc):
@@ -40,50 +40,49 @@ async def main():
         async def catch():
             await pg.evaluate('window.__stop=true'); await sleep(0.05)
         top=lambda loc: loc.evaluate('e=>e.getBoundingClientRect().top+scrollY')
+        sy=lambda: pg.evaluate('scrollY')
 
+        await pg.evaluate("document.body.style.outline='0px solid transparent'")   # force une première image
         T0=time.time(); await pg.evaluate(f'__Q.T0={T0!r}; __Q.q={SPEED}/30')
-        r.ev('mark', name='start', t=T0); await sleep(0.85)
-        # 1. the hero button: the site scrolls to the demo (same move, replayed frame by frame)
-        await tap(pg.get_by_role('link',name='ESSAYER LA DÉMO'), 0.55, 0.55, act='none', name='essayer')
-        run({'kind':'anchor','D':anchor,'dur':0.78})
-        own=pg.get_by_role('button',name='Essayez avec votre commerce')
-        await sleep(1.45)
-        # 2. open "Essayez avec votre commerce"
-        await tap(own, 0.62, 0.5, name='own'); await sleep(0.5)
-        sel=pg.locator('select')
-        await flick((await top(sel))-232-(await pg.evaluate('scrollY')), td=0.23)
-        await sleep(0.92); await catch()
-        # 3. the activity (native select: the iOS menu is drawn over it in the edit)
+        r.ev('mark', name='start', t=T0)
+        async def until(tau):
+            d=T0+tau-time.time()
+            if d>0: await sleep(d)
+        # 1. « Essayez avec votre commerce », puis l'activité
+        own=pg.get_by_role('button',name='Essayez avec votre commerce'); sel=pg.locator('select')
+        await until(C['own']); await tap(own, 0.62, 0.5, name='own')
+        await until(C['flick1']); await flick((await top(sel))-232-(await sy()), td=0.23)
+        await until(C['select']-0.06); await catch()
         x,y,w,h=await rect(sel)
         opts=await sel.evaluate('s=>[...s.options].map(o=>o.text)')
+        await until(C['select'])
         r.ev('tap', x=x+w*0.6, y=y+h*0.5, dur=0.11, name='select'); await sleep(0.11)
         r.ev('selopen', rect=[x,y,w,h], opts=opts, cur=0)
-        await sleep(0.72)
+        await until(C['option'])
         r.ev('seltap', idx=1, dur=0.12); await sleep(0.12)
         await sel.select_option(label='Institut / salon'); r.ev('selclose', idx=1)
-        await sleep(0.5)
-        # 4. "Remplir un exemple"
-        await tap(pg.get_by_role('button',name='Remplir un exemple'), 0.5, 0.55, name='exemple')
-        await sleep(0.8)
-        # 5. down to the button, create the agent
+        # 2. « Remplir un exemple » : on laisse le temps de voir les cases vides, puis pleines
+        await until(C['exemple'])
+        await tap(pg.get_by_role('button',name='Remplir un exemple'), 0.5, 0.55, hold=0.16, name='exemple')
+        # 3. le bouton, l'agent est créé
         cb=pg.get_by_role('button',name='CRÉER MON AGENT')
-        await flick((await top(cb))-452-(await pg.evaluate('scrollY')), td=0.24)
-        await sleep(1.0); await catch()
-        await tap(cb, 0.55, 0.5, name='creer')
-        await sleep(0.5)
+        await until(C['flick2']); await flick((await top(cb))-452-(await sy()), td=0.24)
+        await until(C['creer']-0.06); await catch()
+        await until(C['creer']); await tap(cb, 0.55, 0.5, name='creer')
         inp=pg.locator('input[placeholder^="Écrivez comme"]')
         label=pg.locator('p', has_text='Écrivez comme un client').first
-        F=(await top(label))-84-(await pg.evaluate('scrollY'))
-        r.ev('mark', name='created', sy=await pg.evaluate('scrollY'), F=F, inpTop=(await rect(inp))[1])
-        if abs(F)>24:
-            await flick(F, td=0.26, frac=0.6 if abs(F)<140 else None); await sleep(0.95); await catch()
-        else: await sleep(0.4)
-        # 6. the question: tap the field, the keyboard comes up and the page follows (as iOS does)
+        await until(C['cadre'])
+        F=(await top(label))-84-(await sy())
+        r.ev('mark', name='created', F=F)
+        if abs(F)>24: await flick(F, td=0.26, frac=0.6 if abs(F)<140 else None)
+        await until(C['champ']-0.06); await catch()
+        # 4. la question : le champ, le clavier monte et la page suit (comme sur iOS)
+        await until(C['champ'])
         x,y,w,h=await tap(inp, 0.4, 0.5, act='focus', name='field')
         r.ev('kbup')
-        sy0=await pg.evaluate('scrollY'); target=sy0+(y+h)-(528-20)
+        sy0=await sy(); target=sy0+(y+h)-(528-20)
         if target>sy0: run({'kind':'focus','D':target-sy0,'dur':0.34})
-        await sleep(0.55)
+        await until(C['frappe'])
         mode='abc'
         for i,ch in enumerate(Q):
             need='num' if ch in '?,.!0123456789' else 'abc'
@@ -96,10 +95,10 @@ async def main():
             gap=jit(0.075,0.125)
             if ch==' ': gap+=jit(0.02,0.07)
             if nxt==' ': gap-=0.012
-            if rnd.random()<0.11: gap+=jit(0.07,0.16)   # a small hesitation
+            if rnd.random()<0.11: gap+=jit(0.07,0.16)   # une petite hésitation
             await sleep(gap)
         await sleep(0.22)
-        # 7. send (a real tap on the button takes the focus away: the keyboard goes down)
+        # 5. envoyer (un vrai appui sur le bouton retire le curseur du champ : le clavier descend)
         box="""()=>{const i=document.querySelector('input[placeholder^="Écrivez comme"]'); let p=i; for(let k=0;k<4;k++)p=p.parentElement; return p.innerText}"""
         before=await pg.evaluate(box)
         await tap(pg.get_by_role('button',name='Envoyer'), 0.5, 0.5, name='send')
@@ -107,13 +106,12 @@ async def main():
         await pg.evaluate('document.activeElement && document.activeElement.blur()'); r.ev('kbdown')
         await sleep(0.42)
         if target>sy0: await flick(-(target-sy0)-6, td=0.24, frac=0.62)
-        ans=None
         while time.time()-t0<20:
             await sleep(0.04)
             s=await pg.evaluate(box)
-            if len(s)>len(before)+len(Q)+25: ans=s; break
-        r.ev('answer', wait=time.time()-t0, sy=await pg.evaluate('scrollY'))
-        await sleep(3.0)
+            if len(s)>len(before)+len(Q)+25: break
+        r.ev('answer', wait=time.time()-t0)
+        await sleep(3.4)
         r.ev('mark', name='end')
         for s in await pg.evaluate('__Q.log'):
             s['tEnd']=s.get('tEnd',s['t'])+T0; s['t']+=T0; r.ev('scroll', **s)

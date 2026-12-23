@@ -33,7 +33,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
 
 /* ---------- téléphone ---------- */
 #day{background:radial-gradient(ellipse 95% 60% at 50% 32%,#ffffff 0%,var(--ivory) 48%,#ece3cf 100%)}
-#phone{position:absolute;left:154px;top:120px;width:771px;height:1634px;border-radius:98px;background:var(--device);padding:15px;box-shadow:0 60px 110px -40px rgba(60,52,30,.55),0 0 0 2px #53564f inset,0 0 0 3px #1b1c1a}
+#phone{position:absolute;left:154px;top:338px;transform-origin:50% 0;width:771px;height:1634px;border-radius:98px;background:var(--device);padding:15px;box-shadow:0 60px 110px -40px rgba(60,52,30,.55),0 0 0 2px #53564f inset,0 0 0 3px #1b1c1a}
 #clip{position:relative;width:741px;height:1604px;border-radius:84px;overflow:hidden;background:#fff}
 #screen{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.9);transform-origin:0 0;overflow:hidden;background:#fff}
 #view{position:absolute;left:0;top:54px;width:390px;display:block}
@@ -51,6 +51,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
 #safari.dark{background:#141416;border-top-color:rgba(255,255,255,.12)}
 #safari.dark .pill{background:#2b2b2f;color:#f2f2f2}
 #homebar{position:absolute;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:#000;z-index:95}
+
+/* étiquette d'étape, au-dessus du téléphone (hors de l'écran filmé) */
+.lab{position:absolute;left:0;right:0;top:186px;text-align:center;opacity:0}
+.lab .n{font:600 25px/1 "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a08043;padding-left:.3em}
+.lab .t{margin-top:12px;font:600 76px/1.05 "Cormorant Garamond",serif;color:var(--forest);white-space:nowrap}
+.lab .t i{font:italic 500 54px/1 "Cormorant Garamond",serif;color:#a08043}
 
 /* clavier iOS (français) */
 #kb{position:absolute;left:0;right:0;bottom:0;height:262px;z-index:80;background:#d2d5db;padding:8px 3px 0;font-family:"DM Sans",sans-serif;font-weight:400}
@@ -102,6 +108,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
 
   <!-- téléphone : les deux prises réelles -->
   <div id="day" class="layer">
+    <div id="labs"></div>
     <div id="phone"><div id="clip"><div id="screen">
       <img id="view" alt="">
       <div id="status">
@@ -170,16 +177,31 @@ const evs = (cap, k) => cap.events.filter((e) => e.k === k);
 const ev1 = (cap, k) => evs(cap, k)[0];
 const mark = (cap, n) => cap.events.find((e) => e.k === "mark" && e.name === n).t;
 
-/* Montage (s). La prise de la démo passe à 1,15 fois sa vitesse ; celle du site client est à vitesse réelle,
-   puis la dernière image est tenue pour laisser lire la réponse. */
-const SPEED = 1.15, EM0 = 0.5, EM_HOLD = 0.95;
-const T = { demo: 3.0 };
-T.card = T.demo + mark(LD, "end") / SPEED;
-T.client = T.card + 1.35;
+/* Montage (s). Les deux prises sont à vitesse réelle ; la dernière image du site client est tenue un peu pour
+   laisser lire la réponse. La voix off (ElevenLabs, voix Hugo) est découpée phrase par phrase : VOIX donne
+   l'instant où chaque phrase commence, mix.py pose les fichiers à ces instants. */
+const SPEED = 1.0, EM0 = 0.5, EM_HOLD = 0.5, PH = 0.87;
+const DUR = { s1: 3.08, s2: 2.1, s3: 3.34, s4: 1.72, s5: 1.2, s6: 2.36, s7: 2.04, s8: 3.08, s9a: 1.78, s9b: 1.74 };   // durée de chaque phrase
+const T = { demo: 3.5 };
+const tAns = ev1(LD, "answer").t;
+T.card = T.demo + tAns + 0.15 + DUR.s6 + 0.45;
+T.client = T.card + 2.25;
 T.outro = T.client + (mark(EM, "end") - EM0) + EM_HOLD;
-T.o2 = T.outro + 1.6;
-T.end = T.outro + 3.2;
-T.total = T.end + 3.2;
+T.o2 = T.outro + 2.1;
+T.end = T.outro + 4.15;
+T.total = T.end + 3.0;
+const VOIX = { s1: 0.2, s2: T.demo + 0.25, s3: T.demo + 3.3, s4: T.demo + 7.0, s5: T.demo + 9.1, s6: T.demo + tAns + 0.15, s7: T.card + 0.15, s8: T.client + 0.35, s9a: T.outro + 0.2, s9b: T.outro + 2.2 };
+window.VOIX = VOIX;
+/* étiquettes d'étape : [début, fin, surtitre, texte] */
+const LABS = [
+  [T.demo + 0.1, T.demo + 3.1, "Étape 1", "Ton activité"],
+  [T.demo + 3.1, T.demo + 6.85, "Étape 2", "Tes infos <i>(ici, un exemple)</i>"],
+  [T.demo + 6.85, T.demo + 8.95, "Étape 3", "Ton agent est prêt"],
+  [T.demo + 8.95, T.demo + tAns, "Étape 4", "Pose ta question"],
+  [T.demo + tAns, T.card + 0.3, "Et là", "Il répond tout seul"],
+  [T.client - 0.1, T.outro + 0.3, "Déjà en place", "Chez un vrai client"],
+];
+$("labs").innerHTML = LABS.map((l) => `<div class="lab"><div class="n">${l[2]}</div><div class="t">${l[3]}</div></div>`).join("");
 window.T = T;
 
 /* clavier */
@@ -223,7 +245,7 @@ function pick(cap, tau) {
   return best || frameAt(cap, tau);
 }
 function frameAt(cap, tau) { const F = cap.frames; let lo = 0, hi = F.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (F[m].t <= tau) lo = m; else hi = m - 1; } return F[lo]; }
-const sInScreen = (el) => { const a = el.getBoundingClientRect(), b = $("screen").getBoundingClientRect(); return [(a.left + a.width / 2 - b.left) / 1.9, (a.top + a.height / 2 - b.top) / 1.9]; };
+const sInScreen = (el) => { const a = el.getBoundingClientRect(), b = $("screen").getBoundingClientRect(), k = b.width / 390; return [(a.left + a.width / 2 - b.left) / k, (a.top + a.height / 2 - b.top) / k]; };
 
 async function drawPhone(cap, tau, dark) {
   const f = pick(cap, tau), v = $("view");
@@ -283,7 +305,7 @@ async function drawPhone(cap, tau, dark) {
 
 async function render(t) {
   /* quelles couches */
-  const inDemo = t >= T.demo - 0.3 && t < T.card + 0.35, inClient = t >= T.client - 0.45 && t < T.outro + 0.4;
+  const inDemo = t >= T.demo - 0.4 && t < T.card + 0.35, inClient = t >= T.client - 0.45 && t < T.outro + 0.4;
   $("hook").style.display = t < T.demo + 0.3 ? "" : "none";
   $("day").style.display = inDemo || inClient ? "" : "none";
   $("card").style.display = t >= T.card - 0.3 && t < T.client + 0.5 ? "" : "none";
@@ -292,32 +314,36 @@ async function render(t) {
 
   /* 1. accroche */
   $("glow").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
-  const hd = eo(p(t, 0.1, 0.5)) * (1 - eio(p(t, 2.5, 2.8)));
+  const hd = eo(p(t, 0.1, 0.5)) * (1 - eio(p(t, 2.95, 3.2)));
   $("hDots").style.opacity = hd; dots($("hDots"), t, 9);
-  rise("h1", t, 0.25, 2.56);
-  rise("h2", t, 0.62, 2.6);
-  rise("h3", t, 1.28, 2.64, 50);
-  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, 1.5, 1.95))}px rgb(194 164 106 / .55)`;
+  rise("h1", t, 0.2, 3.02);
+  rise("h2", t, 1.22, 3.05);
+  rise("h3", t, 2.3, 3.08, 50);
+  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, 2.5, 2.95))}px rgb(194 164 106 / .55)`;
 
   /* 2. la vraie démo, dans le téléphone */
   if (inDemo && !inClient) {
-    const k = eio(p(t, T.demo - 0.28, T.demo + 0.22));
+    const k = eio(p(t, T.demo - 0.38, T.demo + 0.08));
     $("day").style.clipPath = `circle(${k * 140}% at 50% 70%)`;
-    const ph = eo(p(t, T.demo - 0.12, T.demo + 0.6));
-    set("phone", 1, 0, (1 - ph) * 640, 0.95 + 0.05 * ph);
+    const ph = eo(p(t, T.demo - 0.25, T.demo + 0.4));
+    set("phone", 1, 0, (1 - ph) * 640, PH * (0.95 + 0.05 * ph));
     await drawPhone(LD, clamp((t - T.demo) * SPEED, 0, mark(LD, "end")), false);
+  }
+  {
+    /* étiquettes d'étape */
+    [...$("labs").children].forEach((el, i) => { const [a, b] = LABS[i]; const k = eo(p(t, a + 0.12, a + 0.5)) * (1 - eio(p(t, b - 0.12, b + 0.12))); el.style.opacity = k; el.style.transform = `translateY(${(1 - eo(p(t, a + 0.12, a + 0.5))) * 18}px)`; });
   }
 
   /* 3. la carte, puis le site du client */
   const cIn = eio(p(t, T.card - 0.26, T.card + 0.26)), cOut = eio(p(t, T.client - 0.2, T.client + 0.28));
   $("card").style.clipPath = cOut > 0 ? `inset(0 0 ${cOut * 100}% 0)` : `circle(${cIn * 140}% at 50% 50%)`;
   $("cRule").style.transform = `scaleX(${eo(p(t, T.card + 0.1, T.card + 0.5))})`;
-  rise("c1", t, T.card + 0.12, 1e9, 36, 0.45);
-  rise("c2", t, T.card + 0.3, 1e9, 36, 0.45);
+  rise("c1", t, T.card + 0.2, 1e9, 36, 0.45);
+  rise("c2", t, T.card + 0.85, 1e9, 36, 0.45);
   if (inClient) {
     $("day").style.clipPath = "none";
     const ph = eo(p(t, T.client - 0.2, T.client + 0.42));
-    set("phone", 1, 0, (1 - ph) * 90, 0.97 + 0.03 * ph);
+    set("phone", 1, 0, (1 - ph) * 90, PH * (0.97 + 0.03 * ph));
     await drawPhone(EM, clamp(EM0 + (t - T.client), EM0, mark(EM, "end")), true);
   }
 
@@ -325,11 +351,11 @@ async function render(t) {
   const oIn = eio(p(t, T.outro - 0.26, T.outro + 0.26));
   $("outro").style.clipPath = `circle(${oIn * 140}% at 50% 50%)`;
   $("glow3").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
-  rise("o1", t, T.outro + 0.12, T.o2 - 0.3, 40, 0.45);
-  rise("o2", t, T.outro + 0.42, T.o2 - 0.26, 40, 0.45);
-  rise("o3", t, T.o2 + 0.02, 1e9, 40, 0.45);
-  rise("o4", t, T.o2 + 0.34, 1e9, 46, 0.5);
-  $("o4").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, T.o2 + 0.5, T.o2 + 1))}px rgb(194 164 106 / .5)`;
+  rise("o1", t, T.outro + 0.15, T.o2 - 0.3, 40, 0.45);
+  rise("o2", t, T.outro + 0.9, T.o2 - 0.26, 40, 0.45);
+  rise("o3", t, T.o2 + 0.05, 1e9, 40, 0.45);
+  rise("o4", t, T.o2 + 1.05, 1e9, 46, 0.5);
+  $("o4").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, T.o2 + 1.2, T.o2 + 1.7))}px rgb(194 164 106 / .5)`;
 
   /* 5. écran de fin */
   $("end").style.opacity = eio(p(t, T.end - 0.2, T.end + 0.32));
