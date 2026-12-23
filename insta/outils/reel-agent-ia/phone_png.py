@@ -1,5 +1,5 @@
 """Sort le téléphone seul (png transparent) à l'instant t du reel, pour la couverture : python3 phone_png.py 18.6 sortie.png"""
-import asyncio, sys, pathlib
+import os, asyncio, sys, pathlib
 from playwright.async_api import async_playwright
 HERE=pathlib.Path(__file__).resolve().parent
 t=float(sys.argv[1]); out=sys.argv[2]
@@ -7,7 +7,7 @@ async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch()
         pg=await b.new_page(viewport={'width':1080,'height':1920})
-        await pg.goto((HERE/'reel.html').as_uri()); await pg.evaluate('window.ready')
+        await pg.goto((HERE/'reel.html').as_uri()+'?v='+os.environ.get('VOIX_NOM','punchy')); await pg.evaluate('window.ready')
         await pg.evaluate(f'render({t})')
         await pg.evaluate("""()=>{for(const id of ['hook','card','outro','end'])document.getElementById(id).style.display='none';
           const d=document.getElementById('day');d.style.background='transparent';d.style.clipPath='none';

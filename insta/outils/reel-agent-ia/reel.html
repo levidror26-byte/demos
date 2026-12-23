@@ -57,6 +57,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
 .lab .n{font:600 25px/1 "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a08043;padding-left:.3em}
 .lab .t{margin-top:12px;font:600 76px/1.05 "Cormorant Garamond",serif;color:var(--forest);white-space:nowrap}
 .lab .t i{font:italic 500 54px/1 "Cormorant Garamond",serif;color:#a08043}
+.lab .t i.u{font-size:72px;color:var(--forest)}
+#cta{position:absolute;left:0;right:0;top:1090px;text-align:center;font:500 34px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgb(255 255 255 / .82);opacity:0}
+#cta b{font:italic 600 62px/1 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--gold-soft);display:block;margin-top:22px}
 
 /* clavier iOS (français) */
 #kb{position:absolute;left:0;right:0;bottom:0;height:262px;z-index:80;background:#d2d5db;padding:8px 3px 0;font-family:"DM Sans",sans-serif;font-weight:400}
@@ -144,6 +147,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
     <div id="o2" class="abs cx big" style="top:880px;font-size:104px">On le met <i>sur ton site.</i></div>
     <div id="o3" class="abs cx big" style="top:680px;font-size:110px">Pas encore de site ?</div>
     <div id="o4" class="abs cx big" style="top:838px;font-size:158px"><i>On fait les deux.</i></div>
+    <div id="cta">Teste-le toi-même<b>madebyld.studio</b></div>
   </div>
 
   <!-- écran de fin LD Studio (celui du reel d'annonce, « Agents IA » souligné) -->
@@ -159,6 +163,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
   </div>
 </div>
 <script src="data.js"></script>
+<script>document.write('<script src="voix/' + (new URLSearchParams(location.search).get("v") || "punchy") + '.js"><\/script>');</script>
 <script>
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -177,25 +182,48 @@ const evs = (cap, k) => cap.events.filter((e) => e.k === k);
 const ev1 = (cap, k) => evs(cap, k)[0];
 const mark = (cap, n) => cap.events.find((e) => e.k === "mark" && e.name === n).t;
 
-/* Montage (s). Les deux prises sont à vitesse réelle ; la dernière image du site client est tenue un peu pour
-   laisser lire la réponse. La voix off (ElevenLabs, voix Hugo) est découpée phrase par phrase : VOIX donne
-   l'instant où chaque phrase commence, mix.py pose les fichiers à ces instants. */
-const SPEED = 1.0, EM0 = 0.5, EM_HOLD = 0.5, PH = 0.87;
-const DUR = { s1: 3.08, s2: 2.1, s3: 3.34, s4: 1.72, s5: 1.2, s6: 2.36, s7: 2.04, s8: 3.08, s9a: 1.78, s9b: 1.74 };   // durée de chaque phrase
-const T = { demo: 3.5 };
-const tAns = ev1(LD, "answer").t;
-T.card = T.demo + tAns + 0.15 + DUR.s6 + 0.45;
-T.client = T.card + 2.25;
-T.outro = T.client + (mark(EM, "end") - EM0) + EM_HOLD;
-T.o2 = T.outro + 2.1;
-T.end = T.outro + 4.15;
-T.total = T.end + 3.0;
-const VOIX = { s1: 0.2, s2: T.demo + 0.25, s3: T.demo + 3.3, s4: T.demo + 7.0, s5: T.demo + 9.1, s6: T.demo + tAns + 0.15, s7: T.card + 0.15, s8: T.client + 0.35, s9a: T.outro + 0.2, s9b: T.outro + 2.2 };
-window.VOIX = VOIX;
-/* étiquettes d'étape : [début, fin, surtitre, texte] */
+/* Montage (s). Les deux prises sont à vitesse réelle. Tout est calé sur la voix off choisie (reel.html?v=nom,
+   voir voix/nom.js écrit par voix/decoupe.py) : chaque phrase a sa durée, et VOIX donne l'instant où elle commence.
+   mix.py pose les phrases à ces instants ; music.py et lui lisent les repères exportés par reperes.py. */
+const SPEED = 1.0, EM0 = 0.5, PH = 0.87;
+const DUR = {}; for (const k in VOICE.seg) DUR[k] = VOICE.seg[k][1] - VOICE.seg[k][0];
+const mot = (s, w, n = 0) => VOICE.mots[s].filter((m) => m[0] === w)[n][1];   // début d'un mot dans sa phrase
+const tAns = ev1(LD, "answer").t, tEx = cap1("exemple");
+function cap1(name) { return LD.events.find((e) => e.k === "tap" && e.name === name).t; }
+const T = {}, VOIX = {};
+VOIX.s1 = 0.2;
+T.demo0 = Math.max(3.3, VOIX.s1 + DUR.s1 + 0.45);                 // le téléphone arrive
+VOIX.s2 = T.demo0 + 0.25;                                        // « La démo est sur notre site, lien en bio. »
+T.demo = VOIX.s2 + DUR.s2 - 0.35;                                // la prise démarre (premier geste 0,55 s après)
+VOIX.s3 = Math.max(T.demo + 1.1, VOIX.s2 + DUR.s2 + 0.2);        // « Tu choisis ton activité. »
+VOIX.s4 = Math.max(T.demo + tEx - 0.08 - VOICE.ici, VOIX.s3 + DUR.s3 + 0.2);   // « Ici » tombe sur l'appui « Remplir un exemple »
+VOIX.s5 = Math.max(T.demo + 7.0, VOIX.s4 + DUR.s4 + 0.15);       // « Un clic : ton agent est prêt. »
+VOIX.s6 = Math.max(T.demo + 9.05, VOIX.s5 + DUR.s5 + 0.15);      // « Écris-lui comme un client. »
+VOIX.s7 = Math.max(T.demo + tAns + 0.15, VOIX.s6 + DUR.s6 + 0.15);   // « Il répond tout seul… »
+T.card = VOIX.s7 + DUR.s7 + 0.45;
+VOIX.s8 = T.card + 0.2;                                          // « Et il tourne déjà chez un vrai client. »
+T.client = Math.max(T.card + 2.2, VOIX.s8 + DUR.s8 + 0.1);
+VOIX.s9 = T.client + 0.35;                                       // « Une question sur son site… »
+T.outro = T.client + Math.max(mark(EM, "end") - EM0 + 0.5, 0.35 + DUR.s9 + 0.4);
+VOIX.s10 = T.outro + 0.2;                                        // « Ça t'a plu ? On le met sur ton site. »
+T.o2 = Math.max(T.outro + 2.0, VOIX.s10 + DUR.s10 + 0.25);
+VOIX.s11 = T.o2 + 0.1;                                           // « Pas encore de site ? On fait les deux. »
+T.cta = VOIX.s11 + DUR.s11 + 0.05;                               // « Teste-le toi-même · madebyld.studio »
+T.end = T.cta + 1.75;
+T.total = Math.ceil((T.end + 3.0) * 10) / 10;
+window.VOIX = VOIX; window.DUR = DUR;
+/* repères pour le son (music.py, mix.py) : instants dans le reel */
+const emT = (tau) => T.client + tau - EM0;
+window.REPERES = () => ({ T, VOIX, voice: VOICE,
+  taps: [...LD.events.filter((e) => e.k === "tap" || e.k === "seltap").map((e) => T.demo + e.t), ...EM.events.filter((e) => e.k === "tap").map((e) => emT(e.t))],
+  keys: LD.events.filter((e) => e.k === "key" || (e.k === "kbmode" && !e.auto)).map((e) => T.demo + e.t),
+  answers: [T.demo + tAns, emT(ev1(EM, "answerSeen").t)], onFait: VOIX.s11 + mot("s11", "on") });
+/* étiquettes au-dessus du téléphone : [début, fin, surtitre, texte] */
+const tE2 = Math.min(T.demo + 3.1, VOIX.s4 - 0.1);
 const LABS = [
-  [T.demo + 0.1, T.demo + 3.1, "Étape 1", "Ton activité"],
-  [T.demo + 3.1, T.demo + 6.85, "Étape 2", "Tes infos <i>(ici, un exemple)</i>"],
+  [T.demo0 - 0.05, T.demo + 0.5, "La démo est en ligne", "<i class='u'>madebyld.studio</i>"],
+  [T.demo + 0.5, tE2, "Étape 1", "Ton activité"],
+  [tE2, T.demo + 6.85, "Étape 2", "Tes infos <i>(ici, un exemple)</i>"],
   [T.demo + 6.85, T.demo + 8.95, "Étape 3", "Ton agent est prêt"],
   [T.demo + 8.95, T.demo + tAns, "Étape 4", "Pose ta question"],
   [T.demo + tAns, T.card + 0.3, "Et là", "Il répond tout seul"],
@@ -305,8 +333,8 @@ async function drawPhone(cap, tau, dark) {
 
 async function render(t) {
   /* quelles couches */
-  const inDemo = t >= T.demo - 0.4 && t < T.card + 0.35, inClient = t >= T.client - 0.45 && t < T.outro + 0.4;
-  $("hook").style.display = t < T.demo + 0.3 ? "" : "none";
+  const inDemo = t >= T.demo0 - 0.4 && t < T.card + 0.35, inClient = t >= T.client - 0.45 && t < T.outro + 0.4;
+  $("hook").style.display = t < T.demo0 + 0.3 ? "" : "none";
   $("day").style.display = inDemo || inClient ? "" : "none";
   $("card").style.display = t >= T.card - 0.3 && t < T.client + 0.5 ? "" : "none";
   $("outro").style.display = t >= T.outro - 0.3 && t < T.end + 0.4 ? "" : "none";
@@ -314,18 +342,20 @@ async function render(t) {
 
   /* 1. accroche */
   $("glow").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
-  const hd = eo(p(t, 0.1, 0.5)) * (1 - eio(p(t, 2.95, 3.2)));
+  const hd = eo(p(t, 0.1, 0.5)) * (1 - eio(p(t, VOIX.s1 + DUR.s1 - 0.1, VOIX.s1 + DUR.s1 + 0.15)));
   $("hDots").style.opacity = hd; dots($("hDots"), t, 9);
-  rise("h1", t, 0.2, 3.02);
-  rise("h2", t, 1.22, 3.05);
-  rise("h3", t, 2.3, 3.08, 50);
-  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, 2.5, 2.95))}px rgb(194 164 106 / .55)`;
+  const hOut = VOIX.s1 + DUR.s1 - 0.05;
+  rise("h1", t, VOIX.s1, hOut);
+  rise("h2", t, VOIX.s1 + mot("s1", "sur") - 0.12, hOut + 0.03);
+  const tLa = VOIX.s1 + mot("s1", "là") - 0.12;
+  rise("h3", t, tLa, hOut + 0.06, 50);
+  $("h3").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, tLa + 0.2, tLa + 0.65))}px rgb(194 164 106 / .55)`;
 
   /* 2. la vraie démo, dans le téléphone */
   if (inDemo && !inClient) {
-    const k = eio(p(t, T.demo - 0.38, T.demo + 0.08));
+    const k = eio(p(t, T.demo0 - 0.38, T.demo0 + 0.08));
     $("day").style.clipPath = `circle(${k * 140}% at 50% 70%)`;
-    const ph = eo(p(t, T.demo - 0.25, T.demo + 0.4));
+    const ph = eo(p(t, T.demo0 - 0.25, T.demo0 + 0.4));
     set("phone", 1, 0, (1 - ph) * 640, PH * (0.95 + 0.05 * ph));
     await drawPhone(LD, clamp((t - T.demo) * SPEED, 0, mark(LD, "end")), false);
   }
@@ -339,7 +369,7 @@ async function render(t) {
   $("card").style.clipPath = cOut > 0 ? `inset(0 0 ${cOut * 100}% 0)` : `circle(${cIn * 140}% at 50% 50%)`;
   $("cRule").style.transform = `scaleX(${eo(p(t, T.card + 0.1, T.card + 0.5))})`;
   rise("c1", t, T.card + 0.2, 1e9, 36, 0.45);
-  rise("c2", t, T.card + 0.85, 1e9, 36, 0.45);
+  rise("c2", t, VOIX.s8 + mot("s8", "chez") - 0.12, 1e9, 36, 0.45);
   if (inClient) {
     $("day").style.clipPath = "none";
     const ph = eo(p(t, T.client - 0.2, T.client + 0.42));
@@ -351,11 +381,13 @@ async function render(t) {
   const oIn = eio(p(t, T.outro - 0.26, T.outro + 0.26));
   $("outro").style.clipPath = `circle(${oIn * 140}% at 50% 50%)`;
   $("glow3").style.transform = `scale(${0.9 + 0.12 * Math.sin(t * 1.3)})`;
-  rise("o1", t, T.outro + 0.15, T.o2 - 0.3, 40, 0.45);
-  rise("o2", t, T.outro + 0.9, T.o2 - 0.26, 40, 0.45);
-  rise("o3", t, T.o2 + 0.05, 1e9, 40, 0.45);
-  rise("o4", t, T.o2 + 1.05, 1e9, 46, 0.5);
-  $("o4").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, T.o2 + 1.2, T.o2 + 1.7))}px rgb(194 164 106 / .5)`;
+  rise("o1", t, VOIX.s10 - 0.05, T.o2 - 0.3, 40, 0.45);
+  rise("o2", t, VOIX.s10 + mot("s10", "on") - 0.12, T.o2 - 0.26, 40, 0.45);
+  rise("o3", t, VOIX.s11 - 0.05, 1e9, 40, 0.45);
+  const tOn = VOIX.s11 + mot("s11", "on") - 0.12;
+  rise("o4", t, tOn, 1e9, 46, 0.5);
+  rise("cta", t, T.cta, 1e9, 24, 0.5);
+  $("o4").querySelector("i").style.textShadow = `0 0 ${30 * eo(p(t, tOn + 0.2, tOn + 0.7))}px rgb(194 164 106 / .5)`;
 
   /* 5. écran de fin */
   $("end").style.opacity = eio(p(t, T.end - 0.2, T.end + 0.32));

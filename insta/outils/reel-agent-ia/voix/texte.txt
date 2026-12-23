@@ -1,7 +1,9 @@
-Voix off du reel du 27.12.2026. ElevenLabs, voix « Hugo - Breezy and Playful », modèle eleven_v4, une seule prise (454 crédits).
-
+Voix off du reel agent IA du 27.12.2026. ElevenLabs, modèle eleven_v4, une seule prise par voix, une phrase par ligne.
+Version 3 (23.12 au soir) : deux voix essayées à la demande de Levi, « Hugo – Punchy French Creator » et « Manon ». La prise « Hugo - Breezy and Playful » de la version 2 (voix.mp3) n'a pas plu.
+---
 Teste un agent IA sur ton business. Là, maintenant.
-Sur notre site, tu choisis ton activité.
+La démo est sur notre site, lien en bio.
+Tu choisis ton activité.
 Tu mets tes horaires et tes prix. Ici, on remplit un exemple.
 Un clic : ton agent est prêt.
 Écris-lui comme un client.

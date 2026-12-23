@@ -5,3 +5,4 @@ stills/
 node_modules/
 __pycache__/
 *.part.mp4
+voix/*.wav
