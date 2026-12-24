@@ -47,6 +47,7 @@ Modèle à reprendre quand il faut filmer un VRAI site en ligne dans un téléph
 Refaire le reel : `python3 cap_ld.py` puis `python3 cap_em.py` (prises dans `prises/`, non versionnées), `python3 build_data.py` (écrit `data.js`), `python3 voix/decoupe.py resultat-elevenlabs.json <nom>` pour chaque voix, puis `sh faire.sh <nom>` qui rend les scènes, la musique et le mixage (`out/<nom>/reel-son.mp4`). `python3 stills.py 4.2,16.5,26` sort des images fixes de contrôle, `phone_png.py` le téléphone seul pour la couverture. La voix se choisit avec la variable `VOIX_NOM`.
 
 ## Images générées (règle du 22.12.2026)
+- **Contrôle obligatoire de chaque image générée (24.12.2026)** : zoomer et vérifier l'anatomie avant usage : mains (5 doigts), pieds (un gauche et un droit, gros orteil côté intérieur), visages, objets en double. Le reel brit mila est parti avec deux pieds droits (photo générée) et a dû être corrigé. Au moindre doute, régénérer.
 - Plus aucune personne dans la boucle avant l'aperçu final : l'atelier fait tout seul. Levi n'intervient qu'à la fin, quand Duet lui montre le post avant de le programmer.
 - Toute image nécessaire (photo de couverture, fond, objet, ambiance) est générée directement par l'atelier, avec Higgsfield (crédits restants, 4 crédits max par post) ou ElevenLabs (une image à la fois). On ne demande plus rien à Muse.
 - Jamais d'achat de crédits avec de l'argent réel. Si les crédits sont épuisés, l'atelier fait sans photo (couverture verte ou crème) et l'écrit dans la livraison.
