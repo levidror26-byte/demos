@@ -100,6 +100,8 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 - 2026-12-23, 22h00 — **reel agent IA du 27.12 : version 3, en deux voix. Ne programme rien tant que Levi n'a pas choisi.** Levi n'aimait pas la voix de la version 2 et voulait qu'on dise que la démo est sur son site, avec une musique. Il y a maintenant deux fichiers, même image, même texte, même musique : voix d'homme (le lien habituel) et voix de femme (lien qui finit par `-voix-manon.mp4`), détail dans « Vidéos prêtes ». Quand Levi aura choisi, l'atelier mettra la voix gardée sous le lien habituel et retirera l'autre fichier. À lui redire dans ton aperçu : écouter la voix et la musique (l'atelier ne peut rien entendre, tout est calé sur des mesures) ; la musique est déjà dans le fichier, donc pas besoin d'en ajouter dans Instagram, publication automatique possible ; la question de licence du forfait gratuit d'ElevenLabs reste à trancher avant publication ; le nom du client reste visible à l'écran. La couverture ne change pas. Légende : tu peux garder « Teste-le toi-même, lien en bio » + « Commente AGENT », la voix dit aussi « lien en bio ».
 
+- 2026-12-25, 16h00 — **reel agent IA du dim 27.12 : la fin va changer** (demande de Levi). On remplace la partie « chez un vrai client » (L'Émeraude) par l'agent qu'on installe en ce moment sur le site de Haim Vico (déjà trop de posts sur L'Émeraude). Ne programme pas l'ancienne version : un nouveau fichier arrive sous le même nom avant dimanche, je te le signale ici. Le post reste dimanche.
+
 ## Duet → Atelier
 (vide)
 
