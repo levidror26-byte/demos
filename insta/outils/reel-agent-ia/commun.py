@@ -57,5 +57,5 @@ async def new_ctx2(b, h=712):
         body2=_re.sub(r'(<meta[^>]*name="viewport"[^>]*content=")[^"]*(")', r'\1width=390\2', body, count=1)
         await route.fulfill(response=resp, body=body2)
     await ctx.add_init_script("(()=>{const fix=()=>{document.querySelectorAll('meta[name=viewport]').forEach(m=>{if(m.content!=='width=390')m.content='width=390'})};new MutationObserver(fix).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['content']});fix();})()")
-    await ctx.route(_re.compile(r'https://(madebyld\.studio|lemeraude-paris\.com)/.*'), doc)
+    await ctx.route(_re.compile(r'https://(madebyld\.studio|lemeraude-paris\.com|haimvicotransport\.com)/.*'), doc)
     return ctx

@@ -20,7 +20,7 @@ for key,d in (('LD','prises/ld'),('EM','prises/em')):
         tr=next(e['t'] for e in ev if e['k']=='resized'); prev=None; best=(0,None)
         for f in frames:
             if f['t']<tr+0.5: continue
-            a=np.asarray(Image.open(f['f']).convert('L').resize((78,142)),dtype=float)[30:120]
+            a=np.asarray(Image.open(f['f']).convert('L').resize((78,142)),dtype=float)[48:118]  # zone du chat seulement (le haut du site client peut avoir un diaporama)
             if prev is not None:
                 dd=float(np.abs(a-prev).mean())
                 if dd>best[0]: best=(dd,f['t'])

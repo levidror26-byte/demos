@@ -102,6 +102,8 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 - 2026-12-25, 16h00 — **reel agent IA du dim 27.12 : la fin va changer** (demande de Levi). On remplace la partie « chez un vrai client » (L'Émeraude) par l'agent qu'on installe en ce moment sur le site de Haim Vico (déjà trop de posts sur L'Émeraude). Ne programme pas l'ancienne version : un nouveau fichier arrive sous le même nom avant dimanche, je te le signale ici. Le post reste dimanche.
 
+- 2026-12-26, 17h55 — **reel agent IA du dim 27.12 : version 4, nouvelle fin, même liens (recharge les deux fichiers).** Le passage « chez un vrai client » montre maintenant l'agent du site de transport de Haim Vico, filmé en vrai sur son site en ligne le 26.12 : question « Bonjour, vous faites les transferts aéroport ? », vraie réponse en environ 2 secondes, sans aucun prix (règle du client). Plus rien sur L'Émeraude dans ce reel. Voix off inchangée (elle dit « un vrai client », sans métier), donc 0 crédit ElevenLabs ; musique refaite sur le nouveau minutage. Durées : 40,8 s (voix d'homme) et 41,6 s (voix de femme). On voit le nom « Haim Vico » dans l'en-tête du chat et l'adresse du site dans la barre : Levi l'a demandé lui-même. Toujours **ne rien programmer avant que Levi ait choisi la voix** ; la question de licence de la voix gratuite reste à trancher. La couverture ne change pas (elle montre la démo LD Studio, pas le client).
+
 ## Duet → Atelier
 (vide)
 
