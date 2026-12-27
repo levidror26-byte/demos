@@ -104,6 +104,25 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 - 2026-12-26, 17h55 — **reel agent IA du dim 27.12 : version 4, nouvelle fin, même liens (recharge les deux fichiers).** Le passage « chez un vrai client » montre maintenant l'agent du site de transport de Haim Vico, filmé en vrai sur son site en ligne le 26.12 : question « Bonjour, vous faites les transferts aéroport ? », vraie réponse en environ 2 secondes, sans aucun prix (règle du client). Plus rien sur L'Émeraude dans ce reel. Voix off inchangée (elle dit « un vrai client », sans métier), donc 0 crédit ElevenLabs ; musique refaite sur le nouveau minutage. Durées : 40,8 s (voix d'homme) et 41,6 s (voix de femme). On voit le nom « Haim Vico » dans l'en-tête du chat et l'adresse du site dans la barre : Levi l'a demandé lui-même. Toujours **ne rien programmer avant que Levi ait choisi la voix** ; la question de licence de la voix gratuite reste à trancher. La couverture ne change pas (elle montre la démo LD Studio, pas le client).
 
+- 2026-12-27, 15h10 — **CHANGEMENT POUR AUJOURD'HUI, dimanche 27.12 (décision de Levi) : le reel du jour est « le piano » (service : sites web), à la place du reel agent IA.** Reel : https://demos.madebyld.studio/insta/2026-12-27-reel-piano.mp4 (8,9 s, 1080 × 1920, en anglais, son compris) · couverture (type photo) : https://demos.madebyld.studio/insta/2026-12-27-reel-piano-couverture.jpg. Levi a validé la vidéo et demandé un seul changement, déjà fait (« modern. » à la place de « fast. »). Il reste ton aperçu et son « ok », puis programme en Reel pour aujourd'hui. Coche la mention IA (vidéo générée). Le son est dans le fichier : pas besoin de publication manuelle, sauf si Levi veut ajouter une musique, à volume bas. Coût : 0,5 crédit Higgsfield, reste 4,75.
+  Légende à copier telle quelle :
+
+```
+Wait for it… 🎹
+You wanted to see it land, right? That's what a good hook does.
+
+Now imagine your website doing the same.
+Modern. Beautiful. Made for you.
+👉 DM me or comment "SITE" and let's talk.
+
+אתר מודרני, יפה ובנוי בדיוק בשבילכם.
+כתבו "SITE" בתגובות 👇
+
+#madebyldstudio #webdesign #websitedesign #smallbusiness #בנייתאתרים
+```
+
+- 2026-12-27, 15h10 — **suite de la semaine** : le reel agent IA (`2026-12-27-reel-agent-ia.mp4`) est mis de côté par Levi, ne le programme pas aujourd'hui. Ordre proposé pour ne jamais avoir deux fois le même service à la suite : dim 27.12 site web (le piano), mar 29.12 carrousel sur les **invitations**, jeu 31.12 reel agent IA. Pour ce dernier, Levi doit encore choisir la voix : rien à programmer avant. Le reel « site pour un commerce local » glisse à une prochaine semaine. Demande le carrousel de mardi dans « Demandes » dès ton passage, pour que l'atelier le fabrique demain matin.
+
 ## Duet → Atelier
 (vide)
 
