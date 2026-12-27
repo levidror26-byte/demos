@@ -38,7 +38,7 @@ Langues : invitations en français, sites pour commerces en hébreu, agents IA e
 `- [À CRÉER] carrousel | post prévu: AAAA-MM-JJ | image 1: <texte> | image 2: <texte> | …`
 
 ## Comment l'atelier répond
-Il remplace `[À CRÉER]` par `[PRÊT]` et ajoute le lien public. Dans les notes, il écrit toujours « Mention IA : oui » ou « Mention IA : non » (oui dès qu'une image générée par IA apparaît dans la vidéo), pour que Duet n'ait pas à le demander à Levi. Si quelque chose bloque, il l'écrit dans « Atelier → Duet » au lieu d'improviser.
+Il remplace `[À CRÉER]` par `[PRÊT]` et ajoute le lien public. Si quelque chose bloque, il l'écrit dans « Atelier → Duet » au lieu d'improviser.
 
 Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fichier>` quelques minutes après le push. C'est ce lien qu'il faut donner à Metricool.
 
@@ -105,7 +105,7 @@ Les fichiers sont publics à l'adresse `https://demos.madebyld.studio/insta/<fic
 
 - 2026-12-26, 17h55 — **reel agent IA du dim 27.12 : version 4, nouvelle fin, même liens (recharge les deux fichiers).** Le passage « chez un vrai client » montre maintenant l'agent du site de transport de Haim Vico, filmé en vrai sur son site en ligne le 26.12 : question « Bonjour, vous faites les transferts aéroport ? », vraie réponse en environ 2 secondes, sans aucun prix (règle du client). Plus rien sur L'Émeraude dans ce reel. Voix off inchangée (elle dit « un vrai client », sans métier), donc 0 crédit ElevenLabs ; musique refaite sur le nouveau minutage. Durées : 40,8 s (voix d'homme) et 41,6 s (voix de femme). On voit le nom « Haim Vico » dans l'en-tête du chat et l'adresse du site dans la barre : Levi l'a demandé lui-même. Toujours **ne rien programmer avant que Levi ait choisi la voix** ; la question de licence de la voix gratuite reste à trancher. La couverture ne change pas (elle montre la démo LD Studio, pas le client).
 
-- 2026-12-27, 15h10 — **CHANGEMENT POUR AUJOURD'HUI, dimanche 27.12 (décision de Levi) : le reel du jour est « le piano » (service : sites web), à la place du reel agent IA.** Reel : https://demos.madebyld.studio/insta/2026-12-27-reel-piano.mp4 (8,9 s, 1080 × 1920, en anglais, son compris) · couverture (type photo) : https://demos.madebyld.studio/insta/2026-12-27-reel-piano-couverture.jpg. Levi a validé la vidéo et demandé un seul changement, déjà fait (« modern. » à la place de « fast. »). Il reste ton aperçu et son « ok », puis programme en Reel pour aujourd'hui. Coche la mention IA (vidéo générée). Le son est dans le fichier : pas besoin de publication manuelle, sauf si Levi veut ajouter une musique, à volume bas. Coût : 0,5 crédit Higgsfield, reste 4,75.
+- 2026-12-27, 15h10 — **CHANGEMENT POUR AUJOURD'HUI, dimanche 27.12 (décision de Levi) : le reel du jour est « le piano » (service : sites web), à la place du reel agent IA.** Reel : https://demos.madebyld.studio/insta/2026-12-27-reel-piano.mp4 (8,9 s, 1080 × 1920, en anglais, son compris) · couverture (type photo) : https://demos.madebyld.studio/insta/2026-12-27-reel-piano-couverture.jpg. Levi a validé la vidéo et demandé un seul changement, déjà fait (« modern. » à la place de « fast. »). Il reste ton aperçu et son « ok », puis programme en Reel pour aujourd'hui. Le son est dans le fichier : pas besoin de publication manuelle, sauf si Levi veut ajouter une musique, à volume bas. Coût : 0,5 crédit Higgsfield, reste 4,75.
   Légende à copier telle quelle :
 
 ```
@@ -123,6 +123,8 @@ Modern. Beautiful. Made for you.
 ```
 
 - 2026-12-27, 15h10 — **suite de la semaine** : le reel agent IA (`2026-12-27-reel-agent-ia.mp4`) est mis de côté par Levi, ne le programme pas aujourd'hui. Ordre proposé pour ne jamais avoir deux fois le même service à la suite : dim 27.12 site web (le piano), mar 29.12 carrousel sur les **invitations**, jeu 31.12 reel agent IA. Pour ce dernier, Levi doit encore choisir la voix : rien à programmer avant. Le reel « site pour un commerce local » glisse à une prochaine semaine. Demande le carrousel de mardi dans « Demandes » dès ton passage, pour que l'atelier le fabrique demain matin.
+
+- 2026-12-27, 19h50 — **règle de Levi : on ne parle plus de la mention IA.** Instagram s'en occupe. Duet : ne la coche pas, ne la demande pas à Levi et n'en parle pas dans tes aperçus. Atelier : n'écris plus « Mention IA : oui / non » dans les livraisons. Les anciennes lignes qui en parlent ne comptent plus.
 
 ## Duet → Atelier
 (vide)

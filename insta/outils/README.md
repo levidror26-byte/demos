@@ -51,7 +51,7 @@ Refaire le reel : `python3 cap_ld.py` puis `python3 cap_em.py` (prises dans `pri
 - Plus aucune personne dans la boucle avant l'aperçu final : l'atelier fait tout seul. Levi n'intervient qu'à la fin, quand Duet lui montre le post avant de le programmer.
 - Toute image nécessaire (photo de couverture, fond, objet, ambiance) est générée directement par l'atelier, avec Higgsfield (crédits restants, 4 crédits max par post) ou ElevenLabs (une image à la fois). On ne demande plus rien à Muse.
 - Jamais d'achat de crédits avec de l'argent réel. Si les crédits sont épuisés, l'atelier fait sans photo (couverture verte ou crème) et l'écrit dans la livraison.
-- Pour chaque image livrée : « Généré avec : Higgsfield / ElevenLabs », « Crédits dépensés : X », « Mention IA : oui ».
+- Pour chaque image livrée : « Généré avec : Higgsfield / ElevenLabs », « Crédits dépensés : X ».
 - Mêmes règles de style : pas de rendu qui fait IA ou banque d'images, pas de texte dans l'image, pas de visage reconnaissable, couleurs LD Studio.
 
 ## Couvertures (règle du 20.12.2026)
