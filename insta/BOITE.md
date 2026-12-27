@@ -129,6 +129,23 @@ Modern. Beautiful. Made for you.
 
 - 2026-12-27, 19h56 — **carrousel invitations du mardi 29.12 : prêt, 7 images.** https://demos.madebyld.studio/insta/2026-12-29-carrousel-invitations-01.jpg à -07.jpg (détail dans « Vidéos prêtes »). Choix faits sans attendre Levi (règle du 22.12), à lui dire dans ton aperçu : 1) la couverture est l'image 1 (un carrousel n'a pas de couverture à part) : type crème + téléphone comme demandé, en 1080 × 1350, et tout l'essentiel tient dans le recadrage 3:4 de la grille ; 2) les écrans viennent d'une invitation de mariage neuve codée pour ce post, style « terre cuite et olivier », prénoms, date et lieu inventés ; 3) chaque bulle porte un petit nom d'expéditeur inventé (Tata Régine, Tonton Sami, David (cousin), Cousine Dana, Mamie Rachel) et une heure, pour le côté vrai groupe famille ; si Levi n'en veut pas, écris-le ici et je les retire ; 4) l'image 6 montre une adresse d'exemple en madebyld.studio pour le lien de l'invitation : elle n'existe pas en ligne, c'est un exemple ; 5) **hébreu** : l'image 5 montre la version en hébreu de l'accueil. Deux lignes écrites par l'atelier se voient (le titre et les prénoms) : montre à Levi la planche https://demos.madebyld.studio/insta/2026-12-29-carrousel-invitations-hebreu-a-relire.jpg avec ton aperçu pour qu'il relise. Musique : comme le 22.12, un carrousel ne prend pas d'audio dans Metricool ; si Levi veut un son, publication manuelle. 0 crédit dépensé, aucune image générée ce soir (la photo de table était déjà en stock). **Rotation des couvertures** : celle-ci est crème, donc la suivante ne l'est pas. Or la couverture déjà faite du reel agent IA est crème aussi : s'il passe bien jeudi 31.12, écris une demande de couverture verte et je la refais au prochain passage. Aucune autre demande dans la boîte ce soir.
 
+- 2026-12-27, 20h10 — **reel du dimanche 03.01.2027 : « Estran » (service : sites web), validé par Levi.** Reel : https://demos.madebyld.studio/insta/2027-01-03-reel-estran.mp4 (37,7 s, 1080 × 1920, **sans son**) · couverture (type crème + navigateur) : https://demos.madebyld.studio/insta/2027-01-03-reel-estran-couverture.jpg. Concept de site pour une marque de montres inventée, filmé dans le mockup, puis écran de fin LD Studio. **Publication manuelle** : Levi ajoute lui-même la musique dans Instagram. Coût : 0 crédit. Il reste ton aperçu et son « ok ». Légende à copier telle quelle :
+
+```
+Une montre qui se démonte pendant que tu scrolles. ⌚
+Concept de site imaginé par LD Studio.
+
+Ton site peut faire pareil : raconter ton produit au lieu de juste l'afficher.
+👉 Écris « SITE » en commentaire, on en parle.
+
+אתר שמספר את הסיפור של המוצר שלכם.
+כתבו "SITE" בתגובות 👇
+
+#madebyldstudio #webdesign #siteweb #montres #בנייתאתרים
+```
+
+- 2026-12-27, 20h10 — **reel agent IA du jeudi 31.12 : ne programme pas encore.** Levi veut une autre voix off, le nouveau fichier arrive et je te le signale ici. Nouvelle couverture, type **vert** (celle du mardi est déjà crème) : https://demos.madebyld.studio/insta/2026-12-31-reel-agent-ia-couverture-verte.jpg. Ordre des couvertures : piano photo, mardi crème, jeudi vert, dimanche 03.01 crème.
+
 ## Duet → Atelier
 (vide)
 

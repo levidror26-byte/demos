@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture crème + navigateur LD Studio</title>
+<!-- Couverture type 2 bis : fond crème + deux fenêtres de navigateur avec de VRAIES captures du site. 1080 x 1920, l'essentiel entre y = 240 et y = 1680.
+     Paramètres : ?a=avant.jpg&b=arriere.jpg&sur=Concept&titre=Site%20web&adresse=estran.com&guide=1 (captures en 16:9) -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(../reel-annonce/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(../reel-annonce/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+:root{--vert:#1D3C2C;--or:#A08043;--ivoire:#F3EFE5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:var(--ivoire);position:relative}
+.lueur{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1000px at 50% 58%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.sur{position:absolute;left:0;right:0;top:284px;text-align:center;font:500 36px "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--or);padding-left:.3em}
+.titre{position:absolute;left:0;right:0;top:338px;text-align:center;font:500 212px/1 "Cormorant Garamond";color:var(--vert);letter-spacing:-.005em;white-space:nowrap}
+.fen{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 44px 70px rgba(70,58,30,.32),0 6px 16px rgba(70,58,30,.16)}
+.barre{height:52px;background:#e6dfcf;display:flex;align-items:center;gap:11px;padding-left:22px}
+.barre i{width:14px;height:14px;border-radius:50%;background:#c3b897}
+.fen img{display:block;width:100%}
+#A{left:50px;top:640px;width:980px}
+#B{left:130px;top:1130px;width:900px}
+.guide{position:absolute;left:0;right:0;top:240px;height:1440px;border-top:3px dashed #f33;border-bottom:3px dashed #f33;display:none}
+.guide.on{display:block}
+</style>
+</head>
+<body>
+<div class="lueur"></div>
+<div class="sur" id="sur">Concept</div>
+<div class="titre" id="titre">Site web</div>
+<div class="fen" id="B"><div class="barre"><i></i><i></i><i></i></div><img id="b" alt=""></div>
+<div class="fen" id="A"><div class="barre"><i></i><i></i><i></i></div><img id="a" alt=""></div>
+<div class="guide" id="guide"></div>
+<script>
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+for(const k of ['sur','titre'])if(q.get(k)!==null)$(k).textContent=q.get(k);
+if(q.get('guide'))$('guide').classList.add('on');
+$('a').src=q.get('a')||'';$('b').src=q.get('b')||'';
+Promise.all([document.fonts.load('500 200px "Cormorant Garamond"'),document.fonts.load('500 36px "DM Sans"'),$('a').decode().catch(()=>{}),$('b').decode().catch(()=>{})]).then(()=>document.body.dataset.pret='1');
+</script>
+</body>
+</html>
