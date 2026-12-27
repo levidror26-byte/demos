@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel « Les 5 messages que tous vos invités vont vous envoyer » (29.12.2026)</title>
+<!-- 7 images 1080 x 1350. ?n=1..7  (&guide=1 : limites du recadrage 3:4 de la grille du profil)
+     Les écrans de téléphone sont les vraies captures de invitation.html (python3 capture.py). -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+:root{--vert:#1D3C2C;--or:#A08043;--ivoire:#F3EFE5;--gris:#7d7b6d}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:var(--ivoire);font-family:"DM Sans",sans-serif;color:var(--vert);-webkit-font-smoothing:antialiased}
+body.vert{background:radial-gradient(ellipse 1100px 1200px at 50% 42%,#234834,#1D3C2C 55%,#17301F)}
+.abs{position:absolute}
+.lueur{position:absolute;inset:0;background:radial-gradient(ellipse 800px 760px at 50% 78%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+.disque{position:absolute;border-radius:50%;background:#e9e0cb;opacity:.7}
+.anneau{position:absolute;border-radius:50%;border:2px solid var(--or);opacity:.38}
+
+.lab{position:absolute;left:100px;top:92px;font-weight:500;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.num{position:absolute;right:100px;top:92px;font-weight:500;font-size:28px;letter-spacing:.14em;color:var(--or)}
+.ld{position:absolute;right:100px;bottom:70px;width:58px;height:auto}
+.site{position:absolute;left:100px;bottom:76px;font-size:26px;letter-spacing:.06em;color:var(--gris)}
+
+/* bulle de message reçue */
+.qr{position:absolute;left:100px;right:90px;top:158px}
+.qui{margin:0 0 12px 12px;font-size:25px;color:var(--gris);letter-spacing:.01em}
+.bulle{display:inline-block;max-width:880px;text-wrap:balance;background:#fff;border-radius:46px 46px 46px 12px;padding:34px 48px 36px;font-weight:500;font-size:54px;line-height:1.14;letter-spacing:-.015em;color:var(--vert);box-shadow:0 30px 50px -30px rgba(70,58,30,.38),0 2px 6px rgba(70,58,30,.06)}
+.bulle small{display:block;margin-top:10px;text-align:right;font-weight:400;font-size:22px;letter-spacing:.02em;color:#a9a594}
+.fleche{display:block;margin:38px 0 0 4px;width:86px;height:26px}
+.rep{margin-top:18px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:88px;line-height:1.02;letter-spacing:-.012em;color:var(--vert)}
+
+/* téléphone avec la vraie capture */
+.tel{position:absolute;width:414px;height:868px;border-radius:66px;background:#2a2c2a;padding:12px;box-shadow:0 0 0 2px #53564f inset,0 0 0 2px #1b1c1a,0 40px 60px -24px rgba(70,58,30,.5)}
+.tel .scr{width:390px;height:844px;border-radius:54px;overflow:hidden;background:#F7F1E6}
+.tel img{display:block;width:390px;height:844px}
+
+/* couverture */
+.c-titre{position:absolute;left:70px;right:70px;top:150px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:96px;line-height:1.0;letter-spacing:-.012em}
+.c-sub{position:absolute;left:0;right:0;top:462px;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:46px;color:var(--or)}
+.c-lab{position:absolute;left:0;right:0;top:86px;text-align:center;font-weight:500;font-size:28px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);padding-left:.3em}
+.mini{position:absolute;background:#fff;border-radius:36px 36px 36px 10px;padding:22px 32px 26px;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-.01em;color:var(--vert);box-shadow:0 26px 40px -22px rgba(70,58,30,.5),0 2px 6px rgba(70,58,30,.08);white-space:nowrap}
+.mini.d{border-radius:36px 36px 10px 36px}
+.mini i{display:block;font-style:normal;font-weight:400;font-size:21px;color:var(--gris);margin-bottom:5px;letter-spacing:.01em}
+.pts{display:flex;gap:9px;padding:6px 2px}
+.pts b{width:14px;height:14px;border-radius:50%;background:#b9b5a5}
+.pts b:nth-child(2){background:#8f8b7b}
+
+/* image 6 : le lien */
+.envoi{position:absolute;right:100px;width:660px;background:var(--vert);border-radius:46px 46px 12px 46px;padding:14px 14px 26px;box-shadow:0 40px 60px -30px rgba(29,60,44,.6)}
+.envoi .carte{background:#F7F1E6;border-radius:34px 34px 14px 14px;overflow:hidden}
+.envoi .vig{height:214px;overflow:hidden;position:relative}
+.envoi .vig img{position:absolute;left:0;top:-250px;width:632px}
+.envoi .txt{padding:20px 28px 22px;background:#fff}
+.envoi .txt b{display:block;font-weight:600;font-size:32px;letter-spacing:-.01em;color:var(--vert)}
+.envoi .txt span{display:block;margin-top:6px;font-size:25px;color:var(--gris)}
+.envoi .url{margin:18px 16px 0;font-size:29px;color:#F3EFE5;text-decoration:underline;text-decoration-color:rgba(243,239,229,.5);text-underline-offset:6px}
+.envoi .h{margin:4px 14px -8px;text-align:right;font-size:21px;color:rgba(243,239,229,.7);display:flex;justify-content:flex-end;align-items:center;gap:8px}
+
+/* image 7 */
+.f-titre{position:absolute;left:100px;right:80px;top:96px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:100px;line-height:1.0;letter-spacing:-.012em;color:var(--ivoire)}
+.pill{position:absolute;left:100px;height:96px;border-radius:48px;background:var(--ivoire);color:var(--vert);font-weight:500;font-size:37px;display:flex;align-items:center;padding:0 46px;letter-spacing:-.005em}
+.pill b{font-weight:600;letter-spacing:.05em;margin:0 .28em}
+.logo{position:absolute;right:100px;height:58px}
+body.vert .site{color:rgba(243,239,229,.72)}
+.guide{position:absolute;top:0;bottom:0;left:34px;right:34px;border-left:3px dashed #f33;border-right:3px dashed #f33;z-index:99}
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const n = +(q.get('n') || 1);
+const NB = '\u202f'; // espace fine insécable avant ? et !
+const fleche = `<svg class="fleche" viewBox="0 0 86 26" fill="none" stroke="#A08043" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h80M70 3l12 10-12 10"/></svg>`;
+const tel = (img, x, y, z, extra = '') => `<div class="tel" data-y="${y}" style="left:${x / z}px;top:${y / z}px;zoom:${z};${extra}"><div class="scr"><img src="captures/${img}.png"></div></div>`;
+const entete = (i) => `<div class="lab">Invitations</div><div class="num">${i} / 5</div>`;
+const pied = `<img class="ld" src="assets/ld-mark-or.png">`;
+const qr = (qui, heure, question, reponse) => `<div class="qr"><div class="qui">${qui}</div><div class="bulle"><span>${question}</span><small>${heure}</small></div>${fleche}<div class="rep">${reponse}</div></div>`;
+// une image « message » : la bulle, la réponse, puis le visuel posé sous la réponse (voir cale())
+function message(i, qui, heure, question, reponse, visuel) {
+  return `${entete(i)}<div class="disque" id="dq" style="left:150px;width:780px;height:780px"></div><div class="anneau" id="an" style="left:108px;width:864px;height:864px"></div>
+  ${qr(qui, heure, question, reponse)}<div id="vis">${visuel}</div>${pied}`;
+}
+// pose le visuel 56 px sous la réponse (les bulles font une ou deux lignes)
+function cale() {
+  // la bulle épouse son texte (une ou deux lignes)
+  const sp = document.querySelector('.bulle span');
+  if (sp) { const rs = [...sp.getClientRects()]; const w = Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left)); sp.parentNode.style.width = Math.ceil(w) + 98 + 'px'; }
+  const r = document.querySelector('.rep'), v = document.getElementById('vis'); if (!r || !v) return;
+  const y = Math.round(r.getBoundingClientRect().bottom + 56);
+  v.style.cssText = `position:absolute;left:0;top:${y}px;width:1080px;height:${1350 - y}px`;
+  const d = document.getElementById('dq'), a = document.getElementById('an');
+  if (d) { d.style.top = y + 90 + 'px'; a.style.top = y + 48 + 'px'; }
+}
+const S = {
+  1: () => `<div class="lueur"></div>
+    <div class="disque" style="left:110px;top:760px;width:860px;height:860px"></div>
+    <div class="anneau" style="left:64px;top:714px;width:952px;height:952px"></div>
+    <div class="c-lab">Invitations</div>
+    <div class="c-titre">Les 5 messages que<br>tous vos invités vont<br>vous envoyer</div>
+    <div class="c-sub">(et comment ne plus jamais y répondre)</div>
+    ${tel('accueil-fr', 252, 578, 1.39)}
+    <div class="mini" style="left:54px;top:742px"><i>Tata Régine</i>C’est où déjà${NB}?</div>
+    <div class="mini d" style="right:54px;top:940px"><i>Tonton Sami</i>Ça commence<br>à quelle heure${NB}?</div>
+    <div class="mini" style="left:54px;top:1180px"><div class="pts"><b></b><b></b><b></b></div></div><img class="ld" src="assets/ld-mark-or.png">`,
+  2: () => message(1, 'Tata Régine', '23:47', `C’est où déjà${NB}?`, 'L’itinéraire s’ouvre<br>en un clic.', tel('lieu-touch', 263, 0, 1.34)),
+  3: () => message(2, 'Tonton Sami', '08:12', `Ça commence à quelle heure${NB}?`, 'Le programme est<br>dans l’invitation.', tel('programme', 263, 0, 1.34)),
+  4: () => message(3, 'David (cousin)', '14:30', `Je peux confirmer plus tard${NB}?`, 'La réponse se fait<br>en un clic.', tel('reponse-touch', 263, 0, 1.34)),
+  5: () => message(4, 'Cousine Dana', '21:05', `T’as la version en hébreu${NB}?`, 'Français et hébreu,<br>d’un seul bouton.', tel('accueil-fr', 78, 64, 1.08) + tel('accueil-he-touch', 492, 0, 1.24)),
+  6: () => `${entete(5)}${qr('Mamie Rachel', '07:58', `Tu peux me renvoyer l’invitation${NB}?`, 'Un seul lien,<br>toujours à jour.')}
+    <div id="vis"><div class="envoi" style="top:0">
+      <div class="carte"><div class="vig"><img src="captures/accueil-fr.png"></div>
+      <div class="txt"><b>Yaël &amp; Adam · 24 juin 2027</b><span>Lieu, programme et réponse en ligne</span></div></div>
+      <div class="url">yael-adam.madebyld.studio</div>
+      <div class="h">07:59<svg width="30" height="18" viewBox="0 0 30 18" fill="none" stroke="#C9A961" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.500l5 5L17.500 3M12.500 14.500L23 3"/></svg></div>
+    </div>
+    <div class="mini" style="left:100px;top:392px"><div class="pts"><b></b><b></b><b></b></div></div></div>${pied}`,
+  7: () => `<div class="f-titre">Une invitation<br>qui répond à<br>votre place.</div>
+    ${tel('lieu', 118, 500, 0.58, 'transform:rotate(-5deg);box-shadow:0 0 0 2px #53564f inset,0 0 0 2px #1b1c1a,0 40px 60px -24px rgba(0,0,0,.55)')}
+    ${tel('reponse', 722, 500, 0.58, 'transform:rotate(5deg);box-shadow:0 0 0 2px #53564f inset,0 0 0 2px #1b1c1a,0 40px 60px -24px rgba(0,0,0,.55)')}
+    ${tel('accueil-fr', 403, 446, 0.66, 'box-shadow:0 0 0 2px #53564f inset,0 0 0 2px #1b1c1a,0 50px 70px -24px rgba(0,0,0,.6)')}
+    <div class="pill" style="top:1066px">DM ou commente<b>SITE</b>et on en parle</div>
+    <img class="logo" style="bottom:66px" src="assets/logo-ld-studio-light.png">
+    <div class="site">madebyld.studio</div>`,
+};
+if (n === 7) document.body.classList.add('vert');
+document.body.insertAdjacentHTML('afterbegin', S[n]() + (q.get('guide') ? '<div class="guide"></div>' : ''));
+const imgs = [...document.images].map((i) => i.decode().catch(() => {}));
+Promise.all([document.fonts.ready, ...['500 16px "Cormorant Garamond"', 'italic 500 16px "Cormorant Garamond"', '400 16px "DM Sans"', '500 16px "DM Sans"', '600 16px "DM Sans"'].map((f) => document.fonts.load(f, 'Aé')), ...imgs]).then(() => { cale(); document.body.dataset.pret = '1'; });
+</script>
+</body>
+</html>

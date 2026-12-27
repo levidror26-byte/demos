@@ -61,3 +61,13 @@ Refaire le reel : `python3 cap_ld.py` puis `python3 cap_em.py` (prises dans `pri
 - La couverture part avec la vidéo dans la livraison.
 - Modèle du type crème + téléphone : `couvertures/creme-telephone.html` (petit surtitre or, grand titre vert, téléphone avec la vraie capture ; textes et image passés dans l'adresse). Exemple : `python3 rendre.py creme-telephone.html sortie.jpg "img=/chemin/telephone.png&sur=La vraie démo&titre=Agent IA"`. Le png du téléphone sort de `reel-agent-ia/phone_png.py`.
 - Modèle du type vert : `couvertures/verte.html` (deux lignes de titre, sous-titre, logo ; textes passés dans l'adresse) et `couvertures/rendre.py` pour sortir le jpg. Exemple : `python3 rendre.py verte.html sortie.jpg "l1=Invitation&l2=Brit Mila&sub=français · עברית"` ; ajouter un 4e argument pour voir les limites du rectangle central.
+
+## `carrousel-invitations/` : carrousel avec de vraies captures d'invitation (29.12.2026)
+
+Modèle à reprendre pour un carrousel 4:5 (7 images 1080 × 1350) qui montre des écrans de téléphone.
+
+- `invitation.html` : invitation de mariage neuve, codée pour le carrousel (style « terre cuite et olivier », prénoms, date et lieu inventés, rien en ligne). Un écran 390 × 844 par état : `?s=accueil|lieu|programme|reponse&lang=fr|he&touch=x,y` (point du pouce). Barre du haut comme un vrai iPhone. Date hébraïque calculée avec deux bibliothèques (pyluach et convertdate).
+- `capture.py` : sort les vraies captures (x3) dans `captures/` (non versionné). Les téléphones du carrousel n'affichent que ces captures, jamais un écran redessiné.
+- `carrousel.html?n=1..7` : les 7 images. Image 1 = couverture crème + téléphone (un carrousel n'a pas de couverture à part : l'essentiel tient dans le recadrage 3:4 de la grille, `&guide=1` montre les limites). Images 2 à 6 : une bulle de message (elle épouse son texte), la réponse, puis le visuel posé juste dessous. Image 7 : fond vert, appel à l'action, logo.
+- `rendre.py <dossier> [préfixe]` : sort les 7 jpg. `heproof.py sortie.jpg` : planche de relecture de l'hébreu pour l'aperçu final.
+- Leçon : une image de masque CSS (`mask:url(...)`) ne se charge pas depuis un fichier local dans Chromium ; pour recolorer le sigle LD, faire un png de la bonne couleur (`assets/ld-mark-or.png`).
