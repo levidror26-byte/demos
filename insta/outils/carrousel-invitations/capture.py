@@ -13,7 +13,7 @@ ECRANS = {
     "accueil-he": "s=accueil&lang=he",
     "accueil-he-touch": "s=accueil&lang=he&touch=335,82",
     "lieu": "s=lieu&lang=fr",
-    "lieu-touch": "s=lieu&lang=fr&touch=170,448",
+    "lieu-touch": "s=lieu&lang=fr&touch=184,476",
     "programme": "s=programme&lang=fr",
     "reponse": "s=reponse&lang=fr",
     "reponse-touch": "s=reponse&lang=fr&touch=262,246",
