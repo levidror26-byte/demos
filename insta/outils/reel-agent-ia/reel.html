@@ -190,43 +190,52 @@ const DUR = {}; for (const k in VOICE.seg) DUR[k] = VOICE.seg[k][1] - VOICE.seg[
 const mot = (s, w, n = 0) => VOICE.mots[s].filter((m) => m[0] === w)[n][1];   // début d'un mot dans sa phrase
 const tAns = ev1(LD, "answer").t, tEx = cap1("exemple");
 function cap1(name) { return LD.events.find((e) => e.k === "tap" && e.name === name).t; }
+/* Rythme. Voix dont le nom contient « vite » : la démo est accélérée par morceaux (temps de prise -> facteur) et les
+   respirations du montage sont plus courtes. Sinon : vitesse réelle. */
+const VITE = /vite/.test(VOICE.name);
+const RY = VITE ? [[0, 1.5], [tEx, 1.25], [9.1, 2.0], [tAns, 1.0]] : [[0, 1.0]];
+const W = (tau) => { let o = 0; for (let i = 0; i < RY.length; i++) { const a = RY[i][0], z = i + 1 < RY.length ? RY[i + 1][0] : 1e9; if (tau <= a) break; o += (Math.min(tau, z) - a) / RY[i][1]; } return o; };   // temps de prise -> temps du reel
+const WI = (u) => { if (u <= 0) return u; for (let i = 0; i < RY.length; i++) { const a = RY[i][0], z = i + 1 < RY.length ? RY[i + 1][0] : 1e9, d = (z - a) / RY[i][1]; if (u <= d) return a + u * RY[i][1]; u -= d; } };
+const ldT = (tau) => T.demo + W(tau);
+const G = VITE ? { hook: .22, s2: .12, s3: .24, s: .24, card: .25, cl: 1.9, cl2: .02, s9: .25, lire: 2.9, out: .12, o2: 1.7, o2b: .24, end: 1.15, fin: 2.6 }
+               : { hook: .45, s2: .25, s3: .2, s: .15, card: .45, cl: 2.2, cl2: .1, s9: .35, lire: 0, out: .2, o2: 2.0, o2b: .25, end: 1.75, fin: 3.0 };
 const T = {}, VOIX = {};
-VOIX.s1 = 0.2;
-T.demo0 = Math.max(3.3, VOIX.s1 + DUR.s1 + 0.45);                 // le téléphone arrive
-VOIX.s2 = T.demo0 + 0.25;                                        // « La démo est sur notre site, lien en bio. »
-T.demo = VOIX.s2 + DUR.s2 - 0.35;                                // la prise démarre (premier geste 0,55 s après)
-VOIX.s3 = Math.max(T.demo + 1.1, VOIX.s2 + DUR.s2 + 0.2);        // « Tu choisis ton activité. »
-VOIX.s4 = Math.max(T.demo + tEx - 0.08 - VOICE.ici, VOIX.s3 + DUR.s3 + 0.2);   // « Ici » tombe sur l'appui « Remplir un exemple »
-VOIX.s5 = Math.max(T.demo + 7.0, VOIX.s4 + DUR.s4 + 0.15);       // « Un clic : ton agent est prêt. »
-VOIX.s6 = Math.max(T.demo + 9.05, VOIX.s5 + DUR.s5 + 0.15);      // « Écris-lui comme un client. »
-VOIX.s7 = Math.max(T.demo + tAns + 0.15, VOIX.s6 + DUR.s6 + 0.15);   // « Il répond tout seul… »
-T.card = VOIX.s7 + DUR.s7 + 0.45;
+VOIX.s1 = VITE ? 0.1 : 0.2;
+T.demo0 = Math.max(3.0, VOIX.s1 + DUR.s1 + G.hook);               // le téléphone arrive
+VOIX.s2 = T.demo0 + G.s2;                                        // « La démo est sur notre site, lien en bio. »
+T.demo = VOIX.s2 + DUR.s2 - 0.35;                                // la prise démarre (premier geste juste après)
+VOIX.s3 = Math.max(ldT(1.1), VOIX.s2 + DUR.s2 + G.s3);           // « Tu choisis ton activité. »
+VOIX.s4 = Math.max(ldT(tEx) - 0.08 - VOICE.ici, VOIX.s3 + DUR.s3 + G.s3);   // « Ici » tombe sur l'appui « Remplir un exemple »
+VOIX.s5 = Math.max(ldT(7.0), VOIX.s4 + DUR.s4 + G.s);            // « Un clic : ton agent est prêt. »
+VOIX.s6 = Math.max(ldT(9.05), VOIX.s5 + DUR.s5 + G.s);           // « Écris-lui comme un client. »
+VOIX.s7 = Math.max(ldT(tAns) + 0.15, VOIX.s6 + DUR.s6 + G.s);    // « Il répond tout seul… »
+T.card = VOIX.s7 + DUR.s7 + G.card;
 VOIX.s8 = T.card + 0.2;                                          // « Et il tourne déjà chez un vrai client. »
-T.client = Math.max(T.card + 2.2, VOIX.s8 + DUR.s8 + 0.1);
-VOIX.s9 = T.client + 0.35;                                       // « Une question sur son site… »
-T.outro = T.client + Math.max(mark(EM, "end") - EM0 + 0.5, 0.35 + DUR.s9 + 0.4);
-VOIX.s10 = T.outro + 0.2;                                        // « Ça t'a plu ? On le met sur ton site. »
-T.o2 = Math.max(T.outro + 2.0, VOIX.s10 + DUR.s10 + 0.25);
+T.client = Math.max(T.card + G.cl, VOIX.s8 + DUR.s8 + G.cl2);
+VOIX.s9 = T.client + G.s9;                                       // « Une question sur son site… »
+T.outro = T.client + (VITE ? Math.max(ev1(EM, "answerSeen").t - EM0 + G.lire, G.s9 + DUR.s9 + 0.3) : Math.max(mark(EM, "end") - EM0 + 0.5, 0.35 + DUR.s9 + 0.4));
+VOIX.s10 = T.outro + G.out;                                      // « Ça t'a plu ? On le met sur ton site. »
+T.o2 = Math.max(T.outro + G.o2, VOIX.s10 + DUR.s10 + G.o2b);
 VOIX.s11 = T.o2 + 0.1;                                           // « Pas encore de site ? On fait les deux. »
 T.cta = VOIX.s11 + DUR.s11 + 0.05;                               // « Teste-le toi-même · madebyld.studio »
-T.end = T.cta + 1.75;
-T.total = Math.ceil((T.end + 3.0) * 10) / 10;
+T.end = T.cta + G.end;
+T.total = Math.ceil((T.end + G.fin) * 10) / 10;
 window.VOIX = VOIX; window.DUR = DUR;
 /* repères pour le son (music.py, mix.py) : instants dans le reel */
 const emT = (tau) => T.client + tau - EM0;
 window.REPERES = () => ({ T, VOIX, voice: VOICE,
-  taps: [...LD.events.filter((e) => e.k === "tap" || e.k === "seltap").map((e) => T.demo + e.t), ...EM.events.filter((e) => e.k === "tap").map((e) => emT(e.t))],
-  keys: LD.events.filter((e) => e.k === "key" || (e.k === "kbmode" && !e.auto)).map((e) => T.demo + e.t),
-  answers: [T.demo + tAns, emT(ev1(EM, "answerSeen").t)], onFait: VOIX.s11 + mot("s11", "on") });
+  taps: [...LD.events.filter((e) => e.k === "tap" || e.k === "seltap").map((e) => ldT(e.t)), ...EM.events.filter((e) => e.k === "tap").map((e) => emT(e.t))],
+  keys: LD.events.filter((e) => e.k === "key" || (e.k === "kbmode" && !e.auto)).map((e) => ldT(e.t)),
+  answers: [ldT(tAns), emT(ev1(EM, "answerSeen").t)], onFait: VOIX.s11 + mot("s11", "on") });
 /* étiquettes au-dessus du téléphone : [début, fin, surtitre, texte] */
-const tE2 = Math.min(T.demo + 3.1, VOIX.s4 - 0.1);
+const tE2 = Math.min(ldT(3.1), VOIX.s4 - 0.1);
 const LABS = [
-  [T.demo0 - 0.05, T.demo + 0.5, "La démo est en ligne", "<i class='u'>madebyld.studio</i>"],
-  [T.demo + 0.5, tE2, "Étape 1", "Ton activité"],
-  [tE2, T.demo + 6.85, "Étape 2", "Tes infos <i>(ici, un exemple)</i>"],
-  [T.demo + 6.85, T.demo + 8.95, "Étape 3", "Ton agent est prêt"],
-  [T.demo + 8.95, T.demo + tAns, "Étape 4", "Pose ta question"],
-  [T.demo + tAns, T.card + 0.3, "Et là", "Il répond tout seul"],
+  [T.demo0 - 0.05, ldT(0.5), "La démo est en ligne", "<i class='u'>madebyld.studio</i>"],
+  [ldT(0.5), tE2, "Étape 1", "Ton activité"],
+  [tE2, ldT(6.85), "Étape 2", "Tes infos <i>(ici, un exemple)</i>"],
+  [ldT(6.85), ldT(8.95), "Étape 3", "Ton agent est prêt"],
+  [ldT(8.95), ldT(tAns), "Étape 4", "Pose ta question"],
+  [ldT(tAns), T.card + 0.3, "Et là", "Il répond tout seul"],
   [T.client - 0.1, T.outro + 0.3, "Déjà en place", "Chez un vrai client"],
 ];
 $("labs").innerHTML = LABS.map((l) => `<div class="lab"><div class="n">${l[2]}</div><div class="t">${l[3]}</div></div>`).join("");
@@ -357,7 +366,7 @@ async function render(t) {
     $("day").style.clipPath = `circle(${k * 140}% at 50% 70%)`;
     const ph = eo(p(t, T.demo0 - 0.25, T.demo0 + 0.4));
     set("phone", 1, 0, (1 - ph) * 640, PH * (0.95 + 0.05 * ph));
-    await drawPhone(LD, clamp((t - T.demo) * SPEED, 0, mark(LD, "end")), false);
+    await drawPhone(LD, clamp(WI((t - T.demo) * SPEED), 0, mark(LD, "end")), false);
   }
   {
     /* étiquettes d'étape */

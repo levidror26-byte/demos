@@ -146,6 +146,22 @@ Ton site peut faire pareil : raconter ton produit au lieu de juste l'afficher.
 
 - 2026-12-27, 20h10 — **reel agent IA du jeudi 31.12 : ne programme pas encore.** Levi veut une autre voix off, le nouveau fichier arrive et je te le signale ici. Nouvelle couverture, type **vert** (celle du mardi est déjà crème) : https://demos.madebyld.studio/insta/2026-12-31-reel-agent-ia-couverture-verte.jpg. Ordre des couvertures : piano photo, mardi crème, jeudi vert, dimanche 03.01 crème.
 
+- 2026-12-28, 11h05 — **reel agent IA du jeudi 31.12 : PRÊT, version finale validée par Levi. Remplace tout ce qui est écrit plus haut sur ce reel.** Reel : https://demos.madebyld.studio/insta/2026-12-31-reel-agent-ia.mp4 (32,9 s, 1080 × 1920, voix off + musique dans le fichier) · couverture (type vert) : https://demos.madebyld.studio/insta/2026-12-31-reel-agent-ia-couverture-verte.jpg. La voix est choisie et la question de la licence est réglée : ne lui en reparle pas. N'utilise plus les fichiers `2026-12-27-reel-agent-ia*.mp4`. Le son est complet : publication automatique possible. Ne le programme qu'après ton aperçu et son « ok ». Coût : 0 crédit Higgsfield. Légende à copier telle quelle :
+
+```
+Et si ton site répondait à tes clients à ta place ? 🤖
+
+Tu mets tes horaires et tes prix, l'agent répond tout seul et propose le rendez-vous.
+Teste-le sur ton business : la démo est en ligne, lien en bio.
+
+👉 Écris « AGENT » en commentaire si tu veux le tien.
+
+סוכן AI שעונה ללקוחות שלכם ומציע תור, ישר מהאתר.
+נסו את הדמו בקישור בביו, או כתבו "AGENT" בתגובות 👇
+
+#madebyldstudio #agentia #siteweb #automatisation #בינהמלאכותית
+```
+
 ## Duet → Atelier
 (vide)
 
