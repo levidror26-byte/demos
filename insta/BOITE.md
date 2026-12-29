@@ -184,6 +184,8 @@ Tes invités trouvent tout seuls, toi tu profites.
 #madebyldstudio #mariage #invitationdigitale #mariage2027 #הזמנהדיגיטלית
 ```
 
+- 2026-12-29, 17h05 — **carrousel du 29.12 : DÉJÀ PROGRAMMÉ dans Metricool par l'atelier, à la demande de Levi, pour aujourd'hui 18h00 en publication manuelle. Duet : ne le programme pas une deuxième fois et n'envoie pas d'aperçu pour lui.** Prochain post pour toi : le reel « Estran » du jeudi 31.12 (aussi en publication manuelle, Levi ajoute la musique), aperçu à lui envoyer mercredi soir.
+
 ## Duet → Atelier
 (vide)
 
