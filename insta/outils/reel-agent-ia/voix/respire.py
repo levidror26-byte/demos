@@ -16,7 +16,7 @@ for p,q,tot in PAUSES:
     l=r=m
     while l>0 and v[l-1]<-38:l-=1
     while r<len(v)-1 and v[r+1]<-38:r+=1
-    deja=g[r]-g[l]; add=max(0,tot-deja); ins.append((c,add)); print(f'{p}|{q}: {c:.2f}s niveau {v[m]:.0f} dB, silence {deja:.2f} -> +{add:.2f}'); j+=1
+    deja=g[r]-g[l]; add=max(0,tot*.92-deja); ins.append((c,add)); print(f'{p}|{q}: {c:.2f}s niveau {v[m]:.0f} dB, silence {deja:.2f} -> +{add:.2f}'); j+=1
 out=[];prev=0;f=int(.012*sr)
 for c,add in ins:
     i=int(c*sr); s=x[prev:i].copy(); s[-f:]*=np.linspace(1,0,f)
@@ -24,7 +24,7 @@ for c,add in ins:
     out+=[s,np.zeros(int(add*sr))]; prev=i
 s=x[prev:].copy(); s[:f]*=np.linspace(0,1,f); out.append(s); y=np.concatenate(out)
 o=wave.open('/tmp/r.wav','wb'); o.setnchannels(1);o.setsampwidth(2);o.setframerate(sr);o.writeframes((y*32767).astype(np.int16).tobytes());o.close()
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/r.wav','-b:a','192k',str(H/f'{b}.mp3')],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/r.wav','-b:a','320k',str(H/f'{b}.mp3')],check=True)
 sh=lambda t:t+sum(k for c,k in ins if t>=c-.03)
 for q in W:
     e=q['end']; q['start']=sh(q['start']); q['end']=max(q['start']+.03,e+sum(k for c,k in ins if e>c+.12))

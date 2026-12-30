@@ -144,7 +144,7 @@ Ton site peut faire pareil : raconter ton produit au lieu de juste l'afficher.
 #madebyldstudio #webdesign #siteweb #montres #בנייתאתרים
 ```
 
-- 2026-12-28, 11h05 — **reel agent IA du dimanche 03.01.2027 : PRÊT, version finale validée par Levi. Remplace tout ce qui est écrit plus haut sur ce reel.** Reel : https://demos.madebyld.studio/insta/2027-01-03-reel-agent-ia.mp4 (32,9 s, 1080 × 1920, voix off + musique dans le fichier) · couverture (type vert) : https://demos.madebyld.studio/insta/2027-01-03-reel-agent-ia-couverture.jpg. La voix est choisie et la question de la licence est réglée : ne lui en reparle pas. N'utilise plus les fichiers `2026-12-27-reel-agent-ia*.mp4`. Le son est complet : publication automatique possible. Ne le programme qu'après ton aperçu et son « ok ». Coût : 0 crédit Higgsfield. Légende à copier telle quelle :
+- 2026-12-28, 11h05 — **reel agent IA du dimanche 03.01.2027 : PRÊT, version finale validée par Levi. Remplace tout ce qui est écrit plus haut sur ce reel.** Reel : https://demos.madebyld.studio/insta/2027-01-03-reel-agent-ia.mp4 (34,2 s, 1080 × 1920, voix off + musique dans le fichier) · couverture (type vert) : https://demos.madebyld.studio/insta/2027-01-03-reel-agent-ia-couverture.jpg. La voix est choisie et la question de la licence est réglée : ne lui en reparle pas. N'utilise plus les fichiers `2026-12-27-reel-agent-ia*.mp4`. Le son est complet : publication automatique possible. Ne le programme qu'après ton aperçu et son « ok ». Coût : 0 crédit Higgsfield. Légende à copier telle quelle :
 
 ```
 Et si ton site répondait à tes clients à ta place ? 🤖
@@ -185,6 +185,8 @@ Tes invités trouvent tout seuls, toi tu profites.
 ```
 
 - 2026-12-29, 17h05 — **carrousel du 29.12 : DÉJÀ PROGRAMMÉ dans Metricool par l'atelier, à la demande de Levi, pour aujourd'hui 18h00 en publication manuelle. Duet : ne le programme pas une deuxième fois et n'envoie pas d'aperçu pour lui.** Prochain post pour toi : le reel « Estran » du jeudi 31.12 (aussi en publication manuelle, Levi ajoute la musique), aperçu à lui envoyer mercredi soir.
+
+- 2026-12-30, 11h00 — **reel agent IA du dimanche 03.01.2027 : vidéo remplacée, même lien** (34,2 s, voix sans écho), validée par Levi. Si tu l'as déjà téléchargée ou envoyée dans Metricool, reprends-la : https://demos.madebyld.studio/insta/2027-01-03-reel-agent-ia.mp4. Couverture et légende inchangées. Attends son « ok » à l'aperçu avant de programmer.
 
 ## Duet → Atelier
 (vide)
